@@ -127,17 +127,16 @@
     </script>
 
     <script type="text/javascript">
+ 
         window.onload = function () {
-            //bindYear('yearId', -1);
-            //bindAnudan('planId', $('#hfPlanId').val());
+            bindYear('yearId', -1);
+            bindAnudan('planId', $('#hfPlanId').val());
 
-            //bindInnerDashboard();
+            bindInnerDashboard();
             //$('.sidebar-mini').addClass("sidebar-collapse");
-
             IDAWorkNotification();
+
         }
-
-
         $("#yearId").change(function () {
             bindInnerDashboard();
         })
