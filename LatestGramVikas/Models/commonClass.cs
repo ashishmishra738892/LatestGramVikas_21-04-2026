@@ -171,10 +171,11 @@ namespace GramVikas.Models
             {
                 if (_connectString == string.Empty)
                 {
+                    conClass._connectString = @"Data Source=192.168.80.5;Initial Catalog=MLA;User Id=sa; Password =InnovadorInfotech;Integrated Security=false;TrustServerCertificate=True";
                     //conClass._connectString = ConfigurationManager.ConnectionStrings["connectinstring"].ConnectionString;
-                 // conClass._connectString = @"Data Source=103.13.115.38\SQLEXPRESS;Integrated Security=false;Initial Catalog=MLA; uid=MLALADS; Password=GramVikas@786";
-                   conClass._connectString = @"Data Source=192.168.80.5;Initial Catalog=MLA;User Id=sa; Password =InnovadorInfotech;Integrated Security=false;TrustServerCertificate=True";
-                  // conClass._connectString = @"Data Source=103.15.81.77;Initial Catalog=MLA;User Id=sa;Password=uS0sbQxKz~cmr02%;Integrated Security=false;TrustServerCertificate=True;Connect Timeout=800;";
+                    // conClass._connectString = @"Data Source=103.13.115.38\SQLEXPRESS;Integrated Security=false;Initial Catalog=MLA; uid=MLALADS; Password=GramVikas@786";
+                    //////////////////conClass._connectString = @"Data Source=192.168.80.5;Initial Catalog=MLA;User Id=sa; Password =InnovadorInfotech;Integrated Security=false;TrustServerCertificate=True";
+                    // conClass._connectString = @"Data Source=103.15.81.77;Initial Catalog=MLA;User Id=sa;Password=uS0sbQxKz~cmr02%;Integrated Security=false;TrustServerCertificate=True;Connect Timeout=800;";
                     //conClass._connectString = @"Data Source=DESKTOP-P8O7E51\SQLEXPRESS; Integrated Security=true;Initial Catalog=MLA;"; // User Id=sa; Password=123abc@786";
                 }
                 return _connectString;
