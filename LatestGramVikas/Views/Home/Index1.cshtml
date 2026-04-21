@@ -1,0 +1,64 @@
+﻿<script type="text/javascript" src="https://canvasjs.com/assets/script/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="https://cdn.canvasjs.com/jquery.canvasjs.min.js"></script>
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">डैशबोर्ड</h1>
+            </div>
+            <div class="col-sm-6">
+                <div class="row">
+                    <div class="col-md-6">
+
+                        <select id="planId" class="form-control"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <select id="yearId" class="form-control"></select>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="dashboardInner"></div>
+
+
+
+
+@section scripts{
+
+
+    @Scripts.Render("~/bundles/jquery")
+    <script src="~/Scripts/Reports.js"></script>
+    <script>
+        @if (TempData.ContainsKey("menuId"))
+        {
+            var name = TempData["menuId"].ToString();
+            <text> $('#@name').addClass("active") </text>
+        }
+    </script>
+
+    <script type="text/javascript">
+        window.onload = function () {
+            bindYear('yearId', -1);
+            bindAnudan('planId', $('#hfPlanId').val());
+            $('#yearId').val(1);
+            bindInnerDashboard();
+            $('.sidebar-mini').addClass("sidebar-collapse");
+
+        }
+
+        $("#yearId").change(function () {
+            bindInnerDashboard();
+        })
+        $("#planId").change(function () {
+            bindInnerDashboard();
+        })
+    </script>
+
+}
+
+
+

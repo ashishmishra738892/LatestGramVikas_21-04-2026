@@ -1,0 +1,984 @@
+﻿@if (Model != null)
+{
+    System.Data.DataSet ds = ((System.Data.DataSet)Model);
+    System.Data.DataTable dt = new System.Data.DataTable();
+    System.Data.DataTable dtAnudanwarKarya = new System.Data.DataTable();
+    System.Data.DataTable dtAnudanWiseAmount = new System.Data.DataTable();
+    System.Data.DataTable dtWorkWise = new System.Data.DataTable();
+    System.Data.DataTable dtMLAWise = new System.Data.DataTable();
+    int k = 1, totalProposals = 0, totalWorks = 0;
+    if (ds.Tables.Count > 0)
+    {
+        dt = ds.Tables[0];
+        dtAnudanwarKarya = ds.Tables[3];
+        dtAnudanWiseAmount = ds.Tables[4];
+        dtWorkWise = ds.Tables[5];
+        dtMLAWise = ds.Tables[6];
+        dtAnudanwarKarya.DefaultView.Sort = "y DESC";
+        dtAnudanwarKarya = dtAnudanwarKarya.DefaultView.ToTable();
+
+        dtWorkWise.DefaultView.Sort = "y DESC";
+        dtWorkWise = dtWorkWise.DefaultView.ToTable();
+
+        dtAnudanWiseAmount.DefaultView.Sort = "y DESC";
+        dtAnudanWiseAmount = dtAnudanWiseAmount.DefaultView.ToTable();
+    }
+
+    MyCurentUser m1 = new MyCurentUser();
+
+    <section class="content">
+        <div class="container-fluid">
+
+            <div class="col-md-12">
+                <div class="card card-olive shadow-sm">
+                    <div class="card-header ">
+                        <h3 class="card-title">कार्य योजना की स्थिति </h3>
+                        <div class="card-tools">
+                            <button type="button" style="color:white" class="btn btn-tool" data-card-widget="maximize">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button type="button" style="color:white" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="row">
+                            <div class="col-lg-3 col-6" style="display:@(m1.HasPermission("IA")?"none":"block")">
+
+                                <div class="small-box bg-white" style="background-color: #9de7cc !important ">
+                                    <div class="inner" align="center">
+                                        <h6><b>माननीय विधायक द्वारा एनoडीoएo को अनुशंसित कार्य</b> </h6>
+                                        <h3>@dt.Rows[0]["totalEO"]</h3>
+
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class=" small-box-footer"><span style="font-weight:800">
+                                        @*(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["proposedAmountEO"])*@
+                                            </span>   </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-6" style="display:@(m1.HasPermission("IA")?"none":"block")">
+
+                                <div class="small-box bg-warning" style="background-color: #0c96bf !important">
+                                    <div class="inner" align="center" style="color:white">
+
+                                        <h6><b>एनoडीoएo द्वारा आईoडीoएo को प्रेषित कार्य</b></h6>
+                                        <h3>@dt.Rows[0]["totalPO"]</h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-briefcase"></i>
+                                    </div>
+                                    <a target="_blank" style="color:white !important" href="javascript:void(0)" class="text-black-50 small-box-footer"><span style="font-weight: 800; color: white">
+                                        @*(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["proposedAmountPO"])*@
+                                              </span>   </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-6">
+
+                                <div class="small-box bg-olive" style="color:white">
+                                    <div class="inner" align="center" style="color:white">
+
+                                        <h6><b> आईoडीoएo द्वारा आईoएo को प्रेषित कार्य </b></h6>
+                                        <h3>@dt.Rows[0]["totalHQ"]</h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-building"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">
+                                        @*(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["proposedAmountHQ"])*@
+                                           </span>   </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-6">
+
+                                <div class="small-box bg-danger">
+                                    <div class="inner" align="center">
+
+                                        <h6><b> आईoएo द्वारा प्राक्कलित  कार्य </b> </h6>
+                                        <h3>@dt.Rows[0]["totalShasan"]</h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="ion ion-pie-graph"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">
+                                        @*(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["proposedAmountShasan"])*@
+                                          </span>   </a>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-12">
+                <div class="card card-olive  shadow-sm">
+                    <div class="card-header">
+                        <h3 class="card-title">आईoएo द्वारा प्राक्कलित  कार्य के डीo पीo आरo की स्थिति </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="row">
+                            <div class="col-lg-3 col-6">
+
+                                <div class="small-box bg-danger">
+                                    <div class="inner" align="center">
+                                        <h6><b>आईoएo द्वारा आईoडीoएo को प्रेषित डीo पीo आरo</b> </h6>
+                                        <h3> @dt.Rows[0]["totalDPRByPO"]  </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class=" small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["dprproposedAmountPO"])</span>   </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-6" style="display:@(m1.HasPermission("IA")?"none":"block")">
+
+                                <div class="small-box bg-olive">
+                                    <div class="inner" align="center">
+                                        <h6><b>आईoडीoएo द्वारा माo विधायक की सहमति हेतु प्रेषित डीo पीo आरo</b> </h6>
+                                        <h3> @dt.Rows[0]["totalDPRByDM"]  </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-briefcase"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class=" small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["dprproposedAmountDM"])</span>   </a>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-lg-3 col-6" style="display:none">
+
+                                <div class="small-box bg-olive" style="background-color: #0c96bf !important">
+                                    <div class="inner" align="center" style="color:white">
+
+                                        <h6><b> एनoडीoएo द्वारा स्वीकृत <br /> डीo पीo आरo</b></h6>
+                                        <h3>@dt.Rows[0]["totalDPRByHQ"]</h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-building"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["dprproposedAmountHQ"])</span>   </a>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-12">
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header">
+                        <h3 class="card-title"> अनुश्रवण (भौतिक प्रगति) </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-2 col-6">
+
+                                <div class="small-box bg-white " style="color:white; background-color: #ff8c00 !important">
+                                    <div class="inner" align="center" style="color:white">
+                                        <h6><b>स्वीकृत कार्य</b> </h6>
+                                        <h3> @dt.Rows[0]["totalDPRByShasan"]  </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-upload"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" style="color:white !important" class=" small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["dprproposedAmountShasan"])</span>   </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #e7e2e2!important">
+                                    <div class="inner" align="center">
+                                        <h6><b>निविदा प्रक्रिया प्रारम्भ</b> </h6>
+                                        <h3> @dt.Rows[0]["TenderStart"]  </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class=" small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["TenderStartAmount"])</span>   </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-6">
+
+                                <div class="small-box bg-warning" style="background-color: #E4D00A !important">
+                                    <div class="inner" align="center">
+                                        <h6><b>निविदा प्रक्रिया पूर्ण</b> </h6>
+                                        <h3> @dt.Rows[0]["TenderEnd"] </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-briefcase"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class=" small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["TenderEndAmount"])</span>   </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-2 col-6">
+
+                                <div class="small-box bg-olive" style="background-color: #48c18b !important">
+                                    <div class="inner" align="center" style="color:white">
+
+                                        <h6><b> कार्य प्रारम्भ</b></h6>
+                                        <h3>@dt.Rows[0]["WorkStarted"]</h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-building"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["WorkStartedAmount"])</span>   </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-2 col-6">
+
+                                <div class="small-box bg-danger" style="background-color: #045D5D !important">
+                                    <div class="inner" align="center">
+
+                                        <h6><b> कार्य पूर्ण </b> </h6>
+                                        <h3>@dt.Rows[0]["WorkDone"]</h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="ion ion-pie-graph"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["WorkDoneAmount"])</span>   </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-2 col-6">
+
+                                <div class="small-box bg-danger" style="background-color:#f75892 !important">
+                                    <div class="inner" align="center">
+
+                                        <h6><b> अनारम्भ </b> </h6>
+                                        <h3>@dt.Rows[0]["UnstartedWork"]</h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="ion ion-pie-graph"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" style="display:none" class="small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> 0)</span>   </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-12">
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header" style="background-color:darkgoldenrod">
+                        <h3 class="card-title">अनुश्रवण (वित्तीय प्रगति) </h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-2 col-6">
+
+                                <div class="small-box bg-white " style="color: white; background-color: #e7e2e2 !important">
+                                    <div class="inner" align="center" style="color:black">
+                                        <h6><b>स्वीकृत धनराशि</b> </h6>
+                                        <h5> <i class="fa fa-rupee-sign"></i> @dt.Rows[0]["dprproposedAmountShasan"]  </h5>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-upload"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" style="color:white" class=" small-box-footer"><span style="font-weight:800"></span>   </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #E4D00A !important">
+                                    <div class="inner" align="center">
+                                        <h6><b>निर्गत धनराशि </b> </h6>
+                                        <h5> <i class="fa fa-rupee-sign"></i> @dt.Rows[0]["PaidAmountBySuda"]  </h5>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class=" small-box-footer">   </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-6">
+
+                                <div class="small-box bg-warning" style="background-color: #48c18b !important">
+                                    <div class="inner" align="center" style="color:white">
+                                        <h6><b> व्यय धनराशि</b> </h6>
+                                        <h5><i class="fa fa-rupee-sign"></i> @dt.Rows[0]["ExpenseAmountByDistrict"] </h5>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-briefcase"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" style="color:white !important" class=" small-box-footer"><span style="font-weight:800"></span>   </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-2 col-6">
+
+                                <div class="small-box bg-danger" style="background-color:#f75892 !important">
+                                    <div class="inner" align="center">
+
+                                        <h6><b> अवशेष धनराशि </b> </h6>
+                                        <h5><i class="fa fa-rupee-sign"></i> @dt.Rows[0]["RemainingAmountToExpense"]</h5>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="ion ion-pie-graph"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800"></span>   </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-6" style="display:none">
+
+                                <div class="small-box bg-danger" style="background-color: #045D5D !important">
+                                    <div class="inner" align="center">
+
+                                        <h6><b> आईoडीoएo से प्राप्त उपयोगिता प्रमाण पत्र (धनराशि) </b> </h6>
+                                        <h5><i class="fa fa-rupee-sign"></i> 0</h5>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="ion ion-pie-graph"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800"></span>   </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-12">
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header" style="background-color:blueviolet">
+                        <h3 class="card-title">द्वितीय किश्त के प्रस्तावों की स्थिति</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #e7e2e2!important">
+                                    <div class="inner" align="center">
+                                        <h6><b>कार्यदायी संस्था द्वारा प्रेषित प्रस्ताव</b> </h6>
+                                        <h3> @dt.Rows[0]["ProposedFor2ndIns"]  </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["ProposedAmountFor2ndIns"])</span>   </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-warning">
+                                    <div class="inner" align="center">
+                                        <h6><b>जनपद की सहमति  </b> </h6>
+                                        <h3>  @dt.Rows[0]["ProposalApprovedFor2ndIns"] </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["ProposalAmountApprovedFor2ndIns"])</span>   </a>
+
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #f75892 !important">
+                                    <div class="inner" align="center">
+                                        <h6><b>जनपद की सहमति के लिए लंबित </b> </h6>
+                                        <h3> @dt.Rows[0]["pendingForApproval"]  </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["pendingAmountForApproval"])</span>   </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #48c18b !important">
+                                    <div class="inner" align="center">
+                                        <h6><b>जनपद द्वारा कोषागार पर द्वितीय किश्त प्रेषित    </b> </h6>
+                                        <h3>  @dt.Rows[0]["ProposalSendOnKoshagarFor2ndIns"] </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["ProposalAmountSendOnKoshagarFor2ndIns"])</span>   </a>
+
+                                </div>
+                            </div>
+
+                            
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #f75892 !important">
+                                    <div class="inner" align="center">
+                                        <h6><b>जनपद द्वारा द्वितीय किश्त के बिल बनाने हेतु लंबित    </b> </h6>
+                                        <h3>  @dt.Rows[0]["ProposalFor2ndInsPendingAtIDA"] </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["ProposedAmountFor2ndInsPendingAtIDA"])</span>   </a>
+
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #48c18b  !important">
+                                    <div class="inner" align="center" style="color:white">
+                                        <h6><b>जनपद द्वारा भुगतानित द्वितीय किश्त </b> </h6>
+                                        <h3> @dt.Rows[0]["PaidWorks2ndIns"] </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-briefcase"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class="small-box-footer"><span style="font-weight:800">(<i class="fa fa-rupee-sign"></i> @dt.Rows[0]["Paid2ndInstallment"])</span>   </a>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-12" style="display:none">
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header" style="background-color:blueviolet">
+                        <h3 class="card-title">तृतीय किश्त के प्रस्तावों की स्थिति (कुल वांछित प्रस्ताव - <b>0</b>)</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #e7e2e2!important">
+                                    <div class="inner" align="center">
+                                        <h6><b> वेंडर द्वारा प्राप्त प्रस्ताव  </b> </h6>
+                                        <h3> 0  </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class=" small-box-footer"><span style="font-weight:800"></span>   </a>
+                                </div>
+                            </div>
+
+
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #48c18b !important">
+                                    <div class="inner" align="center">
+                                        <h6><b>आईoडीoएo द्वारा निरिक्षण पूर्ण</b> </h6>
+                                        <h3>  0  </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class=" small-box-footer">   </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-warning" style="background-color: #f75892 !important">
+                                    <div class="inner" align="center" style="color:white">
+                                        <h6><b> आईoडीoएo की सहमति </b> </h6>
+                                        <h3> 0 </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-briefcase"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" style="color:white !important" class=" small-box-footer"><span style="font-weight:800"></span>   </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #e7e2e2!important">
+                                    <div class="inner" align="center">
+                                        <h6><b>आईoडीoएo की असहमति   </b> </h6>
+                                        <h3> 0  </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a href="javascript:void(0)" class=" small-box-footer"><span style="font-weight:800"></span>   </a>
+                                </div>
+                            </div>
+
+
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-white" style="background-color: #48c18b !important">
+                                    <div class="inner" align="center">
+                                        <h6><b>आईoडीoएo पर लंबित प्रस्ताव  </b> </h6>
+                                        <h3>  0  </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" class=" small-box-footer">   </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-6">
+
+                                <div class="small-box bg-warning" style="background-color: #f75892 !important">
+                                    <div class="inner" align="center" style="color:white">
+                                        <h6><b>वेंडर को प्राप्त तृतीय किश्त   </b> </h6>
+                                        <h3> 0 </h3>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa fa-briefcase"></i>
+                                    </div>
+                                    <a target="_blank" href="javascript:void(0)" style="color:white !important" class=" small-box-footer"><span style="font-weight:800"></span>   </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            @*<div class="col-md-12">
+               <table class="table dataTable table-bordered" >
+                   <thead>
+                       <tr>
+                           <th>
+                               क्रमांक
+                           </th>
+                           <th>
+                               यूजरनाम
+                           </th>
+                           <th>
+                               माननीय विधायक का नाम
+                           </th>
+                           <th>
+                               कुल प्रेषित प्रस्ताव
+                           </th>
+                           <th>
+                               प्रस्ताव में प्रेषित कार्य
+                           </th>
+                       </tr>
+                      
+                   </thead>
+                   <tbody>
+                       @foreach(System.Data.DataRow dr in dtMLAWise.Rows)
+                       {
+                           <tr>
+                               <td>
+                                   @k
+                               </td>
+                               <td>
+                                   @dr["username"]
+                               </td>
+                               <td>
+                                   @dr["VidhayakName"]
+                               </td>
+                               <td>
+                                   @dr["Proposals"]
+                               </td>
+                               <td>
+                                   @dr["totalWork"]
+                               </td>
+                           </tr>
+                           k = k + 1;
+                           totalProposals = totalProposals + Convert.ToInt32(dr["Proposals"].ToString());
+                           totalWorks=totalWorks+ Convert.ToInt32(dr["totalWork"].ToString());
+                       }
+                   </tbody>
+                   <tfoot>
+                       <tr>
+                           <td>
+                               <b> कुल विधायक   @(k-1)</b>
+                           </td>
+                           <td>
+                              
+                           </td>
+                           <td>
+                              
+                           </td>
+                           <td>
+                               <b> @totalProposals</b>
+                           </td>
+                           <td>
+                               <b> @totalWorks</b>
+                           </td>
+                       </tr>
+                   </tfoot>
+               </table>
+            </div>*@
+
+            @if (m1.HasPermission("dprSanction"))
+            {
+                <div class="col-md-12" style="display:none">
+
+                    <div class="card card-olive">
+                        <div class="card-header" style="background-color: #8b008b;color:white">
+                            <h3 class="card-title">कार्यों की स्थिति</h3>
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+
+                                    <div class="card">
+
+
+                                        <div class="card-body">
+                                            <div class="green_box p-2 p-lg-6 h-100">
+
+                                                <div class="row">
+                                                    <div id="anudanWiseBasti" style="height: 270px; width: 100%;"></div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="card">
+
+
+                                        <div class="card-body">
+                                            <div class="green_box p-2 p-lg-6 h-100">
+
+                                                <div class="row">
+                                                    <div id="anudanWarKarya" style="height: 270px; width: 100%;"></div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-4" style="display:none">
+                                    <div class="card">
+
+
+                                        <div class="card-body">
+                                            <div class="green_box p-2 p-lg-6 h-100">
+
+                                                <div class="row">
+                                                    <div id="workTypeWiseAnudanwise" style="height: 270px; width: 100%;"></div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card">
+
+
+                                        <div class="card-body">
+                                            <div class="green_box p-2 p-lg-6 h-100">
+
+                                                <div class="row">
+                                                    <div id="scspPie" style="height: 270px; width: 100%;"></div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+
+
+                                        <div class="card-body">
+                                            <div class="green_box p-2 p-lg-6 h-100">
+
+                                                <div class="row">
+                                                    <div id="workTypeWiseSCSPwise" style="height: 270px; width: 100%;"></div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        </div>
+    </section>
+    <!--<script>-->
+
+        @*var pp37 = {
+            animationEnabled: true,
+            exportEnabled: true,
+            title: {
+                text: "कार्यो की भौतिक प्रगति (अनुदान 37)"
+            },
+            data: [{
+                type: "pie",
+                startAngle: 45,
+                showInLegend: "true",
+                legendText: "{label}",
+                indexLabel: "{label} ({y})",
+                yValueFormatString: "#,##0.#" % "",
+                dataPoints: [
+                    { label: "निदेशालय द्वारा स्वीकृत", y: 2 },
+                    { label: "बजट का आवंटन", y: 2 },
+                    { label: "निविदा अनुमोदित", y: 2 },
+                    { label: "कार्यादेश निर्गत", y: 1 },
+                    { label: "कार्य प्रगति पर", y: 1 }
+                ]
+            }]
+        };
+        $("#pp37").CanvasJSChart(pp37);
+
+
+
+        var fp37 = {
+            animationEnabled: true,
+            exportEnabled: true,
+            title: {
+                text: "कार्यो की वित्तीय प्रगति (अनुदान 37)"
+            },
+            data: [{
+                type: "pie",
+                startAngle: 45,
+                showInLegend: "true",
+                legendText: "{label}",
+                indexLabel: "{label} ({y})",
+                yValueFormatString: "#,##0.#" % "",
+                dataPoints: [
+                    { label: "बजट आवंटन (करोड़ में )", y: 75.5 },
+                    { label: "बजट अनुमोदित (करोड़ में )", y: 50.02 },
+                    { label: "निर्गत धनराशि (करोड़ में )", y: 45 },
+                    { label: "व्यय धनराशि (करोड़ में )", y: 35.02 },
+                    { label: "उपलब्ध धनराशि (करोड़ में )", y: 9.98 }
+                ]
+            }]
+        };
+        $("#fp37").CanvasJSChart(fp37);
+
+
+        var anudanWiseBasti = {
+            animationEnabled: true,
+            exportEnabled: true,
+            title: {
+                text: "Member Wise Work (In Qty)"
+            },
+            data: [{
+                type: "doughnut",
+                innerRadius: "40%",
+                showInLegend: true,
+                legendText: "{label}",
+                indexLabel: "{label}: #percent%",
+                dataPoints: [
+                    { label: "MLA", y: @dtAnudanwarKarya.Rows[1][0], color: "#008B8B" },
+                    { label: "MLC", y: @dtAnudanwarKarya.Rows[0][0], color: "#FF8C00" }
+                ]
+            }]
+        };
+        $("#anudanWiseBasti").CanvasJSChart(anudanWiseBasti);
+
+
+        var anudanWarKarya = {
+            animationEnabled: true,
+            exportEnabled: true,
+            title: {
+                text: "Member Wise Work (In Qty)"
+            },
+            data: [{
+                type: "doughnut",
+                innerRadius: "40%",
+                showInLegend: true,
+                yValueFormatString: "#,##0.#" % "",
+                dataPoints: [
+                    { label: "MLA", y: @dtAnudanWiseAmount.Rows[0][0], color: "#8B008B" },
+                    { label: "MLC", y: @dtAnudanWiseAmount.Rows[1][0], color: "#FFA500" }
+                ]
+            }]
+        };
+        $("#anudanWarKarya").CanvasJSChart(anudanWarKarya);
+
+        var workTypeWiseAnudanwise = {
+            animationEnabled: true,
+            title: {
+                text: "कार्य के प्रकार वार"
+            },
+            axisY: {
+                title: " कार्य"
+            },
+            toolTip: {
+                shared: true,
+                reversed: true
+            },
+            data: [{
+                type: "stackedColumn",
+                name: "अनुदान 83",
+                showInLegend: "true",
+                yValueFormatString: "#,##0.#" % "",
+                dataPoints: [
+                    { y: 2, label: "इंटरलॉकिंग रोड  " },
+                    { y: 3, label: "सीo सीo रोड " },
+                    { y: 2, label: "नाली" },
+                    { y: 0, label: "मार्ग प्रकाश" },
+                    { y: 1, label: "इंटरलॉकिंग रोड व नाली" },
+                    { y: 1, label: "सीo सीo रोड व नाली" }
+                ]
+            },
+            {
+                type: "stackedColumn",
+                name: "अनुदान 37",
+                showInLegend: "true",
+                yValueFormatString: "#,##0.#" % "",
+                dataPoints: [
+                    { y: 3, label: "इंटरलॉकिंग रोड " },
+                    { y: 1, label: "सीo सीo रोड " },
+                    { y: 2, label: "नाली" },
+                    { y: 1, label: "मार्ग प्रकाश" },
+                    { y: 2, label: "इंटरलॉकिंग रोड व नाली" },
+                    { y: 1, label: "सीo सीo रोड व नाली" }
+                ]
+            }]
+        };
+
+        $("#workTypeWiseAnudanwise").CanvasJSChart(workTypeWiseAnudanwise);
+
+        var workTypeWiseSCSPwise = {
+            animationEnabled: true,
+            exportEnabled: true,
+            title: {
+                text: "कार्य के प्रकार के अनुसार"
+            },
+            toolTip: {
+                shared: true,
+                reversed: true
+            },
+            data: [{
+                type: "pie",
+                name: "कार्य का नाम",
+                showInLegend: "true",
+                legendText: "{label}",
+                indexLabel: "{label}: #percent%",
+                dataPoints: [
+                    { y: @dtWorkWise.Rows[0][0], label: "@dtWorkWise.Rows[0][1]" },
+                    { y: @dtWorkWise.Rows[1][0], label: "@dtWorkWise.Rows[1][1]" },
+                    { y: @dtWorkWise.Rows[2][0], label: "@dtWorkWise.Rows[2][1]" },
+                    { y: @dtWorkWise.Rows[3][0], label: "@dtWorkWise.Rows[3][1]" },
+                    { y: @dtWorkWise.Rows[4][0], label: "@dtWorkWise.Rows[4][1]" },
+                    { y: @dtWorkWise.Rows[5][0], label: "@dtWorkWise.Rows[5][1]" }
+                ]
+            }]
+        }
+
+        $("#workTypeWiseSCSPwise").CanvasJSChart(workTypeWiseSCSPwise);
+
+        var scspPie = {
+            animationEnabled: true,
+            exportEnabled: true,
+            title: {
+                text: "एस० सी० एस० पी० योजना"
+            },
+            data: [{
+                type: "doughnut",
+                innerRadius: "40%",
+                showInLegend: true,
+                legendText: "{label}",
+                indexLabel: "{label}: #percent%",
+                dataPoints: [
+                    { label: "एस० सी० एस० पी० ", y: @dtAnudanwarKarya.Rows[2][0], color: "#8B008B" }
+                ]
+            }]
+        };
+        $("#scspPie").CanvasJSChart(scspPie);*@
+
+    <!--</script>-->
+
+}

@@ -1,0 +1,1233 @@
+﻿@model GramVikas.Models.newWork
+<style>
+    input[type=checkbox] {
+        margin-top: 10px;
+    }
+</style>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h5 class="m-0">2023-24 व गत वित्तीय वर्ष के कार्यों का विवरण दर्ज करें  </h5>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("oldwork","Master")">2023-24 व गत वित्तीय वर्ष क कार्यों का विवरण देखें  </a></li>
+                    <li class="breadcrumb-item active">कार्यों का विवरण दर्ज करें    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+            <form id="formWork">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h4 class="card-title">प्रस्तावक का विवरण (एडमिन लॉगिन हेतु ) </h4>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="">
+                                    <div>
+                                        <div class="form-group row">
+
+
+                                            <label class="col-sm-2 col-form-label">मण्डल चुनें  </label>
+                                            <div class="col-sm-4">
+                                                <select data-toggle="tooltip" class="form-control form-control-round" id="vidhayakZoneId" tabindex="1"></select>
+                                                @Html.HiddenFor(model => model.vidhayakZoneId, new { @Id = "hfVidhayakZoneId" })
+                                            </div>
+                                            <label class="col-sm-2 col-form-label">जनपद चुनें </label>
+                                            <div class="col-sm-4">
+                                                <select data-toggle="tooltip" class="form-control form-control-round" id="vidhayakDistrictId" tabindex="2"></select>
+                                                @Html.HiddenFor(model => model.vidhayakDistrictId, new { @Id = "hfVidhayakDistrictId" })
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-2 col-form-label">विधायक चुनें </label>
+                                            <div class="col-sm-4">
+
+                                                <select data-toggle="tooltip" class="form-control form-control-round" id="vidhayakId" tabindex="4"></select>
+                                                @Html.HiddenFor(model => model.vidhayakId, new { @Id = "hfVidhayakId" })
+                                                <select data-toggle="tooltip" class="form-control form-control-round" id="vidhayakDetailId" tabindex="4"></select>
+
+                                            </div>
+
+
+                                            <label class="col-sm-2 col-form-label">क्षेत्र का प्रकार चुनें </label>
+                                            <div class="col-sm-4">
+                                                <select data-toggle="tooltip" class="form-control form-control-round" id="vidhayakSeatTypeId" tabindex="3"></select>
+                                                @Html.HiddenFor(model => model.vidhayakSeatTypeId, new { @Id = "hfVidhayakSeatTypeId" })
+                                            </div>
+
+
+
+
+                                            <label class="col-sm-2 col-form-label">क्षेत्र चुनें </label>
+                                            <div class="col-sm-4">
+
+                                                <select data-toggle="tooltip" class="form-control form-control-round" id="vidhayakSeatId" tabindex="4"></select>
+                                                @Html.HiddenFor(model => model.vidhayakSeatId, new { @Id = "hfVidhayakSeatId" })
+
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+
+
+                                            <label class="col-sm-2 col-form-label">चुनावी सत्र चुनें </label>
+                                            <div class="col-sm-4">
+                                                <select data-toggle="tooltip" class="form-control form-control-round" id="vidhayakElectionYearId" tabindex="5"></select>
+                                                @Html.HiddenFor(model => model.vidhayakElectionYearId, new { @Id = "hfVidhayakElectionYearId" })
+                                            </div>
+
+                                            <label class="col-sm-2 col-form-label">माननीय विधायक का नाम </label>
+                                            <div class="col-sm-4">
+                                                @Html.TextBoxFor(model => model.vidhayakName, new { @class = "form-control form-control-round" })
+                                            </div>
+
+                                            <label class="col-sm-2 mt-2 col-form-label">नोडल जनपद चुनें</label>
+                                            <div class="col-sm-4 mt-2">
+
+                                                <select data-toggle="tooltip" class="form-control form-control-round" id="nodalDistrictId" tabindex="6"></select>
+                                                @Html.HiddenFor(model => model.nodalDistrictId, new { @Id = "hfNodalDistrictId" })
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-12">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h4 class="card-title">कार्य योजना </h4>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="">
+                                    <h5 style="color:red">कृपया नीचे दी गई प्रविष्टियां हिंदी में यूनिकोड में भरें </h5>
+                                    <div>
+
+
+
+
+                                        <div class="form-group row">
+                                            <div class="col-md-12  mb-2">
+                                                <div class="row">
+                                                    <label class="col-md-2 col-form-label">कार्य का विवरण (*) </label>
+                                                    <div class="col-md-10">
+
+                                                        @Html.TextBoxFor(model => model.workName, new { @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "5" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">मण्डल (*)</label>
+                                                    <div class="col-md-8">
+                                                        @Html.HiddenFor(modal => modal.workId)
+                                                        @Html.HiddenFor(modal => modal.optMode)
+                                                        @Html.HiddenFor(modal => modal.guidDetail)
+                                                        <select id="zoneId" class="form-control"></select>
+                                                        @Html.HiddenFor(modal => modal.zoneId, new { @id = "hfZoneId" })
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">जनपद (*)</label>
+                                                    <div class="col-md-8">
+
+                                                        <select id="districtId" class="form-control"></select>
+                                                        @Html.HiddenFor(modal => modal.districtId, new { @id = "hfDistrictId" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">क्षेत्र का प्रकार (*)</label>
+                                                    <div class="col-md-8">
+
+                                                        <select id="typeId" class="form-control">
+                                                            <option value="-1">चुनें</option>
+                                                            <option value="Rural">ग्रामीण</option>
+                                                            <option value="Urban">शहरी</option>
+                                                        </select>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">निकाय (*)</label>
+                                                    <div class="col-md-8">
+
+                                                        <select id="divisionId" class="form-control"></select>
+                                                        @Html.HiddenFor(modal => modal.divisionId, new { @id = "hfDivisionId" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">वार्ड (*)</label>
+                                                    <div class="col-md-8">
+
+                                                        <select id="wardId" class="form-control"></select>
+                                                        @Html.HiddenFor(modal => modal.wardId, new { @id = "hfWardId" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">बस्ती (*)</label>
+                                                    <div class="col-md-8">
+                                                        <select id="bastiId" class="form-control"></select>
+                                                        @Html.HiddenFor(modal => modal.bastiId, new { @id = "hfBastiId" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">वित्तीय वर्ष (*)</label>
+                                                    <div class="col-md-8">
+                                                        <select data-toggle="tooltip" class="form-control form-control-round" id="yearId" tabindex="13"></select>
+                                                        @Html.HiddenFor(model => model.yearId, new { @Id = "hfYearId" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-4" style="display:none">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">प्रस्तावक का नाम </label>
+                                                    <div class="col-md-8">
+                                                        @Html.TextBoxFor(model => model.referenceName, new { @class = "form-control form-control-info form-control-round", @tabindex = "7" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4" style="display:none">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">प्रस्तावक का पदनाम </label>
+                                                    <div class="col-md-8">
+                                                        @Html.TextBoxFor(model => model.sambodhitMahanubhav, new { @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "8" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">कार्य का प्रकार (*)</label>
+                                                    <div class="col-md-8">
+
+                                                        <select data-toggle="tooltip" class="form-control form-control-round" id="workTypeId" tabindex="4"></select>
+                                                        @Html.HiddenFor(model => model.workTypeId, new { @Id = "hfWorkTypeId" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 mb-2">
+                                                <div class="row">
+                                                    <label class="col-sm-2 col-form-label">क्षेत्र का प्रकार चुनें </label>
+                                                    <div class="col-sm-4">
+                                                        <select data-toggle="tooltip" class="form-control form-control-round" id="seatTypeId" tabindex="3"></select>
+                                                        @Html.HiddenFor(model => model.seatTypeId, new { @Id = "hfSeatTypeId" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4 mb-2">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">चुनावी सत्र (*) </label>
+                                                    <div class="col-md-8">
+
+                                                        <select data-toggle="tooltip" class="form-control form-control-round" id="electionYearId" tabindex="4"></select>
+                                                        @Html.HiddenFor(model => model.electionYearId, new { @Id = "hfElectionYearId" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 mb-2">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">
+                                                        अनुमानित मात्रा (*)
+                                                    </label>
+                                                    <div class="col-md-8">
+                                                        @Html.TextBoxFor(model => model.qty, new { @class = "form-control numberonly form-control-info form-control-round", @required = "required", @tabindex = "11" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4 mb-2" style="display:none">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">
+                                                        अनुमानित लागत (*)
+                                                    </label>
+                                                    <div class="col-md-8">
+                                                        @Html.TextBoxFor(model => model.proposedAmount, new { @class = "form-control numberonly form-control-info form-control-round", @required = "required", @tabindex = "11" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4" style="display:none">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">
+                                                        कार्य की प्रस्तावित दिनांक (*)
+
+                                                    </label>
+                                                    <div class="col-md-8">
+                                                        @if (Model.proposedDate.ToString().Contains("000") || Model.proposedDate.ToString().Contains("1900"))
+                                                        {
+
+
+                                                            <input id="proposedDate" type="date" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.proposedDate, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+
+                                            <div class="col-md-4">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">कार्य प्रारम्भ के पूर्व की स्थिति  (*)</label>
+                                                    <div class="col-md-8">
+                                                        @Html.TextBoxFor(model => model.recentWorkSatus, new { @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "14" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">कार्य के पहले की फोटो (jpeg, jpg, png , साइज- 1 mb) (*)</label>
+                                                    <div class="col-sm-8">
+                                                        @if (Model.beforePhoto != "" && Model.beforePhoto != null)
+                                                        {
+
+                                                            <div class="col-md-3" style="margin-top:5px">
+                                                                <a id="beforePhotoLink" class="btn btn-info btn-xs" href="@Model.beforePhoto.Replace("~","")" target="_blank"> View File</a>
+                                                            </div>
+
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="col-md-9" style="margin-top:5px">
+                                                                <input type="file" id="beforePhoto" onchange="uploadFiles('beforePhoto')" />
+                                                            </div>
+                                                        }
+
+                                                        @Html.TextBoxFor(modal => Model.beforePhoto, new { @class = "form-control", @required = "required", @style = "display:none" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">
+                                                        माo विधायक द्वारा एनoडीoएo को प्रेषित
+
+                                                    </label>
+                                                    <div class="col-md-2">
+                                                        @if (Model.isProposedByULB)
+                                                        {
+                                                            <input id="isProposedByULB" type="checkbox" checked />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input id="isProposedByULB" type="checkbox" />
+                                                        }
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        @if (Model.anumodanDate.ToString().Contains("000") || Model.anumodanDate.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="anumodanDate" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.anumodanDate, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">
+                                                        एनoडीoएo द्वारा आईoडीoएo को प्रेषित
+
+                                                    </label>
+                                                    <div class="col-md-2">
+                                                        @if (Model.isConfirmByDistrict)
+                                                        {
+                                                            <input id="isConfirmByDistrict" type="checkbox" checked />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input id="isConfirmByDistrict" type="checkbox" />
+                                                        }
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        @if (Model.dateofApprovalOfDistrict.ToString().Contains("000") || Model.dateofApprovalOfDistrict.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="dateofApprovalOfDistrict" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.dateofApprovalOfDistrict, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">
+                                                        आईoडीoएo द्वारा आईoएo को प्रेषित
+
+                                                    </label>
+                                                    <div class="col-md-2">
+                                                        @if (Model.isConfirmByHQ)
+                                                        {
+                                                            <input id="isConfirmByHQ" type="checkbox" checked />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input id="isConfirmByHQ" type="checkbox" />
+                                                        }
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        @if (Model.dateofApprovalOfHQ.ToString().Contains("000") || Model.dateofApprovalOfHQ.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="dateofApprovalOfHQ" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.dateofApprovalOfHQ, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">
+                                                        आईoएo द्वारा आंकलित
+                                                    </label>
+                                                    <div class="col-md-2">
+                                                        @if (Model.isConfirmByShasan)
+                                                        {
+                                                            <input id="isConfirmByShasan" type="checkbox" checked />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input id="isConfirmByShasan" type="checkbox" />
+                                                        }
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        @if (Model.dateofApprovalOfShasan.ToString().Contains("000") || Model.dateofApprovalOfShasan.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="dateofApprovalOfShasan" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.dateofApprovalOfShasan, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="card card-primary">
+                            <div class="card-header">
+                                <h4 class="card-title">डीoपीoआरo की स्थिति दर्ज करें </h4>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="">
+
+                                    <div>
+                                        <div class="form-group row">
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">डीoपीoआरo अपलोड करें (*) </label>
+                                                    <div class="col-md-8">
+
+                                                        @if (Model.dprPath != "" && Model.dprPath != null)
+                                                        {
+
+                                                            <div class="col-md-3" style="margin-top:5px">
+                                                                <a id="dprPathLink" class="btn btn-info btn-xs" href="@Model.dprPath.Replace("~","")" target="_blank"> View File</a>
+                                                            </div>
+
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="col-md-9" style="margin-top:5px">
+                                                                <input type="file" id="dprPath" onchange="uploadFiles('dprPath')" />
+                                                            </div>
+                                                        }
+
+                                                        @Html.TextBoxFor(modal => Model.dprPath, new { @class = "form-control", @required = "required", @style = "display:none" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4">डीoपीoआरo अपलोड की तिथि  (*)</label>
+                                                    <div class="col-md-2">
+                                                        @if (Model.isDPRByPO)
+                                                        {
+                                                            <input id="isDPRByPO" type="checkbox" checked />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input id="isDPRByPO" type="checkbox" />
+                                                        }
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        @if (Model.dateoFApprovalDPRByPO.ToString().Contains("000") || Model.dateoFApprovalDPRByPO.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="dateoFApprovalDPRByPO" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.dateoFApprovalDPRByPO, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4">आईoएo द्वारा आईoडीoएo को डीoपीoआरo प्रेषण की तिथि   (*)</label>
+
+
+                                                    <div class="col-md-2">
+                                                        @if (Model.isDPRByDistrict)
+                                                        {
+                                                            <input id="isDPRByDistrict" type="checkbox" checked />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input id="isDPRByDistrict" type="checkbox" />
+                                                        }
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        @if (Model.dateofDPRApprovalOfDistrict.ToString().Contains("000") || Model.dateofDPRApprovalOfDistrict.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="dateofDPRApprovalOfDistrict" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.dateofDPRApprovalOfDistrict, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+                                                    </div>
+
+
+
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4">आईoडीoए द्वारा डीoपीoआरo स्वीकृत की तिथि   (*)</label>
+
+                                                    <div class="col-md-2">
+                                                        @if (Model.isDPRByShasan)
+                                                        {
+                                                            <input id="isDPRByShasan" type="checkbox" checked />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input id="isDPRByShasan" type="checkbox" />
+                                                        }
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        @if (Model.dateofDPRApprovalOfShasan.ToString().Contains("000") || Model.dateofDPRApprovalOfShasan.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="dateofDPRApprovalOfShasan" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.dateofDPRApprovalOfShasan, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+                                                    </div>
+
+
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4">आगणित लागत (*)</label>
+                                                    <div class="col-md-8">
+
+                                                        @Html.TextBoxFor(model => model.proposedAmountByHQ, new { @placeholder = "", @class = "form-control numberonly form-control-info form-control-round", @required = "required", @tabindex = "15" })
+
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="card card-warning">
+                            <div class="card-header">
+                                <h4 class="card-title">वित्तीय स्वीकृति की स्थिति  </h4>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="">
+
+                                    <div>
+                                        <div class="form-group row">
+                                            <div class="col-md-4 ">
+                                                <div class="row">
+                                                    <label class="col-md-6 col-form-label">प्रथम किश्त का शासनादेश अपलोड करें  (*) </label>
+                                                    <div class="col-md-6">
+
+                                                        @if (Model.goFile != "" && Model.goFile != null)
+                                                        {
+
+                                                            <div class="col-md-3" style="margin-top:5px">
+                                                                <a id="goFileLink" class="btn btn-info btn-xs" href="@Model.goFile.Replace("~","")" target="_blank"> View File</a>
+                                                            </div>
+
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="col-md-9" style="margin-top:5px">
+                                                                <input type="file" id="goFile" onchange="uploadFiles('goFile')" />
+                                                            </div>
+                                                        }
+
+                                                        @Html.TextBoxFor(modal => Model.goFile, new { @class = "form-control", @required = "required", @style = "display:none" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-6 col-form-label">शासनादेश की तिथि (*)</label>
+                                                    <div class="col-md-6">
+                                                        @if (Model.goDate.ToString().Contains("000") || Model.goDate.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="goDate" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.goDate, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-6 col-form-label">आईoडीoए द्वारा स्वीकृत प्रथम किश्त की धनराशि (*)</label>
+                                                    <div class="col-md-6">
+
+                                                        @Html.TextBoxFor(model => model.firstEMIRecieved, new { @placeholder = "", @class = "form-control numberonly form-control-info form-control-round", @required = "required", @tabindex = "15" })
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-6 col-form-label">आईoडीoए द्वारा आईoएo को प्रेषित पत्र अपलोड करें    (*)</label>
+                                                    <div class="col-md-6">
+                                                        @if (Model.frstInstallmentLetterByHQ != "" && Model.frstInstallmentLetterByHQ != null)
+                                                        {
+
+                                                            <div class="col-md-3" style="margin-top:5px">
+                                                                <a id="frstInstallmentLetterByHQLink" class="btn btn-info btn-xs" href="@Model.frstInstallmentLetterByHQ.Replace("~","")" target="_blank"> View File</a>
+                                                            </div>
+
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="col-md-9" style="margin-top:5px">
+                                                                <input type="file" id="frstInstallmentLetterByHQ" onchange="uploadFiles('frstInstallmentLetterByHQ')" />
+                                                            </div>
+                                                        }
+
+                                                        @Html.TextBoxFor(modal => Model.frstInstallmentLetterByHQ, new { @class = "form-control", @required = "required", @style = "display:none" })
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-6 col-form-label">पत्रांक  (*)</label>
+                                                    <div class="col-md-6">
+                                                        @Html.TextBoxFor(model => model.frstInstallmentLetterNoByHQ, new { @placeholder = "", @class = "form-control numberonly form-control-info form-control-round", @required = "required", @tabindex = "15" })
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-6 col-form-label">पत्र की तिथि  (*)</label>
+                                                    <div class="col-md-6">
+
+                                                        @if (Model.firstInstallmentByHQOnDate.ToString().Contains("000") || Model.firstInstallmentByHQOnDate.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="firstInstallmentByHQOnDate" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.firstInstallmentByHQOnDate, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="card card-gray">
+                            <div class="card-header">
+                                <h4 class="card-title">अनुश्रवण </h4>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="">
+
+                                    <div>
+                                        <div class="form-group row">
+                                            <div class="col-md-4 ">
+                                                <div class="row">
+                                                    <label class="col-md-4 col-form-label">निविदा की स्थिति  </label>
+                                                    <div class="col-md-8">
+                                                        <select data-toggle="tooltip" class="form-control form-control-round" id="tenderStatusId" tabindex="13"></select>
+                                                        @Html.HiddenFor(model => model.tenderStatusId, new { @Id = "hftenderStatusId" })
+
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">निविदा प्रारम्भ की तिथि  (*)</label>
+                                                    <div class="col-md-8">
+                                                        @if (Model.tenderStartDate.ToString().Contains("000") || Model.tenderStartDate.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="tenderStartDate" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.tenderStartDate, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">निविदा पूर्ण की तिथि  (*)</label>
+                                                    <div class="col-md-8">
+
+                                                        @if (Model.tenderEndDate.ToString().Contains("000") || Model.tenderEndDate.ToString().Contains("1900"))
+                                                        {
+                                                            <input id="tenderEndDate" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.TextBoxFor(model => model.tenderEndDate, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                        }
+
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label"> ठेकेदार / कार्यदायी संस्था का नाम  (*)</label>
+                                                    <div class="col-md-8">
+                                                        <select data-toggle="tooltip" class="form-control form-control-round" id="vendorId" tabindex="13"></select>
+                                                        @Html.HiddenFor(model => model.vendorId, new { @Id = "hfvendorId" })
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">कार्य की प्रगति की फोटो    (*)</label>
+                                                    <div class="col-md-8">
+
+                                                        @if (Model.progressPhoto1 != "" && Model.progressPhoto1 != null)
+                                                        {
+                                                            <div class="col-md-3" style="margin-top:5px">
+                                                                <a id="progressPhoto1Link" class="btn btn-info btn-xs" href="@Model.progressPhoto1.Replace("~","")" target="_blank"> View File</a>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="col-md-9" style="margin-top:5px">
+                                                                <input type="file" id="progressPhoto1" onchange="uploadFiles('progressPhoto1')" />
+                                                            </div>
+                                                        }
+                                                        @Html.TextBoxFor(modal => Model.progressPhoto1, new { @class = "form-control", @required = "required", @style = "display:none" })
+
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">भौतिक प्रगति (% में ) </label>
+                                                    <div class="col-md-8">
+
+                                                        @Html.TextBoxFor(model => model.workCompletedPercentage, new { @class = "form-control  form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">वित्तीय प्रगति (% में ) </label>
+                                                    <div class="col-md-8">
+
+                                                        @Html.TextBoxFor(model => model.financialWorkCompletedPercentage, new { @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">आईoडीoएo द्वारा निर्गत धनराशि (रुo में ) </label>
+                                                    <div class="col-md-8">
+
+                                                        @Html.TextBoxFor(model => model.PaidAmountBySuda, new { @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">आईoएo द्वारा व्यय धनराशि (रुo में ) </label>
+                                                    <div class="col-md-8">
+
+                                                        @Html.TextBoxFor(model => model.ExpenseAmountByDistrict, new { @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">कार्य पूर्ण की फोटो  </label>
+                                                    <div class="col-md-8">
+                                                        @if (Model.afterPhoto != "" && Model.afterPhoto != null)
+                                                        {
+                                                            <div class="col-md-3" style="margin-top:5px">
+                                                                <a id="afterPhotoLink" class="btn btn-info btn-xs" href="@Model.afterPhoto.Replace("~","")" target="_blank"> View File</a>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="col-md-9" style="margin-top:5px">
+                                                                <input type="file" id="afterPhoto" onchange="uploadFiles('afterPhoto')" />
+                                                            </div>
+                                                        }
+                                                        @Html.TextBoxFor(modal => Model.afterPhoto, new { @class = "form-control", @required = "required", @style = "display:none" })
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="wizard-actions center">
+
+                                                    @if (Model.workId > 0)
+                                                    {
+                                                        <a class="btn btn-primary btn-round float-right" onclick="addEditOldWork()" id="btnSave" tabindex="15">अपडेट करें</a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a class="btn btn-primary btn-round float-right" onclick="addEditOldWork()" id="btnSave" tabindex="15">सेव करें </a>
+                                                    }
+                                                    <a class="btn btn-danger btn-round float-right" href="@Url.Action("oldWork","master")" id="cancel">पीछे जाएं</a>
+                                                    <button type="reset" style="display:none" id="reset"></button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div><!-- /.span -->
+
+
+
+            </form>
+        </div><!-- /.row -->
+
+    </div><!-- /.page-content -->
+</section>
+
+
+
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+    <script type="text/javascript">
+            $(document).ready(function () {
+                @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                $('#TransactionLi').addClass("menu-open");
+                $('#Transaction').addClass("active");</text>
+                }
+
+                // vidhayak Details Start
+
+                VbindZone('vidhayakZoneId', $('#hfVidhayakZoneId').val());
+                VbindDistrict('vidhayakDistrictId', $('#vidhayakZoneId').val(), -1, $('#hfVidhayakDistrictId').val());
+                VbindDistrict('nodalDistrictId', -1, -1, $('#hfNodalDistrictId').val());
+                bindSeatType('vidhayakSeatTypeId', $('#hfVidhayakSeatTypeId').val());
+                bindElectionYear('vidhayakElectionYearId', $("#vidhayakSeatTypeId").val(), $('#hfVidhayakElectionYearId').val());
+                VbindSeat('vidhayakSeatId', $('#vidhayakSeatTypeId').val(), $('#vidhayakDistrictId').val(), $('#hfVidhayakSeatId').val());
+                $("#vidhayakZoneId").change(function () {
+                    VbindDistrict('vidhayakDistrictId', $('#vidhayakZoneId').val(), -1, $('#hfVidhayakDistrictId').val());
+                });
+                $("#vidhayakSeatTypeId").change(function () {
+                    bindElectionYear('vidhayakElectionYearId', $("#vidhayakSeatTypeId").val(), $('#hfVidhayakElectionYearId').val());
+                    VbindSeat('vidhayakSeatId', $('#vidhayakSeatTypeId').val(), $('#vidhayakDistrictId').val(), $('#hfVidhayakSeatId').val());
+
+                    if ($("#vidhayakSeatTypeId").val() == "2") {
+                        $("#vidhayakElectionYearId").attr('disabled', 'disabled');
+                    } else {
+                        $("#vidhayakElectionYearId").removeAttr('disabled');
+                    }
+
+
+                });
+                $("#vidhayakSeatId").change(function () {
+                    bindNodalDistrict('nodalDistrictId', $("#vidhayakSeatId").val(), $("#vidhayakElectionYearId").val(), $("#vidhayakSeatTypeId").val(), $('#hfNodalDistrictId').val());
+                    bindVidhayak('vidhayakName', $("#vidhayakSeatId").val(), $("#vidhayakElectionYearId").val(), $('#hfNodalDistrictId').val());
+                    $("#referenceName").val($("#vidhayakName").val());
+                    $("#sambodhitMahanubhav").val('माननीय विधायक ');
+
+                    });
+                $("#vidhayakElectionYearId").change(function () {
+                    bindNodalDistrict('nodalDistrictId', $("#vidhayakSeatId").val(), $("#vidhayakElectionYearId").val(), $("#vidhayakSeatTypeId").val(), $('#hfNodalDistrictId').val());
+                    bindVidhayak('vidhayakName', $("#vidhayakSeatId").val(), $("#vidhayakElectionYearId").val(), $('#hfNodalDistrictId').val());
+                    $("#referenceName").val($("#vidhayakName").val());
+                    $("#sambodhitMahanubhav").val('माननीय विधायक ');
+                });
+
+                // vidhayak details end
+
+                $("#vidhayakDistrictId").change(function () {
+                    bindVidhayakByDistrictId('vidhayakId', $('#vidhayakDistrictId').val(), $('#hfVidhayakId').val());
+                });
+                $("#vidhayakId").change(function () {
+                    bindVidhayakDetailById('vidhayakDetailId', $('#vidhayakId').val(), -1);
+                });
+                
+
+
+
+                bindSeatType('seatTypeId', $('#hfSeatTypeId').val());
+                bindElectionYear('electionYearId', $("#seatTypeId").val(), $('#hfElectionYearId').val());
+
+                $("#seatTypeId").change(function () {
+                    bindElectionYear('electionYearId', $("#seatTypeId").val(), $('#hfElectionYearId').val());
+                });
+                bindZone('zoneId', $('#hfZoneId').val());
+                bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+                bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+                bindWard('wardId', $('#divisionId').val(), $('#hfWardId').val());
+                bindBasti('bastiId', $('#wardId').val(), $('#hfBastiId').val());
+                //bindSeatType('seatTypeId', $('#hfSeatTypeId').val());
+                bindElectionYear('electionYearId', $("#seatTypeId").val(), $('#hfElectionYearId').val());
+                $("#seatTypeId").change(function () {
+                    bindElectionYear('electionYearId', $("#seatTypeId").val(), $('#hfElectionYearId').val());
+                });
+                $("#zoneId").change(function () {
+                    bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+                });
+                $("#districtId").change(function () {
+                    bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+                });
+                $("#divisionId").change(function () {
+                    bindWard('wardId', $('#divisionId').val(), $('#hfWardId').val());
+                });
+                $("#wardId").change(function () {
+                    bindBasti('bastiId', $('#wardId').val(), $('#hfBastiId').val());
+                });
+                bindYear('yearId', $('#hfYearId').val());
+                $("#divisionId").change(function () {
+                    bindWard('wardId', $('#divisionId').val(), $('#typeId').val(), $('#hfWardId').val());
+                });
+                $("#typeId").change(function () {
+                    bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#typeId').val(), $('#hfDivisionId').val());
+                    bindWard('wardId', $('#divisionId').val(), $('#typeId').val(), $('#hfWardId').val());
+                });
+                bindWorkType('workTypeId', $('#hfWorkTypeId').val());
+                bindVendor('vendorId', $('#hfvendorId').val());
+                bindTenderStatus('tenderStatusId', $('#hftenderStatusId').val());
+
+
+        @if (!( Model.tenderStartDate.ToString().Contains("0001") || Model.tenderStartDate.ToString().Contains("1900")))
+                    {
+                        <text>
+                             $('#tenderStartDate').val(mmddToddMM($('#tenderStartDate').val()));
+                        </text>
+                    }
+
+                @if (!( Model.tenderEndDate.ToString().Contains("0001") || Model.tenderEndDate.ToString().Contains("1900")))
+                    {
+                        <text>
+                            $('#tenderEndDate').val(mmddToddMM($('#tenderEndDate').val()));
+                        </text>
+                    }
+
+
+            @if (!( Model.proposedDate.ToString().Contains("0001") || Model.proposedDate.ToString().Contains("1900")))
+            {
+                <text>
+                $('#proposedDate').val(mmddToddMM($('#proposedDate').val()));
+                </text>
+            }
+            @if (!( Model.anumodanDate.ToString().Contains("0001") || Model.anumodanDate.ToString().Contains("1900")))
+            {
+                <text>
+                $('#anumodanDate').val(mmddToddMM($('#anumodanDate').val()));
+                </text>
+            }
+            @if (!( Model.firstInstallmentByHQOnDate.ToString().Contains("0001") || Model.firstInstallmentByHQOnDate.ToString().Contains("1900")))
+            {
+                <text>
+                $('#firstInstallmentByHQOnDate').val(mmddToddMM($('#firstInstallmentByHQOnDate').val()));
+                </text>
+            }
+
+@if (!( Model.goDate.ToString().Contains("0001") || Model.goDate.ToString().Contains("1900")))
+            {
+                <text>
+                $('#goDate').val(mmddToddMM($('#goDate').val()));
+                </text>
+            }
+
+                @if (!( Model.dateofDPRApprovalOfShasan.ToString().Contains("0001") || Model.dateofDPRApprovalOfShasan.ToString().Contains("1900")))
+            {
+                <text>
+                $('#dateofDPRApprovalOfShasan').val(mmddToddMM($('#dateofDPRApprovalOfShasan').val()));
+                </text>
+            }
+
+                @if (!( Model.dateofDPRApprovalOfHQ.ToString().Contains("0001") || Model.dateofDPRApprovalOfHQ.ToString().Contains("1900")))
+            {
+                <text>
+                $('#dateofDPRApprovalOfHQ').val(mmddToddMM($('#dateofDPRApprovalOfHQ').val()));
+                </text>
+            }
+@if (!( Model.dateofDPRApprovalOfDistrict.ToString().Contains("0001") || Model.dateofDPRApprovalOfDistrict.ToString().Contains("1900")))
+            {
+                <text>
+                $('#dateofDPRApprovalOfDistrict').val(mmddToddMM($('#dateofDPRApprovalOfDistrict').val()));
+                </text>
+            }
+
+                @if (!( Model.dateoFApprovalDPRByPO.ToString().Contains("0001") || Model.dateoFApprovalDPRByPO.ToString().Contains("1900")))
+            {
+                <text>
+                $('#dateoFApprovalDPRByPO').val(mmddToddMM($('#dateoFApprovalDPRByPO').val()));
+                </text>
+            }
+@if (!( Model.dateofApprovalOfShasan.ToString().Contains("0001") || Model.dateofApprovalOfShasan.ToString().Contains("1900")))
+            {
+                <text>
+                $('#dateofApprovalOfShasan').val(mmddToddMM($('#dateofApprovalOfShasan').val()));
+                </text>
+            }
+@if (!( Model.dateofApprovalOfHQ.ToString().Contains("0001") || Model.dateofApprovalOfHQ.ToString().Contains("1900")))
+            {
+                <text>
+                $('#dateofApprovalOfHQ').val(mmddToddMM($('#dateofApprovalOfHQ').val()));
+                </text>
+            }
+
+                @if (!( Model.proposedDate.ToString().Contains("0001") || Model.proposedDate.ToString().Contains("1900")))
+            {
+                <text>
+                $('#proposedDate').val(mmddToddMM($('#proposedDate').val()));
+                </text>
+            }
+
+                @if (!( Model.dateofApprovalOfDistrict.ToString().Contains("0001") || Model.dateofApprovalOfDistrict.ToString().Contains("1900")))
+            {
+                <text>
+                $('#dateofApprovalOfDistrict').val(mmddToddMM($('#dateofApprovalOfDistrict').val()));
+                </text>
+            }
+            })
+
+    </script>
+}

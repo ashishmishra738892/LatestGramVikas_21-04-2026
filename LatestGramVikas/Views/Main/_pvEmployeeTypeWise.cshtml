@@ -1,0 +1,568 @@
+﻿
+@if (Model != null)
+{
+    System.Data.DataTable dtEmployeeType = ((System.Data.DataSet)Model).Tables[0];
+    System.Data.DataTable dtTotalDue = ((System.Data.DataSet)Model).Tables[1];
+    System.Data.DataTable dtDhanrashi = ((System.Data.DataSet)Model).Tables[2];
+    System.Data.DataTable dtWork = ((System.Data.DataSet)Model).Tables[3];
+
+<div class="row">
+    @if (dtEmployeeType.Rows.Count > 0)
+    {
+        dtEmployeeType.DefaultView.Sort = "y DESC";
+        dtEmployeeType = dtEmployeeType.DefaultView.ToTable();
+
+        <div class="col-md-12">
+            <div class="card card-gray">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="ace-icon fa fa-signal"></i>
+                        कार्य की प्रकृति के अनुसार विवरण
+                    </h5>
+                    <div class="card-tools">
+
+
+                        <button type="button" class="btn btn-tool" onclick="getDashboard()">
+                            <i class="fas fa-undo"></i>
+                        </button>
+
+                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="">
+                        <div id="employeeTypeWise"></div>
+
+                        <div class="hr hr8 hr-double"></div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+     $("#employeeTypeWise").insertFusionCharts({
+         type: "column3d",
+         width: "100%",
+         height: "250",
+         dataFormat: "json",
+         dataSource: {
+             chart: {
+
+                 showvalues: "1",
+                 showpercentintooltip: "1",
+                 enablemultislicing: "1",
+                 theme: "fusion"
+             },
+             data: [
+              @foreach (System.Data.DataRow dr in dtEmployeeType.Rows)
+              {
+
+                  object sumObject;
+                  sumObject = dtEmployeeType.Compute("Sum(y)", string.Empty);
+                  var a = ((Convert.ToDecimal(dr["y"].ToString()) * 100) / Convert.ToDecimal(sumObject)).ToString("#.##");
+                  if(a=="")
+                  {
+                      a = "0";
+                  }
+                  if(dr== dtEmployeeType.Rows[dtEmployeeType.Rows.Count-1])
+                  {
+                                          <text>
+
+                                                  { label: "@dr["name"].ToString()", value: @dr["y"].ToString()  }
+                                         </text>
+                   }
+                    else {
+                                         <text>
+
+                                                 { label: "@dr["name"].ToString()", value: @dr["y"].ToString()  },
+                                         </text>
+                       }
+
+              }
+
+             ]
+         }
+     });
+
+        </script>
+    }
+    else
+    {
+        <div class="col-md-12">
+            <div class="card card-gray">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="ace-icon fa fa-signal"></i>
+                        कार्य के प्रकार के अनुसार ग्राफ
+                    </h5>
+                    <div class="card-tools">
+
+
+                        <button type="button" class="btn btn-tool" onclick="getDashboard()">
+                            <i class="fas fa-undo"></i>
+                        </button>
+
+                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="">
+                       <h5>No Records Found</h5>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (dtDhanrashi.Rows.Count > 0)
+    {
+        dtDhanrashi.DefaultView.Sort = "y DESC";
+        dtDhanrashi = dtDhanrashi.DefaultView.ToTable();
+
+        <div class="col-md-6">
+            <div class="card card-olive">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="ace-icon fa fa-signal"></i>
+                        वित्तीय वर्ष वार आवंटित और व्यय धनराशि की स्थिति (लाख में)
+                    </h5>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                            <i class="fas fa-expand"></i>
+                        </button>
+
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="">
+                        <div id="DhanrashiWise"></div>
+                        <div class="hr hr8 hr-double"></div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            $("#DhanrashiWise").insertFusionCharts({
+        type: "msbar3d",
+        width: "100%",
+        height: "300",
+        dataFormat: "json",
+        dataSource: {
+            chart: {
+                showvalues: "1",
+                showpercentintooltip: "1",
+                enablemultislicing: "1",
+                formatNumberScale: "0", 
+                theme: "fusion"
+            },
+
+            categories: [
+                {
+                    category: [
+
+                        @foreach (System.Data.DataRow dr in dtDhanrashi.Rows)
+                                {
+                                    if(dr== dtDhanrashi.Rows[dtDhanrashi.Rows.Count-1])
+                                    {
+                                                            <text>
+
+                                                                    { label: "@dr["name"].ToString()"  }
+                                                           </text>
+                                     }
+                                      else {
+                                                           <text>
+
+                                                                   { label: "@dr["name"].ToString()"  },
+                                                           </text>
+                                         }
+
+                                }
+
+
+                    ]
+                }
+            ],
+            dataset: [
+                {
+                    seriesname: "आवंटित",
+                    data: [
+                        @foreach (System.Data.DataRow dr in dtDhanrashi.Rows)
+                        {
+                            if(dr== dtDhanrashi.Rows[dtDhanrashi.Rows.Count-1])
+                            {
+                                                    <text>
+
+                                                            { value: @dr["allotedAmount"].ToString()  }
+                                                   </text>
+                             }
+                              else {
+                                                   <text>
+
+                                                           { value: @dr["allotedAmount"].ToString()  },
+                                                   </text>
+                                 }
+
+                        }
+                    ]
+                },
+                {
+                    seriesname: "गत वर्ष की अवशेष धनराशि",
+                    data: [
+                        @foreach (System.Data.DataRow dr in dtDhanrashi.Rows)
+                            {
+                                if(dr== dtDhanrashi.Rows[dtDhanrashi.Rows.Count-1])
+                                {
+                                                        <text>
+
+                                                                { value: @dr["RemainingAmount"].ToString()  }
+                                                       </text>
+                                 }
+                                  else {
+                                                       <text>
+
+                                                               { value: @dr["RemainingAmount"].ToString()  },
+                                                       </text>
+                                     }
+
+                            }
+                    ]
+                }
+                ,
+                {
+                    seriesname: "स्वीकृत",
+                    data: [
+                        @foreach (System.Data.DataRow dr in dtDhanrashi.Rows)
+                            {
+                                if(dr== dtDhanrashi.Rows[dtDhanrashi.Rows.Count-1])
+                                {
+                                                        <text>
+
+                                                                { value: @dr["sanctionedAmount"].ToString()  }
+                                                       </text>
+                                 }
+                                  else {
+                                                       <text>
+
+                                                               { value: @dr["sanctionedAmount"].ToString()  },
+                                                       </text>
+                                     }
+
+                            }
+                    ]
+                }
+                 ,
+ {
+     seriesname: "व्यय",
+     data: [
+         @foreach (System.Data.DataRow dr in dtDhanrashi.Rows)
+             {
+                 if(dr== dtDhanrashi.Rows[dtDhanrashi.Rows.Count-1])
+                 {
+                                         <text>
+
+                                                 { value: @dr["PaidAmount"].ToString()  }
+                                        </text>
+                  }
+                   else {
+                                        <text>
+
+                                                { value: @dr["PaidAmount"].ToString()  },
+                                        </text>
+                      }
+
+             }
+     ]
+ }
+            ]
+
+        }
+    });
+
+        </script>
+    }
+
+    @if (dtWork.Rows.Count > 0)
+    {
+        dtWork.DefaultView.Sort = "y DESC";
+        dtWork = dtWork.DefaultView.ToTable();
+
+        <div class="col-md-6">
+            <div class="card card-olive">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="ace-icon fa fa-signal"></i>
+                        वित्तीय वर्ष वार अनुशंसित और स्वीकृत कार्यो की स्थिति
+                    </h5>
+                    <div class="card-tools">
+
+
+
+
+                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="">
+                        <div id="WorkWise"></div>
+                        <div class="hr hr8 hr-double"></div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            $("#WorkWise").insertFusionCharts({
+       type: "msbar3d",
+       width: "100%",
+       height: "300",
+       dataFormat: "json",
+       dataSource: {
+           chart: {
+               showvalues: "1",
+               showpercentintooltip: "1",
+               enablemultislicing: "1",
+               formatNumberScale: "0", 
+               theme: "fusion"
+           },
+
+           categories: [
+               {
+                   category: [
+
+                       @foreach (System.Data.DataRow dr in dtWork.Rows)
+                               {
+                                   if(dr== dtWork.Rows[dtWork.Rows.Count-1])
+                                   {
+                                                           <text>
+
+                                                                   { label: "@dr["name"].ToString()"  }
+                                                          </text>
+                                    }
+                                     else {
+                                                          <text>
+
+                                                                  { label: "@dr["name"].ToString()"  },
+                                                          </text>
+                                        }
+
+                               }
+
+
+                   ]
+               }
+           ],
+           dataset: [
+                 {
+                   seriesname: "अनुशंसित",
+                   data: [
+                       @foreach (System.Data.DataRow dr in dtWork.Rows)
+                       {
+                           if(dr== dtWork.Rows[dtWork.Rows.Count-1])
+                           {
+                                                   <text>
+
+                                                           { value: @dr["TotalWork"].ToString()  }
+                                                  </text>
+                            }
+                             else {
+                                                  <text>
+
+                                                          { value: @dr["TotalWork"].ToString()  },
+                                                  </text>
+                                }
+
+                       }
+                   ]
+               }
+                ,
+                 {
+                   seriesname: "स्वीकृत कार्य",
+                   data: [
+                       @foreach (System.Data.DataRow dr in dtWork.Rows)
+                           {
+                               if(dr== dtWork.Rows[dtWork.Rows.Count-1])
+                               {
+                                                       <text>
+
+                                                               { value: @dr["SanctionedWork"].ToString()  }
+                                                      </text>
+                                }
+                                 else {
+                                                      <text>
+
+                                                              { value: @dr["SanctionedWork"].ToString()  },
+                                                      </text>
+                                    }
+
+                           }
+                   ]
+               }
+                ,
+                 {
+                   seriesname: "अस्वीकृत कार्य",
+                   data: [
+                       @foreach (System.Data.DataRow dr in dtWork.Rows)
+                           {
+                               if(dr== dtWork.Rows[dtWork.Rows.Count-1])
+                               {
+                                                       <text>
+
+                                                               { value: @dr["UnSanctionedWork"].ToString()  }
+                                                      </text>
+                                }
+                                 else {
+                                                      <text>
+
+                                                              { value: @dr["UnSanctionedWork"].ToString()  },
+                                                      </text>
+                                    }
+
+                           }
+                   ]
+               }
+                ,
+                 {
+    seriesname: "कार्य पूर्ण",
+    data: [
+        @foreach (System.Data.DataRow dr in dtWork.Rows)
+            {
+                if(dr== dtWork.Rows[dtWork.Rows.Count-1])
+                {
+                                        <text>
+
+                                                { value: @dr["CompletedWork"].ToString()  }
+                                       </text>
+                 }
+                  else {
+                                       <text>
+
+                                               { value: @dr["CompletedWork"].ToString()  },
+                                       </text>
+                     }
+
+            }
+    ]
+}
+           ]
+
+       }
+   });
+
+        </script>
+    }
+
+
+    @if (dtTotalDue.Rows.Count > 0)
+    {
+        <div class="col-md-12">
+            <div class="card card-gray">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="ace-icon fa fa-signal"></i>
+                        माननीय विधायक की विधायक निधि की वित्तीय स्थिति
+                    </h5>
+                    <div class="card-tools">
+
+
+                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="col-md-12">
+                        <div id="pie"></div>
+
+                        <div class="hr hr8 hr-double"></div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+     $("#pie").insertFusionCharts({
+         type: "pie3d",
+         width: "100%",
+         height: "300%",
+         dataFormat: "json",
+         dataSource: {
+             chart: {
+
+                 showvalues: "1",
+                 showpercentintooltip: "0",
+                 enablemultislicing: "1",
+                 formatNumberScale: "0", 
+                 theme: "fusion"
+             },
+             data: [
+                 {
+                     label: "आवंटित धनराशि",
+                     value: "@dtTotalDue.Rows[0]["allotedAmount"].ToString()"
+                 },
+                 {
+                     label: "स्वीकृत धनराशि",
+                    value: "@dtTotalDue.Rows[0]["SanctionedAmount"].ToString()"
+                },
+                 {
+                     label: "व्यय धनराशि",
+                     value: "@dtTotalDue.Rows[0]["PaidAmount"].ToString()"
+                 },
+                 {
+                     label: "स्वीकृति के लिए शेष धनराशि",
+                     value: "@dtTotalDue.Rows[0]["RemainingAmount"].ToString()"
+                 }
+             ]
+         }
+     });
+
+
+        </script>
+
+    }
+
+
+
+</div>
+
+
+
+
+
+}
+   
+

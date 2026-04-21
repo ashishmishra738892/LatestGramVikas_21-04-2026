@@ -1,0 +1,251 @@
+﻿@model GramVikas.Models.RegisterModel
+
+
+<div class="main-content">
+    <div class="main-content-inner">
+        <div class="breadcrumbs" id="breadcrumbs">
+            <script type="text/javascript">
+                try { ace.settings.check('breadcrumbs', 'fixed') } catch (e) { }
+            </script>
+
+            <ul class="breadcrumb">
+                <li>
+                    <i class="ace-icon fa fa-home home-icon"></i>
+                    <a href="@Url.Action("Index","Home")">Home </a>
+                </li>
+
+               
+                <li class="active">यूज़र्स देखें </li>
+            </ul><!-- /.breadcrumb -->
+
+
+        </div>
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="widget-box">
+                                <div class="widget-header">
+                                    <h4 class="widget-title">Add New User</h4>
+
+                                    <div class="widget-toolbar">
+                                        <a href="#" data-action="collapse">
+                                            <i class="ace-icon fa fa-prev"></i>
+                                        </a>
+                                        <a href="#" data-action="collapse">
+                                            <i class="ace-icon fa fa-chevron-up"></i>
+                                        </a>
+
+                                        <a href="@Url.Action("subDepartmentMaster","Master")" data-action="close">
+                                            <i class="ace-icon fa fa-times"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="widget-body">
+                                    <div class="widget-main">
+                                        <div class="row">
+                                            @using (Html.BeginForm())
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.ValidationSummary("", new { @class = "text-danager" })
+
+                                                <div class="form-group">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">
+                                                            यूज़र का नाम
+                                                        </label>
+                                                        @Html.TextBoxFor(m => m.UserName, new { @class = "form-control" })
+                                                        @Html.HiddenFor(m => m.RestaurentId)
+                                                        @Html.HiddenFor(m => m.OutletId)
+                                                        @Html.HiddenFor(m => m.isRestaurentUser)
+                                                        @Html.HiddenFor(m => m.AllowedUsers)
+                                                        @Html.HiddenFor(m => m.CreatedUsers)
+
+
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">
+                                                            Password
+                                                        </label>
+                                                        @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">
+                                                            Confirm Password
+                                                        </label>
+                                                        @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+                                                    </div>
+                                                </div>
+                                                if (!Model.isCompanyUser)
+                                                {
+                                                    <div class="form-group">
+                                                        <div class="col-sm-4">
+
+                                                            <label class="control-label">
+                                                                Role
+                                                            </label>
+                                                            <select id="RoleId" class="form-control" name="RoleId"></select>
+                                                        </div>
+                                                    </div>
+                                                }
+                                                <div class="hr-line-dashed"></div>
+
+                                                <div class="form-group">
+                                                    <div class="col-sm-8" style="margin-top: 2.2%;">
+                                                        @if (Model.isCompanyUser)
+                                                        {
+                                                            <a class="btn btn-default" href="@Url.Action("DepartmentMaster", "Master")" id="cancel">Back</a>
+                                                        }
+                                                        else
+
+                                                        {
+                                                            <a class="btn btn-default" href="@Url.Action("subDepartmentMaster", "Master")" id="cancel">Back </a>
+                                                        }
+                                                        <input type="submit" value="Register" class="btn btn-primary" />
+                                                    </div>
+                                                </div>
+
+                                            }
+                                        </div>
+
+
+
+
+                                        <div class="row">
+
+                                            <div id="example2_wrapper" class="dataTables_wrapper form-inline dt-bootstrap no-footer">
+
+                                                @using (Html.BeginForm("addEditrestaurent", "Master", FormMethod.Post))
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-sm-12" id="demo">
+
+                                                        </div>
+                                                    </div>
+                                                }
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script type="text/javascript">
+        bindRolebyOutletId('RoleId',@Model.projectId, -1);
+        $(document).ready(function () {
+
+            if ($('#isRestaurentUser').val() == "True") {
+                getRestaurentUser();
+            }
+            else
+            {
+                getOutletUsers();
+            }
+
+        })
+
+        function getOutletUsers() {
+            var obj = new Object();
+            obj.outletId = $('#OutletId').val();
+
+            $.ajax({
+                type: 'POST',
+                url: "/Master/getOutletUser",
+                contentType: "application/json; charset=utf-8",
+
+                data: "{'obj':" + JSON.stringify(obj) + "}",
+                async: false,
+                success: function (dataset) {
+                    var arOfcolumnProperties = [];
+                    bindDataTableWithData(0, 0, 'Users', '', 0, dataset, 'demo', 'simpledatatable', arOfcolumnProperties, [0, 1, 2,3,4,5,6], [7]);
+                    $('.table').css("margin-left", "");
+                }
+            });
+        }
+
+        function getRestaurentUser() {
+            var obj = new Object();
+            obj.restaurentId = $('#RestaurentId').val();
+
+            $.ajax({
+                type: 'POST',
+                url: "/Master/getRestaurentUser",
+                contentType: "application/json; charset=utf-8",
+
+                data: "{'obj':" + JSON.stringify(obj) + "}",
+                async: false,
+                success: function (dataset) {
+                    var arOfcolumnProperties = [];
+                    bindDataTableWithData(0, 0, 'Users', '', 0, dataset, 'demo', 'simpledatatable', arOfcolumnProperties, [0, 1, 2,3,4], [5]);
+                    $('.table').css("margin-left", "");
+
+                }
+            });
+        }
+
+
+        function deleteUser(id) {
+            var obj = new Object();
+            obj.createdBy = id;
+            swal({
+                title: "Are you sure?",
+                text: "Are you sure you want to Change Status of This User?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: "Yes, Change it!",
+                cancelButtonText: "No, cancel plz!",
+                closeOnConfirm: false,
+                closeOnCancel: false
+            },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        restaurentDetailSave(obj);
+                        swal("Updated!", "User's Status has been Updated.", "success");
+                    } else {
+                        swal("Cancelled", "Your have cancelled :)", "error");
+                    }
+                });
+        }
+
+        function restaurentDetailSave(obj) {
+            $.ajax({
+                type: 'POST',
+                url: "/Master/deleteUser",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                data: "{'obj':" + JSON.stringify(obj) + "}",
+                async: false,
+                success: function (Data) {
+                    if ($('#isRestaurentUser').val() == "True") {
+                        getRestaurentUser();
+                    }
+                    else {
+                        getOutletUsers();
+                    }
+                },
+                error: function (err) {
+                    showMessage(err.message + "|3");
+                }
+            });
+        }
+    </script>
+}

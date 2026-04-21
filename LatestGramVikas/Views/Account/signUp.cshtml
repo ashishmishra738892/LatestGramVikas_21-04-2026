@@ -1,0 +1,346 @@
+﻿@model GramVikas.Models.signup
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta charset="utf-8" />
+    <title>Login | Bitazapay - A Decentralzied Digital Currency</title>
+
+    <meta name="description" content="Bitazapay, A Decentralzied cryptocurrency, Bitazapay ICO Launched, Cryptocurrency, Best Crypto Currency, Bitcoin, BTC, Etherium, Blockchain, TRON, DOGE Coin, Blockchain info, Blockchain explorer, Secured Digital Crypto Currency" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+
+   
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/assets/font-awesome/4.2.0/css/font-awesome.min.css" />
+
+    <link rel="stylesheet" href="~/assets/css/ace.min.css" />
+    <link rel="stylesheet" href="~/assets/css/ace-rtl.min.css" />
+    <style>
+        .body-container {
+            background-image: linear-gradient(#6baace, #264783);
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .carousel-item > div {
+            height: 100%;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+
+        @@media (max-width: 1199.98px) {
+            .tab-sliding .tab-pane:not(.active) {
+                max-height: 0 !important;
+            }
+
+            .tab-sliding .tab-pane.active {
+                min-height: 80vh;
+                max-height: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="body-container">
+
+        <div class="main-container container bgc-transparent">
+
+            <div class="main-content minh-100 justify-content-center">
+                <div class="p-2 p-md-4">
+                    <div class="row" id="row-1">
+                        <div class="col-12 col-xl-10 offset-xl-1 bgc-white shadow radius-1 overflow-hidden">
+
+                            <div class="row" id="row-2">
+
+                                <div id="id-col-intro" class="col-lg-5 d-none d-lg-flex border-r-1 brc-default-l3 px-0">
+
+                                    <div id="loginBgCarousel" class="carousel slide minw-100 h-100">
+
+
+                                        <div class="carousel-inner minw-100 h-100">
+                                            <div class="carousel-item active minw-100 h-100">
+
+                                                <div class="px-3 bgc-blue-l4 d-flex flex-column align-items-center justify-content-center">
+
+                                                    <a class="mt-5 mb-2" href="@Url.Action("Index","Home")">
+                                                        <img src="~/assets/avatars/user.png" width="100" height="100" class="img" />
+                                                    </a>
+
+                                                    <h2 class="text-primary-d1">
+                                                        JalNigam
+                                                    </h2>
+
+                                                    <div class="mt-5 mx-4 text-dark-tp3">
+                                                        <span class="text-120">
+                                                            Join our community to make friends,<br /> meet experts &amp; receive exclusive offers!
+                                                        </span>
+                                                        <hr class="mb-1 brc-black-tp10" />
+                                                        <span class="text-100">
+                                                            A Decentralzied Digital Currency
+                                                        </span>
+                                                        <hr class="mb-1 brc-black-tp10" />
+                                                        <span class="text-100">
+                                                            Best & Secure Crypto Currency
+                                                            Powered By TRON, ETHERIUM, BLOCKCHAIN A Decentralzied Digital Currency
+                                                        </span>
+                                                    </div>
+
+                                                    <div class="mt-auto mb-4 text-dark-tp2">
+                                                        BitazaPay &copy; 2019
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div id="id-col-main" class="col-12 col-lg-7 py-lg-5 bgc-white px-0">
+
+
+
+                                    <div class="tab-content tab-sliding border-0 p-0" data-swipe="right">
+
+                                        <div class="tab-pane active show mh-100 px-3 px-lg-0 pb-3" id="id-tab-login">
+
+
+
+
+
+
+
+                                            <!-- show this in desktop -->
+                                            <div class="d-none d-lg-block col-sm-10 offset-sm-1 col-md-8 offset-md-2 col-lg-6 offset-lg-3 mt-lg-4 px-0">
+                                                <h4 class="text-dark-tp4 border-b-1 brc-grey-l1 pb-1 text-130">
+                                                    <i class="fa fa-user text-purple mr-1"></i>
+                                                    Create an Account
+                                                </h4>
+                                            </div>
+
+                                            <!-- show this in mobile device -->
+                                            <div class="d-lg-none text-secondary-m1 my-4 text-center">
+                                                <i class="fa fa-leaf text-success-m2 text-200 mb-4"></i>
+                                                <h1 class="text-170">
+                                                    <span class="text-blue-d1">BitazaPay </span>
+                                                </h1>
+
+                                                Create an Account
+                                            </div>
+
+                                            @using (Html.BeginForm("signUp", "Account", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                                            {
+                                                @Html.AntiForgeryToken()
+
+                                                <div class="space-6"></div>
+                                                <b> @Html.ValidationSummary(false, "", new { @class = "text-danger" })</b>
+                                                <hr />
+
+                                                <div class="form-group row">
+
+
+                                                    <div class="col-md-5 ml-4">
+                                                        <div class="d-flex align-items-center input-floating-label text-success brc-success-m2">
+                                                            <input type="hidden" name="roleId" id="roleId" value="10" />
+                                                            @Html.TextBoxFor(m => m.FirstName, new { @maxlength = "25", @class = "form-control form-control-lg pr-4 shadow-none", @placeholder = "User Name" })
+
+                                                            <i class="fa fa-envelope text-grey-m2 ml-n4"></i>
+                                                            <label class="floating-label text-grey-l1 text-100 ml-n3" for="FirstName">
+                                                                Name
+                                                            </label>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-6">
+                                                        <div class="d-flex align-items-center input-floating-label text-success brc-success-m2">
+                                                            @Html.TextBoxFor(m => m.UserName, new { @maxlength = "50", @class = "form-control form-control-lg pr-4 shadow-none", @placeholder = "Email Id" })
+
+                                                            <i class="fa fa-user text-grey-m2 ml-n4"></i>
+                                                            <label class="floating-label text-grey-l1 text-100 ml-n3" for="UserName">
+                                                                Email
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 ml-4">
+                                                        <div class="d-flex align-items-center input-floating-label text-success brc-success-m2">
+                                                            @Html.TextBoxFor(m => m.mobileNo, new { @maxlength = "10", @class = "form-control form-control-lg pr-4 shadow-none", @placeholder = "Mobile No." })
+
+                                                            <i class="fa fa-key text-grey-m2 ml-n4"></i>
+                                                            <label class="floating-label text-grey-l1 text-100 ml-n3" for="mobileNo">
+                                                                Mobile Number
+                                                            </label>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-6">
+                                                        <div class="d-flex align-items-center input-floating-label text-success brc-success-m2">
+                                                            @Html.TextBoxFor(m => m.PanNo, new { @maxlength = "10", @class = "form-control form-control-lg pr-4 shadow-none", @placeholder = "PAN No." })
+
+                                                            <i class="fas fa-sync-alt text-grey-m2 ml-n4"></i>
+                                                            <label class="floating-label text-grey-l1 text-100 ml-n3" for="PanNo">
+                                                                PAN Number
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group row">
+
+                                                    <div class="col-md-5 ml-4">
+                                                        <div class="d-flex align-items-center input-floating-label text-success brc-success-m2">
+                                                            @Html.TextBoxFor(m => m.parentId, new { @maxlength = "6", @class = "form-control form-control-lg pr-4 shadow-none", @placeholder = "ParentID" })
+
+                                                            <i class="fa fa-key text-grey-m2 ml-n4"></i>
+                                                            <label class="floating-label text-grey-l1 text-100 ml-n3" for="mobileNo">
+                                                                Parent ID
+                                                            </label>
+                                                        </div>
+                                                    </div>
+
+
+
+
+                                                    <div class="col-md-6">
+                                                        <div class="d-flex align-items-center input-floating-label text-success brc-success-m2">
+                                                            @Html.TextBoxFor(m => m.referralId, new { @maxlength = "6", @class = "form-control form-control-lg pr-4 shadow-none", @placeholder = "Referral Id" })
+
+                                                            <i class="fas fa-sync-alt text-grey-m2 ml-n4"></i>
+                                                            <label class="floating-label text-grey-l1 text-100 ml-n3" for="referralId">
+                                                                Referral Id
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 ml-4">
+                                                        <div class="d-flex align-items-center input-floating-label text-success brc-success-m2">
+                                                            @Html.TextBoxFor(m => m.Password, new { @type = "Password", @maxlength = "20", @class = "form-control form-control-lg pr-4 shadow-none", @placeholder = "Referral Id" })
+
+                                                            <i class="fas fa-sync-alt text-grey-m2 ml-n4"></i>
+                                                            <label class="floating-label text-grey-l1 text-100 ml-n3" for="Password">
+                                                                Password
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="d-flex align-items-center input-floating-label text-success brc-success-m2">
+
+                                                            @Html.TextBoxFor(m => m.ConfirmPassword, new { @type = "Password", @maxlength = "20", @class = " form-control-lg pr-4 shadow-none", @placeholder = "Parent Id" })
+
+                                                            <i class="fa fa-key text-grey-m2 ml-n4"></i>
+                                                            <label class="floating-label text-grey-l1 text-100 ml-n3" for="ConfirmPassword">
+                                                                Confirm Password
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <div class="col-md-10 ml-4">
+                                                        <div class="d-flex align-items-center input-floating-label text-success brc-success-m2">
+
+                                                            @Html.TextBoxFor(m => m.adharNo, new { @maxlength = "12", @class = "form-control form-control-lg pr-4 shadow-none", @placeholder = "Adhar No." })
+                                                            <i class="fa fa-key text-grey-m2 ml-n4"></i>
+                                                            <label class="floating-label text-grey-l1 text-100 ml-n3" for="adharNo">
+                                                                Aadhar Number
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group col-sm-10 offset-sm-1 col-md-8 offset-md-2 col-lg-6 offset-lg-3 mt-2">
+                                                    <label class="d-inline-block mt-3 mb-0 text-secondary-d2">
+                                                        <input type="checkbox" class="mr-1" id="id-agree" />
+                                                        <span class="text-dark-m3">I have read and agree to <a href="#" class="text-blue-d2">terms</a></span>
+                                                    </label>
+
+                                                    <button type="submit" class="btn btn-success btn-block px-4 btn-bold mt-2 mb-3">
+                                                        Sign Up
+                                                    </button>
+                                                </div>
+
+
+
+                                                <div class="form-row w-100">
+                                                    <div class="col-12 col-sm-10 offset-sm-1 col-md-8 offset-md-2 col-lg-6 offset-lg-3 d-flex flex-column align-items-center justify-content-center">
+
+                                                        <hr class="brc-default-l2 mt-0 mb-2 w-100" />
+
+                                                        <div class="p-0 px-md-2 text-dark-tp4 my-3">
+                                                            Already a member?
+                                                            <a class="text-blue-d1 text-600 mx-1" data-toggle="tab" data-target="#id-tab-login" href="@Url.Action("Login", "Account")">
+                                                                Login here
+                                                            </a>
+                                                        </div>
+
+                                                        <hr class="brc-default-l2 w-100 mb-2" />
+
+
+                                                    </div>
+                                                </div>
+
+                                            }
+
+
+
+                                        </div>
+
+
+
+
+
+
+
+                                    </div><!-- .tab-content -->
+                                </div>
+
+                            </div><!-- /.row -->
+
+                        </div><!-- /.col -->
+                    </div><!-- /.row -->
+
+                    <div class="d-lg-none my-3 text-white-tp1 text-center">
+                        <i class="fa fa-leaf text-success-l3 mr-1 text-110"></i> BitazaPay &copy; 2022
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+    @section Scripts {
+
+
+        <script src="~/assets/js/jquery.2.1.1.min.js"></script>
+
+        <!-- <![endif]-->
+        <!--[if IE]-->
+        <script src="assets/js/jquery.1.11.1.min.js"></script>
+
+        <!-- include ace.js -->
+        <script src="./dist/js/ace.min.js"></script>
+        <script src="~/js/bootstrap.min.js"></script>
+        @Scripts.Render("~/bundles/jquery")
+        @Scripts.Render("~/bundles/jqueryval")
+    }
+</body>
+</html>

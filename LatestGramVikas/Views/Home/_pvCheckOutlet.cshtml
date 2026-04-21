@@ -1,0 +1,57 @@
+﻿
+@if (Model != null)
+{
+    System.Data.DataTable dt = ((System.Data.DataSet)Model).Tables[0];
+    <div class="">
+        <div class="row-table">
+            <div class="col-sm-6 card-block-big br">
+                <div class="row">
+
+                    <div class="col-sm-12 text-center">
+                        <h5>Total Bill</h5>
+                        <div data-label="@dt.Rows[0]["TotalTxn"].ToString()" class="radial-bar radial-bar-100 radial-bar-sm radial-bar-default"></div>
+                        <h5>@dt.Rows[0]["total Sale"].ToString()</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 card-block-big">
+                <div class="row">
+                    <div class="col-sm-12 text-center">
+                        <h5>Paid Bills</h5>
+                        <div data-label="@dt.Rows[0]["Take-Away Txn"].ToString()" class="radial-bar radial-bar-@Convert.ToInt32(Math.Ceiling(decimal.Parse(dt.Rows[0]["Take-Away Sale Percentage"].ToString()) / 5) * 5).ToString() radial-bar-sm radial-bar-danger" data-title="50%" data-original-title></div>
+                        <h5>@dt.Rows[0]["Take-Away Sale"].ToString()</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="">
+        <div class="row-table">
+            <div class="col-sm-6 card-block-big br">
+                <div class="row">
+                    <div class="col-sm-12 text-center">
+                        <h5>Cancelled</h5>
+                        <div data-label="@dt.Rows[0]["Delivery Txn"].ToString()" class="radial-bar radial-bar-@Convert.ToInt32(Math.Ceiling(decimal.Parse(dt.Rows[0]["Delivery Sale Percentage"].ToString()) / 5) * 5).ToString() radial-bar-sm radial-bar-warning" data-title="50%" data-original-title></div>
+                        <h5>@dt.Rows[0]["Delivery Sale"].ToString()</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 card-block-big">
+                <div class="row">
+                    <div class="col-sm-12 text-center">
+                        <h5>On Going</h5>
+                        <div data-label="@dt.Rows[0]["Table Txn"].ToString()" class="radial-bar radial-bar-@Convert.ToInt32(Math.Ceiling(decimal.Parse(dt.Rows[0]["Table Sale Percentage"].ToString()) / 5) * 5).ToString() radial-bar-sm radial-bar-success" data-title="50%" data-original-title></div>
+                        <h5>@dt.Rows[0]["Table Sale"].ToString()</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+else
+
+{
+
+
+}

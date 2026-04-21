@@ -1,0 +1,100 @@
+﻿
+<div class="main-content">
+    <div class="main-content-inner">
+        <div class="breadcrumbs" id="breadcrumbs">
+            <script type="text/javascript">
+                try { ace.settings.check('breadcrumbs', 'fixed') } catch (e) { }
+            </script>
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+            <ul class="breadcrumb">
+                <li>
+                    <i class="ace-icon fa fa-home home-icon"></i>
+                    <a href="@Url.Action("Index","Transaction")">Home</a>
+                </li>
+
+                <li>
+                    <a href="@Url.Action("CircleMasterEdit","Master")">Add Circle</a>
+                </li>
+                <li class="active"> View Circle</li>
+            </ul><!-- /.breadcrumb -->
+
+
+        </div>
+
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    
+                                    <div class="col-md-11">
+                                        <div class="col-md-3">
+                                            <h4 class="card-title"> Circle Details</h4>
+                                        </div>
+
+                                       
+                                      
+                                    </div>
+                                    <div class="widget-toolbar">
+                                       
+                                        <a class="btn btn-primary btn-round" onclick="getCircle()"> Search</a>
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="">
+                                        <div class="table-responsive" id="style-15">
+                                            <div class="dt-responsive table-responsive">
+                                                <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                                                    @using (Html.BeginForm("addEditCircle", "Master", FormMethod.Post))
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-sm-12" id="demo">
+
+                                                            </div>
+                                                        </div>
+                                                    }
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div><!-- /.span -->
+
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</div>
+
+
+
+@section scripts{
+
+    <script src="~/Scripts/MasterController.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {          
+            getCircle();          
+        })
+
+
+    </script>
+}

@@ -1,0 +1,121 @@
+﻿
+
+
+
+@if (Model != null)
+{
+    System.Data.DataTable dt = ((System.Data.DataSet)Model).Tables[0];
+
+
+
+    <div class="col-sm-4">
+        <div class="widget-box">
+            <div class="widget-header widget-header-flat widget-header-small">
+                <h5 class="widget-title">
+                    <i class="ace-icon fa fa-signal"></i>
+                    User Sale
+                </h5>
+                <div class="widget-toolbar">
+
+
+                    <a href="#" data-action="reload" onclick="getUserWise();">
+                        <i class="ace-icon fa fa-refresh"></i>
+                    </a>
+
+                    <a href="#" data-action="collapse">
+                        <i class="ace-icon fa fa-chevron-up"></i>
+                    </a>
+
+                    <a href="#" data-action="fullscreen" class="orange2">
+                        <i class="ace-icon fa fa-expand"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="widget-body">
+                <div class="widget-main">
+                    <div id="userWise"></div>
+
+                    <div class="hr hr8 hr-double"></div>
+
+                    <div class="clearfix">
+                        @foreach (System.Data.DataRow dr in dt.Rows)
+                        {
+                            object sumObject;
+                            sumObject = dt.Compute("Sum(y)", string.Empty);
+                            var a = ((Convert.ToDecimal(dr["y"].ToString()) * 100) / Convert.ToDecimal(sumObject)).ToString("#.##");
+                            <div class="grid3">
+                                <span class="grey">
+                                    @dr["name"].ToString()
+                                    <i class="ace-icon fa fa-rupee blue"></i>  @dr["y"].ToString()
+
+                                </span>
+
+                            </div>
+                        }
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+
+        $("#userWise").insertFusionCharts({
+            type: "pie3d",
+            width: "100%",
+            height: "100%",
+            dataFormat: "json",
+            dataSource: {
+                chart: {
+                   
+                    showvalues: "1",
+                    showpercentintooltip: "0",                   
+                    enablemultislicing: "1",
+                    theme: "fusion"
+                },
+                data: [
+                   @foreach (System.Data.DataRow dr in dt.Rows)
+                                    {
+
+                                         object sumObject;
+                                         sumObject = dt.Compute("Sum(y)", string.Empty);
+                                         var a = ((Convert.ToDecimal(dr["y"].ToString()) * 100) / Convert.ToDecimal(sumObject)).ToString("#.##");
+                                         if(dr==dt.Rows[dt.Rows.Count-1])
+                                         {
+                                             <text>
+
+                    { label: "@dr["name"].ToString()", value: @a }
+                                            </text>
+                                         }
+                                         else {
+                                        <text>
+
+                                                { label: "@dr["name"].ToString()", value: @a },
+                                        </text>
+                                         }
+
+                                    }
+                ]
+            }
+        });
+
+
+   
+
+    </script>
+
+    
+
+}
+else
+
+{
+
+
+}

@@ -1,0 +1,163 @@
+﻿@model GramVikas.Models.projectDetail
+
+
+
+<div class="page-content container container-plus">
+    <!-- page header and toolbox -->
+    <div class="page-header pb-2">
+        <h2 class="page-title text-primary-d2 text-150">
+            Project Detail
+            <small class="page-info text-secondary-d2 text-nowrap">
+                <i class="fa fa-angle-double-right text-80"></i>
+                Add/Update Projects
+            </small>
+        </h2>
+
+    </div>
+    <div class="row pt-3 mt-1 mt-lg-3">
+        <div class="col-12 col-md-12 mt-3 mt-md-0">
+            <div class="card bcard h-auto border-0">
+               
+                <div class="card-body bgc-white brc-default-m2 ti-align-center" style="align-self:center">
+                    <div class="col-md-12">
+
+
+                        <div class="form-group row">
+                            <label class="col-md-2 col-form-label">Project Name</label>
+                            <div class="col-md-4">
+                                @Html.HiddenFor(modal => modal.projectId)
+                                @Html.HiddenFor(modal => modal.optMode)
+                                @Html.TextBoxFor(model => model.name, new { @title = "This Project Name will print on Invoice", @class = "form-control", @required = "required", @placeholder = "Project Name Here", @tabindex = "1" })
+                            </div>
+
+
+                            <label class="col-md-2 col-form-label">Project Short Name</label>
+                            <div class="col-md-4">
+
+                                @Html.TextBoxFor(model => model.nickName, new { @title = "This Project Nick Name is used for Reporting", @class = "form-control", @required = "required", @placeholder = "Short Name Here", @tabindex = "1" })
+
+
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-md-2 col-form-label">Address</label>
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(model => model.addressDetail, new { @title = "This Project Address will print on Invoice", @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "Address Here", @tabindex = "1" })
+
+                            </div>
+
+                            <label class="col-md-2 col-form-label">Descriptions</label>
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(model => model.descriptions, new { @title = "Description Like Contact No. and other details you want to print on Invoice below Project address", @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "Contact :- +1-999999999", @tabindex = "4" })
+
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-2 col-form-label">Total Supply</label>
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(model => model.totalSupply, new {  @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "500000000", @tabindex = "1" })
+
+                            </div>
+
+                            <label class="col-md-2 col-form-label">Max Supply</label>
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(model => model.maxSupply, new {  @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "100000", @tabindex = "4" })
+
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-md-2 col-form-label">Logo</label>
+                            <div class="col-md-3">
+                                <input type="file" id="logoPath" />
+
+                            </div>
+
+
+                            <label class="col-md-1 col-form-label">Width</label>
+                            <div class="col-md-2">
+                                @Html.TextBoxFor(model => model.logoWidth, new { @type = "number", @title = "Width Of Logo", @class = "form-control", @required = "required", @placeholder = "100", @value = "100" })
+                            </div>
+                            <label class="col-md-2 col-form-label">Height</label>
+                            <div class="col-md-2">
+                                @Html.TextBoxFor(model => model.logoHieght, new { @type = "number", @title = "Height Of Logo", @class = "form-control", @required = "required", @placeholder = "100", @value = "100" })
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-2 col-form-label">Time Zone</label>
+                            <div class="col-md-4">
+                                <select class="form-control form-control-info form-control-round" id="timeZoneId" tabindex="2"></select>
+                                @Html.HiddenFor(model => model.timeZoneId, new { @Id = "hfTimeZoneId" })
+
+                            </div>
+
+                            <label class="col-md-2 col-form-label">Is Active</label>
+                            <div class="col-md-4">
+                                @if (Model.isActive)
+                                {
+                                    <input id="isActive" checked="checked" type="checkbox" class="ace ace-switch ace-switch-5 arrowed-in">
+                                    <span class="lbl middle"></span>
+                                }
+                                else
+                                {
+                                    <input id="isActive" type="checkbox" class="ace ace-switch ace-switch-5 arrowed-in">
+                                    <span class="lbl middle"></span>
+                                }
+
+                            </div>
+                        </div>
+
+                        @if (Model.projectId > 0)
+                        {
+                            <a class="btn btn-primary" onclick="addEditProjectDetail()" id="btnSave" tabindex="2">Update</a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-primary" id="btnPay" tabindex="2">Save</a>
+                        }
+                        <a class="btn btn-info" onclick=" printDiv('divBill');" id="btnSave">Print To Check</a>
+
+                        <a class="btn btn-danger " href="@Url.Action("projectDetail","Master")" id="cancel">Back</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- /.col -->
+</div>
+    @section scripts{
+        <script src="~/Scripts/MasterController.js"></script>
+
+        <script type="text/javascript">
+            bindCurrency('currencyId', $('#hfCurrencyId').val());
+            bindTimeZone('timeZoneId', $('#hfTimeZoneId').val());
+
+            $(document).ready(setTimeout(function () {
+
+
+
+                if ($('#showLogo').is(":checked")) {
+                    $('#imgLogo').show();
+                }
+                else {
+                    $('#imgLogo').hide();
+                }
+                if ($('#showOutletName').is(":checked")) {
+                    $('#billOutletName').show();
+                }
+                else {
+                    $('#billOutletName').hide();
+                }
+
+
+            }), 500)
+
+        </script>
+
+
+    }

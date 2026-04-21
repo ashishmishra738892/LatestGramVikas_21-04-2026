@@ -1,0 +1,290 @@
+﻿@model GramVikas.Models.newWork
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">सूडा द्वारा प्रथम किश्त जनपद को प्रेषित करें</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("allotFirstInstallment","Master")">पीछे जाएं </a></li>
+                    <li class="breadcrumb-item active">सूडा द्वारा प्रथम किश्त जनपद को प्रेषित करें    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+            <form id="formWork">             
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card card-success">
+                                    <div class="card-header">
+                                        <h4 class="card-title">सूडा द्वारा प्रथम किश्त जनपद को प्रेषित करें</h4>
+
+                                        <div class="card-tools">
+                                            <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                                <i class="fas fa-expand"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                           
+                                        </div>
+                                    </div>
+
+                                    <div class="card-body">
+                                        <div class="">
+                                            
+                                            <div>
+                                                <div class="form-group row">
+                                                    <div class="col-md-12  mb-2">
+                                                        <div class="row">
+                                                            <label class="col-md-2 col-form-label">कार्य का विवरण (*) </label>
+                                                            <div class="col-md-10">
+
+                                                                @Html.TextBoxFor(model => model.workName, new { @disabled = "disabled", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "5" })
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group row">
+                                                            <label class="col-md-4 col-form-label">मण्डल (*)</label>
+                                                            <div class="col-md-8">
+                                                                @Html.HiddenFor(modal => modal.workId)
+                                                                @Html.HiddenFor(modal => modal.optMode)
+                                                                @Html.HiddenFor(modal => modal.guidDetail)
+                                                                <select id="zoneId" class="form-control" disabled></select>
+                                                                @Html.HiddenFor(modal => modal.zoneId, new { @id = "hfZoneId" })
+
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group row">
+                                                            <label class="col-md-4 col-form-label">जनपद (*)</label>
+                                                            <div class="col-md-8">
+
+                                                                <select id="districtId" class="form-control" disabled></select>
+                                                                @Html.HiddenFor(modal => modal.districtId, new { @id = "hfDistrictId" })
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group row">
+                                                            <label class="col-md-4 col-form-label">निकाय (*)</label>
+                                                            <div class="col-md-8">
+
+                                                                <select id="divisionId" class="form-control" disabled></select>
+                                                                @Html.HiddenFor(modal => modal.divisionId, new { @id = "hfDivisionId" })
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group row">
+                                                            <label class="col-md-4 col-form-label">वार्ड (*)</label>
+                                                            <div class="col-md-8">
+
+                                                                <select id="wardId" class="form-control" disabled></select>
+                                                                @Html.HiddenFor(modal => modal.wardId, new { @id = "hfWardId" })
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+
+                                                        <div class="form-group row">
+                                                            <label class="col-md-4 col-form-label">बस्ती (*)</label>
+                                                            <div class="col-md-8">
+                                                                <select id="bastiId" class="form-control" disabled></select>
+                                                                @Html.HiddenFor(modal => modal.bastiId, new { @id = "hfBastiId" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="row">
+                                                            <label class="col-md-4 col-form-label">वित्तीय वर्ष (*)</label>
+                                                            <div class="col-md-8">
+                                                                <select data-toggle="tooltip" class="form-control form-control-round" disabled id="yearId" tabindex="13"></select>
+                                                                @Html.HiddenFor(model => model.yearId, new { @Id = "hfYearId" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="row">
+                                                            <label class="col-md-8 col-form-label">शासन द्वारा प्राप्त प्रथम किश्त की धनराशि  (रुo में )   </label>
+                                                            <div class="col-md-4">
+                                                                @Html.TextBoxFor(model => model.firstInstallmentByShasan, new { @disabled = "disabled", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "5" })
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="row">
+                                                            <label class="col-md-8 col-form-label">सेंटेज की धनराशि  (रुo में ) </label>
+                                                            <div class="col-md-4">
+                                                                @Html.TextBoxFor(model => model.centageByHQ, new { @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "5" })
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="row">
+                                                            <label class="col-md-8 col-form-label">सूडा द्वारा जनपद को प्रेषित प्रथम किश्त की धनराशि  (रुo में ) </label>
+                                                            <div class="col-md-4">
+                                                                @Html.TextBoxFor(model => model.firstInstallmentByHQ, new { @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "5" })
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="row">
+                                                            <label class="col-md-4 col-form-label">सूडा द्वारा जनपद को प्रेषित पत्र अपलोड करें</label>
+                                                            <div class="col-md-8">
+                                                                @if (Model.frstInstallmentLetterByHQ != "" && Model.frstInstallmentLetterByHQ != null)
+                                                                {
+
+                                                                    <div class="col-md-3" style="margin-top:5px">
+                                                                        <a id="frstInstallmentLetterByHQLink" class="btn btn-info btn-xs" href="@Model.frstInstallmentLetterByHQ.Replace("~","")" target="_blank"> View File</a>
+                                                                    </div>
+
+                                                                }
+                                                                else
+                                                                {
+                                                                    <div class="col-md-9" style="margin-top:5px">
+                                                                        <input type="file" id="frstInstallmentLetterByHQ" onchange="uploadFiles('frstInstallmentLetterByHQ')" />
+                                                                    </div>
+                                                                }
+
+                                                                @Html.TextBoxFor(modal => Model.frstInstallmentLetterByHQ, new { @class = "form-control", @required = "required", @style = "display:none" })
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="row">
+                                                            <label class="col-md-4 col-form-label">पत्रांक</label>
+                                                            <div class="col-md-8">
+                                                                @Html.TextBoxFor(model => model.frstInstallmentLetterNoByHQ, new { @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "5" })
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="row">
+                                                            <label class="col-md-4 col-form-label">दिनांक   </label>
+                                                            <div class="col-md-8">
+                                                                @if (Model.firstInstallmentByHQOnDate.ToString().Contains("000") || Model.firstInstallmentByHQOnDate.ToString().Contains("1900"))
+                                                                {
+
+
+                                                                    <input id="firstInstallmentByHQOnDate" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                                                }
+                                                                else
+                                                                {
+                                                                    @Html.TextBoxFor(model => model.firstInstallmentByHQOnDate, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                                                }
+                                                                
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+                                        <div class="wizard-actions center">
+                                            
+                                            @if (Model.workId > 0)
+                                            {
+                                                <a class="btn btn-primary btn-round float-right" onclick="updateFirstInstallmentByHQ()" id="btnSave" tabindex="15">अपडेट करें</a>
+                                            }
+                                            
+                                            <a class="btn btn-danger btn-round float-right" href="@Url.Action("allotFirstInstallment","master")" id="cancel">पीछे जाएं</a>
+                                            <button type="reset" style="display:none" id="reset"></button>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div><!-- /.span -->
+
+
+                   
+            </form>
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+    @section scripts{
+        <script src="~/Scripts/MasterController.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function () {
+                @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                $('#masterLi').addClass("menu-open");
+                $('#master').addClass("active");</text>
+                }
+                bindAnudan('planId', $('#hfPlanId').val());
+                bindZone('zoneId', $('#hfZoneId').val());
+                bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+                bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+                bindWard('wardId', $('#divisionId').val(), $('#hfWardId').val());
+                bindBasti('bastiId', $('#wardId').val(), $('#hfBastiId').val());
+                $("#zoneId").change(function () {
+                    bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+                });
+                $("#districtId").change(function () {
+                    bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+                });
+                $("#divisionId").change(function () {
+                    bindWard('wardId', $('#divisionId').val(), $('#hfWardId').val());
+                });
+                $("#wardId").change(function () {
+                    bindBasti('bastiId', $('#wardId').val(), $('#hfBastiId').val());
+                });
+                bindYear('yearId', $('#hfYearId').val());
+                bindWorkType('workTypeId', $('#hfWorkTypeId').val());
+            @if (!( Model.firstInstallmentByHQOnDate.ToString().Contains("0001") || Model.firstInstallmentByHQOnDate.ToString().Contains("1900")))
+            {
+                <text>
+                $('#firstInstallmentByHQOnDate').val(mmddToddMM($('#firstInstallmentByHQOnDate').val()));
+                </text>
+            }
+            @if (!( Model.anumodanDate.ToString().Contains("0001") || Model.anumodanDate.ToString().Contains("1900")))
+            {
+                <text>
+                $('#anumodanDate').val(mmddToddMM($('#anumodanDate').val()));
+                </text>
+            }
+            })
+
+        </script>
+    }

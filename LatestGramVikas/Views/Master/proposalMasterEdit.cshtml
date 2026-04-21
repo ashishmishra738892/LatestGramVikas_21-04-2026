@@ -1,0 +1,144 @@
+﻿@model GramVikas.Models.proposalMaster
+<style>
+    input[type=checkbox] {
+        margin-top: 10px;
+    }
+</style>
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">कार्य का प्रस्ताव भेजें  </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"> <a href="@Url.Action("proposalMaster","master")">प्रेषित प्रस्ताव देखें </a></li>
+                    <li class="breadcrumb-item active">कार्य का प्रस्ताव भेजें  </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+
+                        <!-- /.ace-settings-container -->
+                        @{
+                            MyCurentUser m = new MyCurentUser();
+                        }
+
+
+                       
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12">
+                                        <div class="card card-success">
+                                            <div class="card-header">
+                                                <h4 class="card-title">कार्य का प्रस्ताव भेजें</h4>
+
+                                                <div class="card-tools">
+                                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                                        <i class="fas fa-expand"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                                        <i class="fas fa-minus"></i>
+                                                    </button>
+                                                  
+                                                </div>
+                                            </div>
+
+                                            <div class="card-body">
+                                                <div class="">
+
+                                                    <div>
+                                                        <div class="form-group row">
+                                                            <label class="col-sm-4 col-form-label">कार्य का प्रस्ताव लिखें </label>
+                                                            <div class="col-sm-8">
+                                                                @Html.HiddenFor(modal => modal.optMode)
+                                                                @Html.HiddenFor(modal => modal.guidDetail)
+                                                                @Html.HiddenFor(modal => modal.proposalId)
+                                                                
+                                                                @Html.TextAreaFor(model => model.proposalDetails, new { @style = "min-height:200px", @title = "", @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "", @tabindex = "1" })
+
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="row">
+                                                                <label class="col-md-6 col-form-label">माननीय विधायक के लेटर पैड पर कार्य के विवरण को अपलोड करें  (jpeg, jpg, png , साइज- 1 mb)</label>
+                                                                <div class="col-sm-6">
+                                                                    @if (Model.proposalFile != "" && Model.proposalFile != null)
+                                                                    {
+
+                                                                        <div class="col-md-3" style="margin-top:5px">
+                                                                            <a id="proposalFileLink" class="btn btn-info btn-xs" href="@Model.proposalFile.Replace("~","")" target="_blank"> View File</a>
+                                                                        </div>
+                                                                        <div class="col-md-9" style="margin-top:5px">
+                                                                            <input type="file" id="proposalFile" onchange="uploadFiles('proposalFile')" />
+                                                                        </div>
+
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <div class="col-md-9" style="margin-top:5px">
+                                                                            <input type="file" id="proposalFile" onchange="uploadFiles('proposalFile')" />
+                                                                        </div>
+                                                                    }
+
+                                                                    @Html.HiddenFor(modal => Model.proposalFile)
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+                                                    </div>
+
+                                                </div>
+                                                <div class="wizard-actions center">
+                                                    @if (Model.proposalId > 0)
+                                                    {
+                                                        <a class="btn btn-primary btn-round" onclick="addEditProposal()" id="btnSave" tabindex="2">Update</a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a class="btn btn-primary btn-round" onclick="addEditProposal()" id="btnSave" tabindex="2">Save</a>
+                                                    }
+                                                    <a class="btn btn-danger btn-round" href="@Url.Action("ProposalMaster","master")" id="cancel">Back</a>
+                                                    <button type="reset" style="display:none" id="reset"></button>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div><!-- /.span -->
+
+
+                            
+                    </div><!-- /.row -->
+                </div><!-- /.page-content -->
+</section>
+
+            @section scripts{
+                <script src="~/Scripts/MasterController.js"></script>
+                <script type="text/javascript">
+                    $(document).ready(function () {
+
+                        @if (TempData.ContainsKey("menuId"))
+                            {
+                                var name = TempData["menuId"].ToString();
+                                <text> $('#@name').addClass("active");
+                            $('#masterLi').addClass("menu-open");
+                            $('#master').addClass("active");</text>
+                            }
+
+
+                            $('#proposalDetails').focus();
+                        
+                    })
+                </script>
+            }

@@ -1,0 +1,109 @@
+﻿@model GramVikas.Models.departmentMaster
+<div class="main-content">
+    <div class="main-content-inner">
+        <div class="breadcrumbs" id="breadcrumbs">
+            <script type="text/javascript">
+                try { ace.settings.check('breadcrumbs', 'fixed') } catch (e) { }
+            </script>
+
+            <ul class="breadcrumb">
+                <li>
+                    <i class="ace-icon fa fa-home home-icon"></i>
+                    <a href="@Url.Action("Index","Transaction")">Home</a>
+                </li>
+
+                <li>
+                    <a href="@Url.Action("DepartmentMaster","Master")">View Department</a>
+                </li>
+                <li class="active"> Add Department</li>
+            </ul><!-- /.breadcrumb -->
+
+
+        </div>
+
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4 class="card-title"> Department Details</h4>
+
+                                    <div class="widget-toolbar">
+                                        <a href="#" data-action="collapse">
+                                            <i class="ace-icon fa fa-chevron-up"></i>
+                                        </a>
+
+                                        <a href="#" data-action="close">
+                                            <i class="ace-icon fa fa-times"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="">
+
+                                        <div>
+                                            <div class="form-group row">
+
+                                              
+
+
+                                                <label class="col-sm-2 col-form-label">Department</label>
+                                                <div class="col-sm-4">
+                                                    @Html.HiddenFor(modal => modal.departmentId)
+                                                    @Html.HiddenFor(modal => modal.optMode)
+                                                    @Html.TextBoxFor(model => model.department, new { @title = "department", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "2" })
+
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+                                    <div class="wizard-actions center">
+                                        @if (Model.departmentId > 0)
+                                        {
+                                            <a class="btn btn-primary btn-round" onclick="addEditDepartment()" id="btnSave" tabindex="2">Update</a>
+                                        }
+                                        else
+                                        {
+                                            <a class="btn btn-primary btn-round" onclick="addEditDepartment()" id="btnSave" tabindex="2">Save</a>
+                                        }
+                                        <a class="btn btn-danger btn-round" href="@Url.Action("DepartmentMaster","Master")" id="cancel">Back</a>
+                                        <button type="reset" style="display:none" id="reset"></button>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div><!-- /.span -->
+
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</div>
+
+
+
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#department').focus();
+            
+        })
+    </script>
+}

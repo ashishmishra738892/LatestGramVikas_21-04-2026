@@ -1,0 +1,98 @@
+﻿<div class="main-content">
+    <div class="main-content-inner">
+        <div class="breadcrumbs" id="breadcrumbs">
+            <script type="text/javascript">
+                try { ace.settings.check('breadcrumbs', 'fixed') } catch (e) { }
+            </script>
+
+            <ul class="breadcrumb">
+                <li>
+                    <i class="ace-icon fa fa-home home-icon"></i>
+                    <a href="@Url.Action("Index","Home")">Home</a>
+                </li>
+
+                <li>
+                    <a href="@Url.Action("DepartmentMasterEdit","Master")">Add New</a>
+                </li>
+                <li class="active">Department Details</li>
+            </ul><!-- /.breadcrumb -->
+
+
+        </div>
+
+        <div class="page-content">
+         
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="widget-box">
+                                <div class="widget-header">
+                                    <h4 class="widget-title">Department Details</h4>
+
+                                    <div class="widget-toolbar">
+                                        <a href="#" data-action="collapse">
+                                            <i class="ace-icon fa fa-prev"></i>
+                                        </a>
+                                        <a href="#" data-action="collapse">
+                                            <i class="ace-icon fa fa-chevron-up"></i>
+                                        </a>
+
+                                        <a href="@Url.Action("DepartmentMasterEdit","Master")" data-action="close">
+                                            <i class="ace-icon fa fa-times"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="widget-body">
+                                    <div class="widget-main">
+                                        <div class="row">
+                                            <div class="col-xs-12" style="overflow:scroll">
+                                                <div id="example2_wrapper" class="dataTables_wrapper form-inline dt-bootstrap no-footer">
+
+                                                    @using (Html.BeginForm("addEditRestaurent", "Master", FormMethod.Post))
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-sm-12" id="demo">
+
+                                                            </div>
+                                                        </div>
+                                                    }
+
+                                                </div>
+
+                                                <div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div><!-- /.span -->
+
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</div>
+
+
+
+@section scripts{
+
+    <script src="~/Scripts/MasterController.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            getRestaurent();
+        })
+    </script>
+}

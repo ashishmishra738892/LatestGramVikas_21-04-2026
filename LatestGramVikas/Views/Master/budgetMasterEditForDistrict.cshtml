@@ -1,0 +1,132 @@
+﻿@model GramVikas.Models.budgetMaster
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">गत वर्ष की अवशेष धनराशि भरें  </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("budgetMaster","Master")">गत वर्ष की अवशेष धनराशि देखें  </a></li>
+                    <li class="breadcrumb-item active">गत वर्ष की अवशेष धनराशि भरें  </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+
+
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <h4 class="card-title"> गत वर्ष की अवशेष धनराशि भरें   </h4>
+
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="">
+                                @Html.HiddenFor(modal => modal.optMode)
+                                @Html.HiddenFor(modal => modal.budgetId)
+                                <div>
+                                    
+
+                                   
+
+                                    <div class="form-group row">
+                                        <label class="col-sm-2 mt-2 col-form-label">माननीय विधायक का नाम  </label>
+                                        <div class="col-sm-4 mt-2">
+                                            @Model.vidhayakName
+                                            
+                                        </div>
+
+
+                                        <label class="col-sm-2 mt-2 col-form-label">गत वर्ष की प्रयुक्त अवशेष धनराशि रुपये में  </label>
+                                        <div class="col-sm-4 mt-2">
+
+                                            @Html.TextBoxFor(model => model.lastYearRemainingAmountUsed, new { @onkeyup = "chnageinWord(this)", @class = "form-control numberonly form-control-round" })
+
+                                        </div>
+                                        <label class="col-sm-2 mt-2 col-form-label">गत वर्ष की अप्रयुक्त अवशेष धनराशि रुपये में  </label>
+                                        <div class="col-sm-4 mt-2">
+
+                                            @Html.TextBoxFor(model => model.lastYearRemainingAmountUnUsed, new { @onkeyup = "chnageinWord(this)", @class = "form-control numberonly form-control-round" })
+
+                                        </div>
+
+
+                                        <label class="col-sm-2 mt-2 col-form-label">गत वर्ष की कुल अवशेष धनराशि (प्रयुक्त+अप्रयुक्त) रुपये में  </label>
+                                        <div class="col-sm-4 mt-2">
+
+                                            @Html.TextBoxFor(model => model.lastYearRemainingAmount, new { @onkeyup = "chnageinWord(this)", @class = "form-control numberonly form-control-round" })
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="card-footer center">
+                                @if (Model.budgetId > 0)
+                                {
+                                    <a class="btn btn-primary btn-round float-right" onclick="addEditBudgetOnDistrict()" id="btnSave" tabindex="2">अपडेट करें</a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-primary btn-round float-right" onclick="addEditBudgetOnDistrict()" id="btnSave" tabindex="2">सेव करें </a>
+                                }
+                                <a class="btn btn-danger btn-round float-right" href="@Url.Action("budgetMaster","master")" id="cancel">पीछे जाएं </a>
+                                <button type="reset" style="display:none" id="reset"></button>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+    <script type="text/javascript">
+                $(document).ready(function () {
+                   
+                @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                    $('#masterLi').addClass("menu-open");
+                    $('#master').addClass("active");</text>
+                }
+                
+                   
+                })
+    </script>
+}

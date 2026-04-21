@@ -1,0 +1,125 @@
+﻿@model GramVikas.Models.yearMaster
+<style>
+    input[type=checkbox] {
+        margin-top: 10px;
+    }
+</style>
+
+<div class="content-header" style="margin-top:60px;">
+    @Html.HiddenFor(modal => modal.yearName1)
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">सत्र दर्ज करें  </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"> <a href="@Url.Action("yearMaster","master")">सत्र देखें</a></li>
+                    <li class="breadcrumb-item active">सत्र जोड़ें   </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+
+
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <h4 class="card-title"> नया सत्र जोड़ें</h4>
+
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+
+
+
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="">
+
+                                <div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-2 col-form-label">सत्र का प्रकार चुनें </label>
+                                        <div class="col-sm-4">
+                                            <select data-toggle="tooltip" class="form-control form-control-round" id="yearTypeId" tabindex="13"></select>
+
+                                            @Html.HiddenFor(model => model.yearTypeId, new { @Id = "hfYearTypeId" })
+                                        </div>
+                                        <label class="col-sm-2 col-form-label">सत्र का नाम </label>
+                                        <div class="col-sm-4">
+                                            @Html.HiddenFor(modal => modal.yearId)
+
+                                            @Html.HiddenFor(modal => modal.optMode)
+                                            @Html.TextBoxFor(model => model.yearName, new { @title = "सत्र का नाम ", @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "2012", @tabindex = "2" })
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                            <div class="wizard-actions center">
+                                @if (Model.yearId > 0)
+                                {
+                                    <a class="btn btn-primary btn-round" onclick="addEditYear()" id="btnSave" tabindex="2">Update</a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-primary btn-round" onclick="addEditYear()" id="btnSave" tabindex="2">Save</a>
+                                }
+                                <a class="btn btn-danger btn-round" href="@Url.Action("yearMaster","master")" id="cancel">Back</a>
+                                <button type="reset" style="display:none" id="reset"></button>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div><!-- /.span -->
+
+
+
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+    <script type="text/javascript">
+                    $(document).ready(function () {
+
+                        @if (TempData.ContainsKey("menuId"))
+{
+    var name = TempData["menuId"].ToString();
+    <text> $('#@name').addClass("active");
+$('#masterLi').addClass("menu-open");
+$('#master').addClass("active");</text>
+}
+
+
+                        $('#yearName').focus();
+                        bindYearType('yearTypeId', $('#hfYearTypeId').val());
+                    })
+    </script>
+}

@@ -1,0 +1,194 @@
+﻿@model GramVikas.Models.ndaMaster
+
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">नोडल जनपद जोड़ें   </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("ndaMaster","Master")">नोडल जनपद देखें  </a></li>
+                    <li class="breadcrumb-item active">नया नोडल जनपद जोड़ें </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <h4 class="card-title"> नया नोडल जनपद जोड़ें </h4>
+
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="">
+
+                                <div>
+                                    <div class="form-group row">
+
+
+                                        <label class="col-sm-2 col-form-label">मण्डल चुनें </label>
+                                        <div class="col-sm-4">
+                                            @Html.HiddenFor(modal => modal.optMode)
+                                            @Html.HiddenFor(modal => modal.ndaId)
+                                            <select data-toggle="tooltip" class="form-control form-control-round" id="zoneId" tabindex="1"></select>
+                                            @Html.HiddenFor(model => model.zoneId, new { @Id = "hfZoneId" })
+                                        </div>
+
+
+
+
+                                        <label class="col-sm-2 col-form-label">जनपद चुनें </label>
+                                        <div class="col-sm-4">
+                                            <select data-toggle="tooltip" class="form-control form-control-round" id="districtId" tabindex="2"></select>
+                                            @Html.HiddenFor(model => model.districtId, new { @Id = "hfDistrictId" })
+
+
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+
+
+                                        <label class="col-sm-2 col-form-label">क्षेत्र का प्रकार चुनें </label>
+                                        <div class="col-sm-4">
+                                            <select data-toggle="tooltip" class="form-control form-control-round" id="seatTypeId" tabindex="3"></select>
+                                            @Html.HiddenFor(model => model.seatTypeId, new { @Id = "hfSeatTypeId" })
+                                        </div>
+
+
+
+
+                                        <label class="col-sm-2 col-form-label">क्षेत्र चुनें </label>
+                                        <div class="col-sm-4">
+
+                                            <select data-toggle="tooltip" class="form-control form-control-round" id="seatId" tabindex="4"></select>
+                                            @Html.HiddenFor(model => model.seatId, new { @Id = "hfSeatId" })
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+
+
+                                        <label class="col-sm-2 col-form-label">चुनावी सत्र चुनें </label>
+                                        <div class="col-sm-4">
+                                            <select data-toggle="tooltip" class="form-control form-control-round" id="electionYearId" tabindex="5"></select>
+                                            @Html.HiddenFor(model => model.electionYearId, new { @Id = "hfElectionYearId" })
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label">माननीय विधायक का नाम </label>
+                                        <div class="col-sm-4">
+                                            @Html.TextBoxFor(model => model.vidhayakName, new { @class = "form-control form-control-round" })
+                                        </div>
+                                        <label class="col-sm-2 col-form-label">माननीय विधायक का मोबाइल </label>
+                                        <div class="col-sm-4">
+                                            @Html.TextBoxFor(model => model.mobile, new { @maxlength = "10", @class = "form-control numberonly form-control-round" })
+                                        </div>
+                                        <label class="col-sm-2 col-form-label">माननीय विधायक का ईमेल </label>
+                                        <div class="col-sm-4">
+                                            @Html.TextBoxFor(model => model.email, new { @maxlength = "80", @class = "form-control form-control-round" })
+                                        </div>
+                                        <label class="col-sm-2 mt-2 col-form-label">नोडल जनपद चुनें</label>
+                                        <div class="col-sm-4 mt-2">
+
+                                            <select data-toggle="tooltip" class="form-control form-control-round" id="nodalDistrictId" tabindex="6"></select>
+                                            @Html.HiddenFor(model => model.nodalDistrictId, new { @Id = "hfNodalDistrictId" })
+
+                                        </div>
+                                        <label class="col-sm-2 mt-2 col-form-label">यूजरनाम चुनें </label>
+                                        <div class="col-sm-4 mt-2">
+
+                                            <select data-toggle="tooltip" class="chosen-select form-control form-control-round" id="userId" tabindex="6"></select>
+                                            @Html.HiddenFor(model => model.userId, new { @Id = "hfUserId" })
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="card-footer center">
+                                @if (Model.ndaId > 0)
+                                {
+                                    <a class="btn btn-primary btn-round float-right" onclick="addEditNda()" id="btnSave" tabindex="2">अपडेट करें</a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-primary btn-round float-right" onclick="addEditNda()" id="btnSave" tabindex="2">सेव करें </a>
+                                }
+                                <a class="btn btn-danger btn-round float-right" href="@Url.Action("ndaMaster","master")" id="cancel">पीछे जाएं </a>
+                                <button type="reset" style="display:none" id="reset"></button>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+        @section scripts{
+            <script src="~/Scripts/MasterController.js"></script>
+            <script type="text/javascript">
+                $(document).ready(function () {
+                    $('#zoneId').focus();
+                    setTimeout(function () {
+                        $('.chosen-select').chosen({ allow_single_deselect: true });
+
+                    }, 1000);
+                @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                $('#masterLi').addClass("menu-open");
+                $('#master').addClass("active");</text>
+                }
+                    bindZone('zoneId', $('#hfZoneId').val());
+                    bindVidhayks('userId', $('#hfUserId').val());
+                    bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+                    bindDistrict('nodalDistrictId', -1, -1, $('#hfNodalDistrictId').val());
+                    bindSeatType('seatTypeId', $('#hfSeatTypeId').val()); 
+                    bindElectionYear('electionYearId', $("#seatTypeId").val(), $('#hfElectionYearId').val());
+                    bindSeat('seatId', $('#seatTypeId').val(), $('#districtId').val(), $('#hfSeatId').val()); 
+                    $("#zoneId").change(function () {
+                        bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+                    });
+                    $("#seatTypeId").change(function () {
+                        bindElectionYear('electionYearId', $("#seatTypeId").val(), $('#hfElectionYearId').val());
+                        bindSeat('seatId', $('#seatTypeId').val(), $('#districtId').val(), $('#hfSeatId').val());
+                    });
+                })
+            </script>
+        }

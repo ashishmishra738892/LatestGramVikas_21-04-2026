@@ -1,0 +1,154 @@
+﻿<script type="text/javascript" src="http://canvasjs.com/assets/script/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="http://cdn.canvasjs.com/jquery.canvasjs.min.js"></script>
+<style>
+
+
+
+    #tblWorkNotificationreDiv tbody tr {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    .row-slide-up {
+        animation: slideUpRow 0.5s ease forwards;
+    }
+
+    @@keyframes slideUpRow {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .top-highlight {
+        background-color: #ffeeba !important;
+    }
+
+    #tblWorkNotificationreDiv thead th {
+        position: sticky;
+        top: 0;
+        background: #ffffff;
+        z-index: 10;
+    }
+
+    .subWorkNotificationreDiv {
+        position: relative;
+        overflow: auto;
+        width: 100%;
+        max-height: 60vh;
+    }
+</style>
+
+
+
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+
+                @{
+                    MyCurentUser m = new MyCurentUser();
+                }
+
+
+            </div>
+            <div class="col-sm-6">
+                <div class="row">
+                    <div class="col-md-6">
+
+                        <select id="planId" style="display:none" class="form-control"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <select id="yearId" class="form-control"></select>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="mainWorkNotificationreDiv">
+    @*add to top <div id="dashboardInner">*@
+    <section class="content">
+        <div class="container-fluid">
+
+            <div class="col-md-12">
+                <div class="card card-olive shadow-sm">
+                    <div class="card-header ">
+                        <h3 class="card-title">नई कार्य सूची</h3>
+                        <div class="card-tools">
+                            <a href="/Master/workDetails" style="color:white" class="btn btn-tool">
+                                <i class="fas fa-arrow-left"></i> View All Work
+                            </a>
+                            <button type="button" style="color:white" class="btn btn-tool" data-card-widget="maximize">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button type="button" style="color:white" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="table-responsive" id="demoWorkNotificationreDiv">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+    </section>
+
+</div>@*add to top <div id="dashboardInner">*@
+
+<div id="dashboardInner"></div>
+
+@section scripts{
+
+
+
+    @Scripts.Render("~/bundles/jquery")
+    <script src="~/Scripts/Reports.js"></script>
+    <script>
+        @if (TempData.ContainsKey("menuId"))
+        {
+            var name = TempData["menuId"].ToString();
+            <text> $('#@name').addClass("active") </text>
+        }
+
+    </script>
+
+    <script type="text/javascript">
+        window.onload = function () {
+            //bindYear('yearId', -1);
+            //bindAnudan('planId', $('#hfPlanId').val());
+
+            //bindInnerDashboard();
+            //$('.sidebar-mini').addClass("sidebar-collapse");
+
+            IDAWorkNotification();
+        }
+
+
+        $("#yearId").change(function () {
+            bindInnerDashboard();
+        })
+        $("#planId").change(function () {
+            bindInnerDashboard();
+        }) 
+    </script>
+
+
+
+}
+
+
+

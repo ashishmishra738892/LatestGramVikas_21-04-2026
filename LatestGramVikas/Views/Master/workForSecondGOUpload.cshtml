@@ -1,0 +1,207 @@
+﻿<link href="~/assets/css/jquery-ui.min.css" rel="stylesheet" />
+<link href="~/assets/css/jquery-ui.css" rel="stylesheet" />
+<link href="~/assets/css/fullcalendar.min.css" rel="stylesheet" />
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+
+                <h1 style="font-size:large" class="m-1">द्वितीय किश्त के स्वीकृति आदेश अपलोड करें</h1>
+
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item active">द्वितीय किश्त के स्वीकृति आदेश अपलोड करें</li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-cyan">
+                        <div class="card-header">
+
+                            <div class="col-md-12">
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <select id="zoneId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select id="districtId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select id="divisionId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <a class="btn btn-warning btn-round" onclick="getworkForSecondGOUpload('workForSecondGOUpload')"> Search</a>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row">
+
+
+
+                                <div class="table-responsive" id="style-15">
+                                    <div class="dt-responsive table-responsive">
+                                        <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                                            @using (Html.BeginForm("addEditWork", "Master", FormMethod.Post))
+                                            {
+                                                <div class="row">
+                                                    <div class="col-sm-12" id="demo">
+
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" align="center">
+                                <div class="col-md-offset-6 col-md-6">
+                                    <a class="btn btn-primary float-right" id="btnOpenPopupForGO" onclick="openPopupForSecondGO()">द्वितीय किश्त के परिपत्र अपलोड करें</a>
+                                </div>
+                            </div>
+
+                            <!-- Trigger the modal with a button -->
+                            <button type="button" id="btnOpenPopup" style="display:none" class="btn btn-info btn-lg" data-toggle="modal" data-target="#myModal">Open Modal</button>
+
+                            <!-- Modal -->
+                            <div id="myModal" class="modal fade" role="dialog">
+                                <div class="modal-dialog">
+
+                                    <!-- Modal content-->
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+
+                                            <h4 class="modal-title">द्वितीय किश्त के स्वीकृति आदेश का विवरण भरें</h4>
+                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col-md-4" style="font-size:19px">
+                                                    कुल चुने हुए कार्य - <span id="spnTotalWork" style="color:red;font-weight:800"></span>
+                                                </div>
+                                                <div class="col-md-8" style="font-size:19px">
+                                                    कुल द्वितीय किश्त धनराशि रुपये में  -<span id="spnTotalAmount" style="color: forestgreen; font-weight: 800"></span>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-md-12">
+                                                    <div class="form-group row">
+                                                        <label class="col-sm-4 col-form-label">द्वितीय किश्त  स्वीकृति आदेश संख्या</label>
+                                                        <div class="col-sm-8">
+                                                            <input type="text" class="form-control" id="txtGoNo" placeholder="आदेश संख्या" />
+                                                            <input type="hidden" id="hfWorks" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <div class="form-group row">
+                                                        <label class="col-sm-4 col-form-label">द्वितीय किश्त  स्वीकृति आदेश की तिथि </label>
+                                                        <div class="col-sm-8">
+                                                            <input type="text" class="date-picker form-control" id="txtGODate" placeholder="DD/MM/YYYY" />
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <div class="form-group row">
+                                                        <label class="col-sm-4 col-form-label">द्वितीय किश्त स्वीकृति आदेश अपलोड करें  </label>
+                                                        <div class="col-sm-8">
+                                                            <input type="file" onchange="uploadSecondGoFile()" id="secondInstallmentShasandeshDoc" />
+                                                            <a href="#" target="_blank" id="GOLink">View GO</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" id="btnGOClose" class="btn btn-default" data-dismiss="modal">बंद करें</button>
+                                            <a href="javascript:void(0)" onclick="updateSecondGO()" class="btn btn-success">अपडेट करें  </a>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- Trigger the modal with a button -->
+
+
+                    </div>
+
+                </div>
+            </div><!-- /.span -->
+
+
+
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+@section scripts{
+
+    <script src="~/Scripts/MasterController.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+           @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+            $('#TransactionLi').addClass("menu-open");
+            $('#Transaction').addClass("active");</text>
+                }
+            //getProposedWork('selectProposedWorkForApproval');
+            bindZone('zoneId', $('#hfZoneId').val());
+            var rowCount = $('#simpledatatable tr').length;
+            if (rowCount > 0) {
+                $('#btnOpenPopupForGO').show();
+            } else {
+                $('#btnOpenPopupForGO').hide();
+            }
+        })
+
+        $("#zoneId").change(function () {
+            bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+        });
+        $("#districtId").change(function () {
+            bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+        });
+
+    </script>
+
+}

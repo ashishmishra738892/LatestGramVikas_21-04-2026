@@ -1,0 +1,230 @@
+﻿@model GramVikas.Models.newWork
+<link href="~/assets/css/jquery-ui.min.css" rel="stylesheet" />
+<link href="~/assets/css/jquery-ui.css" rel="stylesheet" />
+<link href="~/assets/css/fullcalendar.min.css" rel="stylesheet" />
+<div class="content-header" style="margin-top:60px;">
+    @Html.HiddenFor(modal => modal.ctrl)
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">मैन्युअल दिए गए  प्रथम किश्त की पेमेंट भरें   </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("offlinePayments","Master")">मैन्युअल दिए गए प्रथम किश्त की पेमेंट  देखें  </a></li>
+                    <li class="breadcrumb-item active">मैन्युअल दिए गए प्रथम किश्त  की पेमेंट भरें  </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <h4 class="card-title">मैन्युअल दिए गए प्रथम किश्त की पेमेंट भरें </h4>
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row">
+
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">कार्य आईoडीo (*)</label>
+                                        <div class="col-md-8">
+
+                                            @Html.HiddenFor(modal => modal.optMode)
+                                           
+
+                                            <select id="workId" class="form-control"></select>
+                                            @Html.HiddenFor(modal => modal.workId, new { @id = "hfWorkId" })
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">बैच आईoडीo (*)</label>
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.batchId, new { @title = "बैच आई डी", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "2" })
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">रिक्वेस्ट आई डी  (*)</label>
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.requestId, new { @title = "रिक्वेस्ट आई डी", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "3" })
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">बिल आई डी  (*)</label>
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.billId, new { @title = "बिल आई डी", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "4" })
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">टोकन नंबर  (*)</label>
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.token, new { @title = "टोकन नंबर", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "5" })
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">धनराशि रुपये में   (*)</label>
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.firstEMIRecieved, new { @title = "धनराशि रुपये में", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "7" })
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">बेनेफिशियरी  आई डी(*)</label>
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.benfId, new { @title = "बेनेफिशियरी  आई डी", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "8" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">बैंक अकाउंट नंबर </label>
+                                        <div class="col-md-8">
+
+                                            @Html.TextBoxFor(model => model.bankAccountNo, new { @title = "बैंक अकाउंट नंबर", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "9" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">बैंक आई ऍफ़ एस सी </label>
+                                        <div class="col-md-8">
+
+                                            @Html.TextBoxFor(model => model.bankIfsc, new { @title = "IFSC Code", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "10" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">यू टी आर नंबर </label>
+                                        <div class="col-md-8">
+
+                                            @Html.TextBoxFor(model => model.utrNo, new { @title = "UTR Number", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "11" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">धनराशि देने की तिथि </label>
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.firstInstallmentByHQOnDate, new { @placeholder = "DD/MM/YYYY", @title = "Payment Date", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "2" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">धनराशि देने की तिथि </label>
+                                        <div class="col-md-8">
+                                            <select id="isntallmentNumber" class="form-control">
+                                                <option value="-1">किश्त चुनें </option>
+                                                <option value="1">प्रथम किश्त  </option>
+
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+
+
+                            </div>
+                        </div>
+                        <div class="card-footer center">
+                            <a class="btn btn-primary btn-round float-right" onclick="addEditManualPayment()" id="btnSave" tabindex="2">अपडेट करें</a>
+
+                            <a class="btn btn-danger btn-round float-right" href="@Url.Action("offlinePayments","Master")" id="cancel">पीछे जाएं</a>
+                            <button type="reset" style="display:none" id="reset"></button>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+        </div><!-- /.col -->
+    </div><!-- /.row -->
+
+</section>
+
+
+
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                $('#workId').focus();
+                @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                $('#TransactionLi').addClass("menu-open");
+                $('#Transaction').addClass("active");</text>
+                }
+                bindUnPaidWork('workId', -1);
+        @if (!( Model.firstInstallmentByHQOnDate.ToString().Contains("0001") || Model.firstInstallmentByHQOnDate.ToString().Contains("000") || Model.firstInstallmentByHQOnDate.ToString().Contains("1900")))
+        {
+                <text>
+                $('#firstInstallmentByHQOnDate').val(mmddToddMM($('#firstInstallmentByHQOnDate').val()));
+                </text>
+            }
+
+     
+            })
+    </script>
+}

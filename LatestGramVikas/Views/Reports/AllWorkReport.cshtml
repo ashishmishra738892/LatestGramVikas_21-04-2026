@@ -1,0 +1,192 @@
+﻿<style>
+    th, td {
+        text-align: center !important;
+    }
+</style>
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h4 class="m-1" style="font-size:large">
+                </h4>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index","Home")">होम </a></li>
+                    <li class="breadcrumb-item active">सभी कार्यों की रिपोर्ट</li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-cyan">
+                        <div class="card-header">
+                            @*<h5 class="card-title">सभी कार्यों की रिपोर्ट</h5>*@
+                            <div class="">
+
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <select id="yearId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <a style="float:left" title="Reload Details" href="javascript:void(0)" class="btn btn-success" onclick="fn_getAllWork()">
+                                            <i class="fas fa-redo"></i>Get Report
+                                        </a>
+
+                                    </div>
+                                    
+                                    <div class="col-md-6 text-right">
+                                        <a title="Back" href="javascript:void(0)" class="btn btn-tool" onclick="history.back();">
+                                            <i class="fas fa-arrow-left"></i> Back
+                                        </a>
+                                        <button title="Maximize" type="button" class="btn btn-tool" data-card-widget="maximize">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                        <button title="Minimize" type="button" class="btn btn-tool" data-card-widget="collapse">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                       
+                             
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="col-md-12">
+
+                                <div class="table-responsive" id="style-15">
+                                    <div class="dt-responsive table-responsive">
+                                        <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+
+                                            <div class="row">
+                                                <div class="col-sm-12" id="demoGetAllWork">
+
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div><!-- /.span -->
+
+
+
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+<div class="modal fade" id="workViewUploadBrforeDiv" data-backdrop="static" data-keyboard="false" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    कार्य के पहले की फोटो देखें
+                </h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12" id="demoViewUploadBrforeDiv">
+
+                    </div>
+                </div>
+
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!----------------------------------------------Geo taging Madal--------------------------------------------->
+
+<div class="modal fade" id="modalViewMap" data-backdrop="static" data-keyboard="false" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    कार्यों की जी०ओ० टैगिग देखें
+                </h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="dvViewMap"></div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!----------------------------------------------Geo taging Madal--------------------------------------------->
+
+
+@section scripts{
+
+    <script src="~/Scripts/Reports.js"></script>
+    <script async defer
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB0XFMf5FTXXmyliH_AeetXt6zUSa0Y5Zo&libraries=places&callback=initMap">
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            bindYear('yearId', 3);
+            fn_getAllWork();
+            //bindZone('zoneId', $('#hfZoneId').val());
+            //bindYear('yearId', $('#hfYearId').val());
+           @*@if (TempData.ContainsKey("menuId"))
+        {
+            var name = TempData["menuId"].ToString();
+            <text> $('#@name').addClass("active");
+            $('#reportsLi').addClass("menu-open");
+            $('#reports').addClass("active"); </text>
+        }*@
+        })
+
+        //$("#zoneId").change(function () {
+        //    bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+        //});
+        //$("#districtId").change(function () {
+        //    bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+        //});
+
+    </script>
+
+}

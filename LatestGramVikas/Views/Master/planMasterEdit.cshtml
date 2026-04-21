@@ -1,0 +1,108 @@
+﻿@model GramVikas.Models.planMaster
+
+<div class="main-content">
+    <div class="main-content-inner">
+        <div class="breadcrumbs" id="breadcrumbs">
+            <script type="text/javascript">
+                try { ace.settings.check('breadcrumbs', 'fixed') } catch (e) { }
+            </script>
+
+            <ul class="breadcrumb">
+                <li>
+                    <i class="ace-icon fa fa-home home-icon"></i>
+                    <a href="@Url.Action("Index","Home")">होम </a>
+                </li>
+
+                <li>
+                    <a href="@Url.Action("planMaster","master")">योजनायें देखें </a>
+                </li>
+                <li class="active">नई योजना जोड़ें</li>
+            </ul><!-- /.breadcrumb -->
+
+
+        </div>
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="widget-box">
+                                <div class="widget-header">
+                                    <h4 class="widget-title">नई योजना जोड़ें</h4>
+
+                                    <div class="widget-toolbar">
+                                        <a href="#" data-action="collapse">
+                                            <i class="ace-icon fa fa-chevron-up"></i>
+                                        </a>
+
+                                        <a href="#" data-action="close">
+                                            <i class="ace-icon fa fa-times"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="widget-body">
+                                    <div class="widget-main">
+
+                                        <div>
+                                            <div class="form-group row">
+
+                                               
+
+                                                <label class="col-sm-2 col-form-label">योजना का नाम</label>
+                                                <div class="col-sm-4">
+                                                    @Html.HiddenFor(modal => modal.planId)
+                                                    @Html.HiddenFor(modal => modal.optMode)
+                                                    @Html.TextBoxFor(model => model.planName, new {  @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "जिला योजना", @tabindex = "2" })
+
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+                                    <div class="wizard-actions center">
+                                        @if (Model.planId > 0)
+                                        {
+                                            <a class="btn btn-primary btn-round" onclick="addEditPlan()" id="btnSave" tabindex="2">अपडेट करें</a>
+                                        }
+                                        else
+                                        {
+                                    <a class="btn btn-primary btn-round" onclick="addEditPlan()" id="btnSave" tabindex="2">सेव करें </a>
+                                        }
+                                    <a class="btn btn-danger btn-round" href="@Url.Action("planMaster","Master")" id="cancel">पीछे जाएं</a>
+                                        <button type="reset" style="display:none" id="reset"></button>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div><!-- /.span -->
+
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</div>
+
+
+
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#planName').focus();
+           
+        })
+    </script>
+}

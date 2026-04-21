@@ -1,0 +1,61 @@
+﻿
+<div class="page-content container container-plus">
+    <!-- page header and toolbox -->
+    <div class="page-header pb-2">
+        <h2 class="page-title text-primary-d2 text-150">
+            Project Detail
+            <small class="page-info text-secondary-d2 text-nowrap">
+                <i class="fa fa-angle-double-right text-80"></i>
+                Add/Update Projects
+            </small>
+        </h2>
+
+    </div>
+    <div class="row pt-3 mt-1 mt-lg-3">
+        <div class="col-12 col-md-12 mt-3 mt-md-0">
+            <div class="card bcard h-auto border-0">
+
+                <div class="card-body bgc-white brc-default-m2 ti-align-center" style="align-self:center">
+
+                    <div class="row">
+                        <div class="col-xs-12" style="overflow:scroll">
+                            
+
+                                @using (Html.BeginForm("addEditProjectDetail", "Master", FormMethod.Post))
+                                {
+                                    <div class="row">
+                                        <div class="col-sm-12 dataTables_wrapper" id="demo">
+
+                                        </div>
+                                    </div>
+                                }
+
+                           
+
+                            <div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- /.col -->
+</div>
+
+
+@section scripts{
+
+    <script src="~/Scripts/MasterController.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            getProjectDetail();
+        })
+    </script>
+}

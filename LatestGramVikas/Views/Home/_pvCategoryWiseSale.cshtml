@@ -1,0 +1,148 @@
+﻿
+
+@if (Model != null)
+{
+
+    System.Data.DataTable dt = ((System.Data.DataSet)Model).Tables[0];
+  
+    <div class="col-sm-8">
+        <div class="widget-box">
+            <div class="widget-header widget-header-flat widget-header-small">
+                <h5 class="widget-title">
+                    <i class="ace-icon fa fa-signal"></i>
+                    Category Wise Sale
+                </h5>
+                <div class="widget-toolbar">
+
+
+                    <a href="#" data-action="reload" onclick="getCategoryWise();">
+                        <i class="ace-icon fa fa-refresh"></i>
+                    </a>
+
+                    <a href="#" data-action="collapse">
+                        <i class="ace-icon fa fa-chevron-up"></i>
+                    </a>
+
+                    <a href="#" data-action="fullscreen" class="orange2">
+                        <i class="ace-icon fa fa-expand"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="widget-body">
+                <div class="widget-main">
+                    <div id="category"></div>
+
+                    <div class="hr hr8 hr-double"></div>
+
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <span class="grey">
+                                <strong>
+                                    All Category
+                                    <i class="ace-icon fa fa-rupee blue"></i> @dt.Rows[0]["Amount"].ToString() (@dt.Rows[0]["Qty"].ToString())
+                                </strong>
+                            </span>
+
+                        </div>
+                        
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        $("#category").insertFusionCharts({
+            type: "column3d",
+            width: "100%",
+            height: "200",
+            dataFormat: "json",
+            dataSource: {
+                chart: {
+
+                    showvalues: "1",
+                    showpercentintooltip: "0",
+                    enablemultislicing: "1",
+                    theme: "fusion"
+                },
+                data: [
+
+                                @foreach (System.Data.DataRow dr in dt.Rows)
+                                {
+                                    if(@dr["Category"].ToString()!=" Total")
+                                    {
+                                    if(dr==dt.Rows[dt.Rows.Count-1])
+                                    {
+                                          <text>
+
+                    { label: "@dr["Category"].ToString()", value: @dr["per"].ToString()}
+                                          </text>
+                                    }
+                                    else {
+                                        <text>
+
+                                                { label: "@dr["Category"].ToString()", value: @dr["per"].ToString() },
+                                        </text>
+                                    }
+
+                                    }
+                                    }
+                ]
+            }
+        });
+        @*var chart = new CanvasJS.Chart("category",
+                {
+
+                    theme: "light1",
+                    animationEnabled: false,
+                    data: [
+                        {
+                            type: "pie",
+                            showInLegend: false,
+                            legendText: "{indexLabel}",
+                            legendMarkerColor: "grey",
+                            dataPoints: [
+
+
+                                @foreach (System.Data.DataRow dr in dt.Rows)
+                                {
+                                    if(@dr["Category"].ToString()!=" Total")
+                                    {
+                                    if(dr==dt.Rows[dt.Rows.Count-1])
+                                    {
+                                          <text>
+
+                                               { indexLabel: "@dr["Category"].ToString()", y: @dr["per"].ToString()}
+                                          </text>
+                                    }
+                                    else {
+                                        <text>
+
+                                                { indexLabel: "@dr["Category"].ToString()", y: @dr["per"].ToString() },
+                                        </text>
+                                    }
+
+                                    }
+                                    }
+                            ]
+                        }
+                    ]
+                });
+            chart.render();*@
+
+    </script>
+    
+
+}
+else
+
+{
+
+
+}

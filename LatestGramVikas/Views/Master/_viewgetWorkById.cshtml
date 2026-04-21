@@ -1,0 +1,270 @@
+﻿@if (Model != null)
+{
+    System.Data.DataTable dtWork = ((System.Data.DataTable)Model.Tables[0]);
+    //System.Data.DataTable dtPhotos = ((System.Data.DataTable)Model.Tables[1]);
+    MyCurentUser m1 = new MyCurentUser();
+
+    <div class="form-group">
+
+        <div class="row" style="margin-top:1%;margin-left:2%" id="workDetail">
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12">
+                        <div>
+                            
+                            <h2>
+                                @dtWork.Rows[0]["workName"]
+                                ( @dtWork.Rows[0]["applicationType"])
+                            </h2>
+                            
+                            <div class="row">
+                                <div class="form-group row">
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">मुख्यालय :- @dtWork.Rows[0]["hqName"] </label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">जनपद :- @dtWork.Rows[0]["district"]</label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">योजना का नाम  :- @dtWork.Rows[0]["PlanName"]</label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">वित्तीय वर्ष :-  @dtWork.Rows[0]["yearName"] </label>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">कार्य का प्रकार :- @dtWork.Rows[0]["workTypeName"]</label>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">शासनादेश संख्या :-  @dtWork.Rows[0]["workOrderNo"]</label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">प्रेषक महानुभाव का नाम  :-  @dtWork.Rows[0]["referenceName"] </label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">सम्बोधित मा0 महानुभाव :-  @dtWork.Rows[0]["sambodhitMahanubhav"]</label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">आर्किटेक्ट :-  @dtWork.Rows[0]["architectName"]</label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">ए पी एम् :-  @dtWork.Rows[0]["pmName"] </label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize"> पी एम् :- @dtWork.Rows[0]["apmName"] </label>
+
+                                    </div>
+
+
+
+
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">
+                                            परियोजना की प्रस्तावित दिनांक
+                                            :- @if (dtWork.Rows[0]["proposedDate"].ToString().Contains("000") || dtWork.Rows[0]["proposedDate"].ToString().Contains("1900"))
+                                            {
+
+
+                                                <span></span>
+                                            }
+                                            else
+                                            {
+                                                @dtWork.Rows[0]["proposedDate"]
+                                            }
+                                        </label>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">
+                                            स्वीकृत की तिथि
+                                            :- @if (dtWork.Rows[0]["sanctionedDate"].ToString().Contains("000") || dtWork.Rows[0]["sanctionedDate"].ToString().Contains("1900"))
+                                            {
+
+
+                                                <span></span>
+                                            }
+                                            else
+                                            {
+                                                @dtWork.Rows[0]["sanctionedDate"]
+                                            }
+                                        </label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">
+                                            प्रारम्भ की तिथि :-
+                                            @if (dtWork.Rows[0]["dateOfStart"].ToString().Contains("000") || dtWork.Rows[0]["dateOfStart"].ToString().Contains("1900"))
+                                            {
+
+
+                                                <span></span>
+                                            }
+                                            else
+                                            {
+                                                @dtWork.Rows[0]["dateOfStart"]
+                                            }
+                                        </label>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">
+                                            कार्य पूर्ण की तिथि :-
+                                            @if (dtWork.Rows[0]["dateOfCompletion"].ToString().Contains("000") || dtWork.Rows[0]["dateOfCompletion"].ToString().Contains("1900"))
+                                            {
+
+
+                                                <span></span>
+                                            }
+                                            else
+                                            {
+                                                @dtWork.Rows[0]["dateOfCompletion"]
+                                            }
+                                        </label>
+
+                                    </div>
+
+
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">
+                                            प्रस्तावित धनराशि (लाख में )
+                                            :- @dtWork.Rows[0]["proposedAmount"]
+                                        </label>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">
+                                            स्वीकृत लागत
+                                            (लाख रुपये में ) :-  @dtWork.Rows[0]["acceptedMoney"]
+                                        </label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">वित्तीय स्वीकृति (लाख रुपये में ) :-  @dtWork.Rows[0]["financialAcceptedMoney"]</label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">प्रथम किश्त  (लाख रुपये में ) :- @dtWork.Rows[0]["firstEMIRecieved"]</label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">अनुबंध की लागत :- @dtWork.Rows[0]["bondAmount"]   </label>
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    
+
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">ठेकेदार / संस्था का नाम  :- @dtWork.Rows[0]["vendorName"]</label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">आवंटन की तिथि  :- @dtWork.Rows[0]["allotmentDate"]</label>
+
+                                    </div>
+
+
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize"> भौतिक कार्य की प्रगति (%) :- @dtWork.Rows[0]["workCompletedPercentage"]</label>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="col-form-label fontsize">वित्तीय  कार्य की प्रगति :- @dtWork.Rows[0]["financialWorkCompletedPercentage"]</label>
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-12">
+                                        <label class="col-form-label fontsize">कार्य की अद्यतन स्थिति  :- @dtWork.Rows[0]["recentWorkSatus"]</label>
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-12">
+                                        <label class="col-form-label fontsize">अभियुक्ति :- @dtWork.Rows[0]["remarks"]</label>
+
+                                    </div>
+                                </div>
+
+
+
+
+
+                                @if (int.Parse(dtWork.Rows[0]["vendorId"].ToString()) > 0)
+                                {
+                                    <div class="form-group row" style="margin-top:1%;margin-left:2%">
+                                        <label class="col-form-label fontsize">
+                                            कार्य की प्रगति की फोटो :-
+                                        </label>
+                                        <div class="col-md-12">
+
+
+                                            @foreach (System.Data.DataRow dr in dtPhotos.Rows)
+                                            {
+                                                if (dr["documentId"].ToString() == "1")
+                                                {
+                                                    <div class="col-md-3">
+                                                        <img height="100" width="100" class="img-responsive" src="@dr["filePath"]" />
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" style="margin-top: 1%; margin-left: 2%">
+                                        <label class="col-form-label fontsize">
+                                            कार्य की पूर्ण स्थिति की फोटो :-
+
+                                        </label>
+                                        <div class="col-md-12">
+
+                                            @foreach (System.Data.DataRow dr in dtPhotos.Rows)
+                                            {
+                                                if (dr["documentId"].ToString() == "2")
+                                                {
+                                                    <div class="col-md-3">
+                                                      <img height="100" width="100" class="img-responsive" src="@dr["filePath"]" />
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                        }
+                                   
+                                    </div>
+
+                               
+
+
+                        </div>
+                       
+                    </div>
+                </div><!-- /.span -->
+
+
+            </div>
+        </div>
+
+
+
+
+
+
+    </div>
+
+
+}
+

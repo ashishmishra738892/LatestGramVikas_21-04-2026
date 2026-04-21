@@ -1,0 +1,75 @@
+﻿
+
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">मंडल मास्टर  </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("zoneMaster","Master")">मंडल देखें  </a></li>
+                    <li class="breadcrumb-item active">नया मंडल जोड़ें </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<section class="content">
+    <div class="container-fluid">
+
+
+        <div class="col-md-12">
+            <div class="card card-warning shadow-sm">
+                <div class="card-header">
+                    <h3 class="card-title">मंडल जोड़े </h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                    </div>
+
+                </div>
+                <div class="card-body">
+                    <div class="form-group row">
+                        <label class="col-md-2 col-form-label" for="exampleInputEmail1">मंडल का नाम </label>
+                        <div class="col-md-6">
+
+                            <input type="text" class="form-control" id="exampleInputEmail1" placeholder="मंडल का नाम ">
+                        </div>
+
+                    </div>
+                    <div class="card-footer" align="center">
+                        <button type="submit" class="btn btn-primary">सबमिट करें </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+    </div>
+</section>
+
+
+
+
+@section scripts{
+
+
+
+    @Scripts.Render("~/bundles/jquery")
+
+
+
+
+
+}

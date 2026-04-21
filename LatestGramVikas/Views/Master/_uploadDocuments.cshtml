@@ -1,0 +1,322 @@
+﻿@if (Model != null)
+{
+    System.Data.DataTable dt = ((System.Data.DataTable)Model);
+    MyCurentUser m1 = new MyCurentUser();
+    <style>
+        .dz-max-files-reached {
+            pointer-events: none;
+            cursor: default;
+        }
+    </style>
+    <div class="form-group">
+
+        <script>
+
+            function validateDropZone() {
+
+                var alldropZone = $('#alldropZone').val();
+                var arr = alldropZone.split('|');
+                var b = true;
+
+                for (i = 0; i < arr.length; ++i) {
+
+                    if (i != 0) {
+                        var a = $("#alldropZone-" + arr[i]).val()
+                        if ($('#isMandatory-' + arr[i]).val() == "True") {
+                            if (parseInt(a) > 0) {
+                            }
+                            else {
+                                b = false;;
+                            }
+                        }
+                    }
+
+                }
+                return b;
+            }
+        </script>
+        <div class="col-md-12">
+            <input type="hidden" id="alldropZone" />
+            <a id="filenameclick" style="display:none" href="#" target="_blank"> </a>
+            <button type="submit" style="display:none" id="btnModel" data-toggle="modal" data-target="#myModal6" class="btn btn-xs btn-danger pull-right">
+                <i class="ace-icon fa fa-arrow-right"></i>
+
+            </button>
+            <div class="modal fade" id="myModal6" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="color-line"></div>
+                        <div class="modal-header">
+                            <h4 class="modal-title">Remove Documents</h4>
+                            <small class="font-bold">Please give Remark for Removal</small>
+                        </div>
+                        <div class="modal-body">
+
+                            <textarea type="text" class="form-control" id="documentRemovalRemark" maxlength="200" placeholder="Deletion Description" value=""></textarea>
+                            <input type="hidden" value="" id="filename" />
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" id="popupClose" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-primary" onclick="removeFileByAdmin()">Save changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @foreach (System.Data.DataRow dr in dt.Rows)
+            {
+                string id = @dr["documentId"].ToString() + "~" + @dr["workId"].ToString();
+
+            <div class="col-md-12">
+                <label class="control-label"> @dr["documentName"].ToString()</label>
+
+                <form action="~/Master/SaveUploadedFile?id=@id" method="post" enctype="multipart/form-data" class="dropzone well" id="dropzone-@dr["documentId"].ToString()">
+
+                    <div class="fallback">
+                        <input name="file" type="file" multiple id="@dr["documentId"].ToString()" />
+
+
+                        <input id="btnSaveFile-@dr["documentId"].ToString()" type="submit" value="Upload" />
+
+
+
+                    </div>
+                </form>
+                <div id="preview-template-@dr["documentId"].ToString()" class="hide">
+                    <div class="dz-preview dz-file-preview">
+                        <div class="dz-image">
+                            <img data-dz-thumbnail="" height="100" width="100" />
+                        </div>
+
+                        <div class="dz-details" onclick="openfile(this)">
+                            <div class="dz-size">
+                                <span data-dz-size=""></span>
+                            </div>
+
+                            <div class="dz-filename">
+                                <span data-dz-thumbnail="" data-dz-name=""></span>
+                            </div>
+                        </div>
+
+                        <div class="dz-progress">
+                            <span class="dz-upload" data-dz-uploadprogress=""></span>
+                        </div>
+
+                        <div class="dz-error-message">
+                            <span data-dz-errormessage=""></span>
+                        </div>
+
+                        <div class="dz-success-mark">
+                            <span class="fa-stack fa-lg bigger-150">
+                                <i class="fa fa-circle fa-stack-2x white"></i>
+
+                                <i class="fa fa-check fa-stack-1x fa-inverse green"></i>
+                            </span>
+                        </div>
+
+                        <div class="dz-error-mark">
+                            <span class="fa-stack fa-lg bigger-150">
+                                <i class="fa fa-circle fa-stack-2x white"></i>
+
+                                <i class="fa fa-remove fa-stack-1x fa-inverse red"></i>
+                            </span>
+                        </div>
+                    </div>
+
+
+                </div>
+
+             
+
+            </div>
+
+
+                <input type="hidden" id="alldropZone-@dr["documentId"].ToString()" value="0" />
+                <input type="hidden" id="isMandatory-@dr["documentId"].ToString()" value="0" />
+                <script>
+                    function openfile(ctrl) {
+                        var div = $(ctrl).children(".dz-filename");
+                        var spn = $(div).children("span");
+                        window.open("/Uploads/" +$(spn).html(), '_blank');
+                        //$("#filenameclick").attr("href", "/Uploads/" + $(spn).html());
+                        //$("#filenameclick").click();
+                    }
+
+               jQuery(function ($) {
+
+                   try {
+                       var vars = {};
+                       var dd = 0;
+                            var newCount = @dr["documentId"].ToString();
+                            var fileList = new Array;
+                       var i = 0;
+                       $('#alldropZone').val($('#alldropZone').val() +"|"+@dr["documentId"].ToString());
+                            Dropzone.autoDiscover = false;
+
+                            vars['myDropzone' + newCount] = new Dropzone("#dropzone-@dr["documentId"].ToString()"
+                                , {
+                                previewTemplate: $("#preview-template-@dr["documentId"].ToString()").html(),
+
+                                thumbnailHeight: 120,
+                                thumbnailWidth: 120,
+                                parallelUploads: 4,
+                                maxFiles: 4,
+                                maxFilesize: 2,
+                                clickable: true,
+                                addRemoveLinks: true,
+                                dictRemoveFile: 'Remove',
+                                dictCancelUpload: 'Cancel',
+                                    acceptedMimeTypes: 'image/*',
+                                dictDefaultMessage:
+                                    '<span class="bigger-150 bolder"><i class="ace-icon fa fa-caret-right red"></i>Drag files</span> to upload \
+                                            <span class="smaller-80 grey">(or click)</span> <br /> \
+                                            <i class="upload-icon ace-icon fa fa-cloud-upload blue fa-3x"></i>'
+
+                                , thumbnail: function (file, dataUrl) {
+
+                                    if (file.previewElement) {
+                                        $(file.previewElement).removeClass("dz-file-preview");
+                                        var images = $(file.previewElement).find("[data-dz-thumbnail]").each(function () {
+                                            var thumbnailElement = this;
+                                            thumbnailElement.alt = file.serverFileName;
+                                            thumbnailElement.src = dataUrl;
+
+                                        });
+                                        setTimeout(function () { $(file.previewElement).addClass("dz-image-preview"); }, 1);
+
+
+                                    }
+                                }
+
+                               ,init: function () {
+
+                                   var thisDropzone = this;
+
+
+                                   this.on("addedfile", function (file) {
+
+                                       $('#alldropZone-@dr["documentId"].ToString()').val(thisDropzone.files.length);
+                                   })
+                                   
+                                  this.on("removedfile", function (file) {
+                                            @{
+                                               MyCurentUser m = new MyCurentUser();
+                                           }
+
+
+                                      removeFile(file,@(dr["documentId"].ToString()),"1");
+                                  })
+                                       ;
+                                        //Call the action method to load the images from the server
+                                        $.getJSON("/Master/GetAttachments/@dr["workId"].ToString()~@dr["documentId"].ToString()").done(function (data)
+                                        {
+
+
+                                                        var k = 0;
+                                                        if (data.Data != '') {
+
+                                                $.each(data.Data, function (index, item) {
+                                                                //// Create the mock file:
+                                                                var mockFile = {
+                                                        name: item.FileName
+                                                    };
+                                                            k = k + 1;
+                                                            // Call the default addedfile event handler
+                                                            thisDropzone.emit("addedfile", mockFile);
+                                                            var ext = checkFileExt(item.FileName); // Get extension
+                                                            var newimage = "";
+
+                                                            // Check extension
+                                                            if (ext != 'png' && ext != 'jpg' && ext != 'jpeg') {
+
+                                                                if (item.isdeleted) {
+                                                              
+
+                                                                    $("span:contains('" + item.FileName + "')").closest('div').parent().parent().children('a').hide();
+                                                                    $("span:contains('" + item.FileName + "')").closest('div').parent().parent().attr('title', item.deletedRemark);
+                                                                    $("span:contains('" + item.FileName + "')").closest('div').parent().parent().attr('data-toggle', "tooltip");
+                                                                    $("span:contains('" + item.FileName + "')").closest('div').parent().parent().attr('data-placement', "top");
+
+                                                                    newimage = "/Uploads/document_delete.png";
+                                                                    thisDropzone.emit("thumbnail", mockFile, newimage);
+                                                                    dd = 1;
+
+                                                                } else {
+                                                                    newimage = "/uploads/logo.png"; // default image path
+                                                                    thisDropzone.emit("thumbnail", mockFile, newimage);
+                                                                }
+
+
+
+                                                            }
+                                                            else {
+                                                                if (item.isdeleted) {
+                                                                    debugger
+
+                                                                    $("span:contains('" + item.FileName + "')").closest('div').parent().parent().children('a').hide();
+                                                                    $("span:contains('" + item.FileName + "')").closest('div').parent().parent().attr('title', item.deletedRemark);
+                                                                    $("span:contains('" + item.FileName + "')").closest('div').parent().parent().attr('data-toggle', "tooltip");
+                                                                    $("span:contains('" + item.FileName + "')").closest('div').parent().parent().attr('data-placement', "top");
+
+                                                                    newimage = "/Uploads/document_delete.png";
+                                                                    thisDropzone.emit("thumbnail", mockFile, newimage);
+                                                                    dd = 1;
+
+                                                                } else {
+                                                                    thisDropzone.emit("thumbnail", mockFile, item.Path);
+                                                                }
+
+                                                    }
+
+
+                                                            // thisDropzone.createThumbnailFromUrl(mockFile, newimage);
+                                                            // And optionally show the thumbnail of the file:
+
+
+                                                            // If you use the maxFiles option, make sure you adjust it to the
+                                                            // correct amount:
+                                                            //var existingFileCount = 1; // The number of files already uploaded
+                                                            //myDropzone.options.maxFiles = myDropzone.options.maxFiles - existingFileCount;
+
+                                                            });
+
+                                                            $('#alldropZone-@dr["documentId"].ToString()').val(k);
+                                                            if (dd == 0) {
+
+                                                            }
+
+                                                    }
+
+                                                });
+
+                                }
+                            });
+
+
+
+                            ////remove dropzone instance when leaving this page in ajax mode
+                            //$(document).one('ajaxloadstart.page', function (e) {
+                            //    try {
+                            //        vars['myDropzone' + newCount].destroy();
+                            //    } catch (e) { }
+                            //});
+
+
+
+                        } catch (e) {
+                            alert(e);
+                            alert('Dropzone.js does not support older browsers!');
+                        }
+
+                    });
+
+                </script>
+
+            }
+        </div>
+    </div>
+
+
+}
+

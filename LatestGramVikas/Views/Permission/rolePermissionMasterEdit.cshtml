@@ -1,0 +1,114 @@
+﻿@model GramVikas.Models.rolePermissionMaster
+
+@{
+    Layout = "~/Views/Shared/_LayoutPermission.cshtml";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mt-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Dashboard</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index","Home")">Home</a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("rolePermissionMaster","Permission")">View Role Wise Permission</a></li>
+                    <li class="breadcrumb-item active">Add Role Wise Permission</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title"> Add Permission</h4>
+
+                            <div class="card-tools">
+                                <a href="#" data-action="collapse">
+                                    <i class="ace-icon fa fa-chevron-up"></i>
+                                </a>
+
+                                <a href="#" data-action="close">
+                                    <i class="ace-icon fa fa-times"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="col-sm-6">
+                                            <label class="control-label">Role</label>
+                                            <select id="roleId" class="form-control"></select>
+                                            @Html.HiddenFor(model => model.roleId, new { @id = "hfRoleId" })
+
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="control-label">Permision </label>
+
+                                            <select id="permissionId" class="form-control"></select>
+                                            @Html.HiddenFor(model => model.permissionId, new { @id = "hfPermissionId" })
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="hr-line-dashed"></div>
+
+
+                                    <div class="hr-line-dashed"></div>
+
+                                    <div class="form-group">
+                                        <div class="col-sm-8">
+                                            <a class="btn btn-default" href="@Url.Action("rolePermissionMaster","Permission")" id="cancel">Cancel</a>
+
+                                            @if (Model.roleId > 0)
+                                            {
+                                                <a class="btn btn-primary" onclick="addEditRolePermission()" id="btnSave">Update</a>
+                                            }
+                                            else
+                                            {
+                                                <a class="btn btn-primary" onclick="addEditRolePermission()" id="btnSave">Save</a>
+                                            }
+                                            <button type="reset" style="display:none" id="reset"></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+    @section scripts{
+        <script src="~/Scripts/PermissionController.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function () {
+                bindRole('roleId', $('#hfRoleId').val());
+                bindPages('permissionId', $('#hfPermissionId').val());
+            })
+        </script>
+    }

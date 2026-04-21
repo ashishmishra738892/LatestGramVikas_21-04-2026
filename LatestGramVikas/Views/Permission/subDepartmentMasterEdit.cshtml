@@ -1,0 +1,133 @@
+﻿@model GramVikas.Models.projectDetail
+
+
+<style>
+    span.text {
+        float: left;
+        width: 180px;
+    }
+
+    div.dv {
+        margin-bottom: 5px;
+    }
+
+    body {
+        overflow: auto !important;
+    }
+</style>
+<style>
+
+    body {
+        overflow: hidden;
+    }
+</style>
+<div class="main-content">
+    <div class="main-content-inner">
+        <div class="breadcrumbs" id="breadcrumbs">
+            <script type="text/javascript">
+                try { ace.settings.check('breadcrumbs', 'fixed') } catch (e) { }
+            </script>
+
+            <ul class="breadcrumb">
+                <li>
+                    <i class="ace-icon fa fa-home home-icon"></i>
+                    <a href="@Url.Action("Index","Home")">Home</a>
+                </li>
+
+                <li>
+                    <a href="@Url.Action("subDepartmentMaster","Master")">View Department</a>
+                </li>
+                <li class="active"> Add Department</li>
+            </ul><!-- /.breadcrumb -->
+
+
+        </div>
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="widget-box">
+                                <div class="widget-header">
+                                    <h4 class="widget-title"> Add Department</h4>
+
+                                    <div class="widget-toolbar">
+                                        <a href="#" data-action="collapse">
+                                            <i class="ace-icon fa fa-chevron-up"></i>
+                                        </a>
+
+                                        <a href="#" data-action="close">
+                                            <i class="ace-icon fa fa-times"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="widget-body">
+                                    <div class="widget-main">
+
+                                        <div class="col-md-12">
+                                            <div class="col-md-6" style="float:left">
+
+
+                                                <div class="form-group row">
+                                                    <label class="col-md-4 col-form-label">Department Nmae</label>
+                                                    <div class="col-md-6">
+                                                        @Html.HiddenFor(modal => modal.projectId)
+                                                        @Html.HiddenFor(modal => modal.optMode)
+                                                        @Html.TextBoxFor(model => model.name, new {  @class = "form-control", @required = "required", @tabindex = "1" })
+
+
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+                                            
+                                        </div>
+
+                                    </div>
+                                    <div class="wizard-actions center">
+                                        @if (Model.projectId > 0)
+                                        {
+                                            <a class="btn btn-primary" onclick="addEditRestaurentDetail()" id="btnSave" tabindex="2">Update</a>
+                                        }
+                                        else
+                                        {
+                                            <a class="btn btn-primary" onclick="addEditRestaurentDetail()" id="btnSave" tabindex="2">Save</a>
+
+                                        }
+
+                                        <a class="btn btn-danger " href="@Url.Action("restaurentDetail","Master")" id="cancel">Back</a>
+                                        <button type="reset" style="display:none" id="reset"></button>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div><!-- /.span -->
+
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</div>
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+
+    <script>
+      
+        $(document).ready(function () {
+           
+        })
+    </script>
+
+
+}

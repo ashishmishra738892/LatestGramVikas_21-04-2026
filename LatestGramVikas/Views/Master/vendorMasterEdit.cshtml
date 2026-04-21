@@ -1,0 +1,205 @@
+﻿@model GramVikas.Models.vendorMaster
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">नया ठेकेदार/ संस्था जोड़ें </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("vendorMaster","Master")"> ठेकेदार/ संस्था देखें </a></li>
+                    <li class="breadcrumb-item active"> नया ठेकेदार/ संस्था जोड़ें</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="card card-success">
+                                <div class="card-header">
+                                    <h4 class="card-title">नया ठेकेदार/ संस्था जोड़ें</h4>
+
+                                    <div class="card-tools">
+
+
+                                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="row">
+
+                                        <div>
+                                            <div class="form-group row">
+
+
+
+                                                <label class="col-sm-2 col-form-label">ठेकेदार का प्रकार</label>
+                                                <div class="col-sm-4">
+                                                    <select id="ddlVendorType" class="form-control form-control-info form-control-round" tabindex="1">
+                                                        <option value="-1">चुनें </option>
+                                                        <option value="1">सिविल / इलेक्ट्रिकल / टाइप १ </option>
+                                                        <option value="2">नॉन कन्वेंशनल / टाइप २ </option>
+                                                    </select>
+                                                </div>
+
+                                                <label class="col-sm-2 col-form-label">कार्य का प्रकार </label>
+                                                <div class="col-sm-4">
+                                                    <select data-toggle="tooltip" class="form-control form-control-round" id="workTypeId" tabindex="4"></select>
+                                                    @Html.HiddenFor(model => model.workTypeId, new { @Id = "hfWorkTypeId" })
+                                                </div>
+
+                                                <label class="col-sm-2 col-form-label">ठेकेदार का नाम </label>
+                                                <div class="col-sm-4">
+                                                    @Html.HiddenFor(modal => modal.vendorId)
+                                                    @Html.HiddenFor(modal => modal.optMode)
+                                                    @Html.TextBoxFor(model => model.vendorName, new { @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "ठेकेदार का नाम  ", @tabindex = "2" })
+
+                                                </div>
+                                                <label class="col-sm-2 col-form-label">आधार नंबर</label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorAdhar, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+                                                <label class="col-sm-2 col-form-label">पैन नंबर</label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorPan, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+                                                <label class="col-sm-2 col-form-label">ईमेल</label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorEmail, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+                                                <label class="col-sm-2 col-form-label">जी एस टी</label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorGst, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+                                            </div>
+                                            <div class="form-group row" id="divType2_1">
+
+
+                                                <label class="col-sm-2 col-form-label">फर्म का नाम</label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorFirmName, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+                                                <label class="col-sm-2 col-form-label">फर्म का विवरण</label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorFirmDescription, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+                                                <label class="col-sm-2 col-form-label">फर्म का पता</label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorFirmAddress, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+
+                                            </div>
+                                            <h4>
+                                                पंजीकरण का विवरण
+                                            </h4>
+                                            <div class="form-group row" id="divType2_2">
+
+
+                                                <label class="col-sm-2 col-form-label"> विभाग का नाम </label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorDepartment, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+                                                <label class="col-sm-2 col-form-label">पंजीकरण की श्रेणी .</label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorDepartmentCategory, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+                                                <label class="col-sm-2 col-form-label">वैधता अवधि</label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorValidityPeriod, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+
+
+                                            </div>
+                                            <div class="form-group row">
+                                                <label class="col-sm-2 col-form-label">आवेदन की श्रेणी </label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorApplicantCategory, new { @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "A/B/C/D" })
+                                                </div>
+                                                <label class="col-sm-2 col-form-label">धरोहर राशि (विवरण)</label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorSecurityMoney, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+                                                <label class="col-sm-2 col-form-label">विगत तीन वर्षो में सम्पादित पूर्व कार्यों का विवरण </label>
+                                                <div class="col-sm-4">
+                                                    @Html.TextBoxFor(model => model.vendorLastThreeYearsDetails, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+                                    <div class="wizard-actions center">
+                                        @if (Model.vendorId > 0)
+                                        {
+                                            <a class="btn btn-primary btn-round" onclick="addEditVendor()" id="btnSave" tabindex="2">अपडेट करें</a>
+                                        }
+                                        else
+                                        {
+                                            <a class="btn btn-primary btn-round" onclick="addEditVendor()" id="btnSave" tabindex="2">सेव करें</a>
+                                        }
+                                        <a class="btn btn-danger btn-round" href="@Url.Action("VendorMaster","master")" id="cancel">पीछे जाएं</a>
+                                        <button type="reset" style="display:none" id="reset"></button>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div><!-- /.span -->
+
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            bindWorkType('workTypeId', $('#hfWorkTypeId').val());
+          @if (TempData.ContainsKey("menuId"))
+      {
+          var name = TempData["menuId"].ToString();
+          <text> $('#@name').addClass("active");
+      $('#masterLi').addClass("menu-open");
+      $('#master').addClass("active");</text>
+      }
+        })
+                    //$("#ddlVendorType").change(function () {
+                    //    if ($('option:selected', this).val() === "2") {
+                    //        $('#divType2_1').show();
+                    //        $('#divType2_2').show();
+
+                    //    } else
+                    //        {
+                    //        $('#divType2_1').hide();
+                    //        $('#divType2_2').hide();
+                    //        }
+                    //});
+    </script>
+}

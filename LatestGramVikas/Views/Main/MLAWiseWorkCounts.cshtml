@@ -1,0 +1,159 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutMain.cshtml";
+}
+<style>
+    th, td {
+        text-align: center !important;
+    }
+</style>
+<div class="content-header" style="margin-top:98px !important ;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h4 class="m-1" style="font-size:large">
+                    माo विधायक वार कार्य का विवरण
+                </h4>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index","Home")">होम </a></li>
+                    <li class="breadcrumb-item active">माo विधायक वार कार्य का विवरण   </li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-cyan">
+                        <div class="card-header">
+
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <select id="seatTypeId" class="form-control"></select>
+                                </div>
+                                <div class="col-md-2">
+                                    <select class="form-control form-control-round" id="seatId" tabindex="1"></select>
+
+                                </div>
+                                <div class="col-md-2">
+                                    <select id="yearId" class="form-control"></select>
+                                </div>
+                                <div class="col-md-3">
+                                    <a style="float:left" title="Reload Details" href="javascript:void(0)" class="btn btn-success" onclick="getWorkMLAWisePhysical()">
+                                        <i class="fas fa-redo"></i>Get Report
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-sm-12" id="demo">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div><!-- /.span -->
+
+
+
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+<button type="button" style="display:none" id="btnProposedWork" class="btn btn-primary" data-toggle="modal" data-target="#ProposedDiv">
+    Open Modal
+</button>
+
+<!-- Modal -->
+<div class="modal" id="ProposedDiv">
+    <div class="modal-dialog">
+        <div class="modal-content" style="margin-left:-50%; min-width:1100px !important">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span id="vidhayakName"></span>
+                </h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <div class="table-responsive" id="style-15">
+                    <div class="dt-responsive table-responsive">
+                        <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                            <div class="row">
+                                <div class="col-sm-12" id="demo3">
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+@section scripts{
+
+    <script src="~/Scripts/Reports.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+
+            bindYear('yearId', 3);
+            bindSeatType('seatTypeId', 1);
+            bindMLA('seatId', $('#seatTypeId').val(), -1);
+
+            $("#seatTypeId").change(function () {
+
+                bindMLA('seatId', $('#seatTypeId').val(), -1);
+                getWorkMLAWisePhysical();
+            })
+
+            getWorkMLAWisePhysical();
+           @if (TempData.ContainsKey("menuId"))
+        {
+            var name = TempData["menuId"].ToString();
+            <text> $('#@name').addClass("active");
+            $('#workLi').addClass("menu-is-opening menu-open");
+            $('#masterUL').css('display', 'block');
+            $('#work').addClass("active"); </text>
+        }
+        })
+
+
+
+    </script>
+
+}

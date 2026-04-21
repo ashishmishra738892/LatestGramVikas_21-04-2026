@@ -1,0 +1,110 @@
+﻿@model GramVikas.Models.categoryMaster
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">केटेगरी  जोड़ें </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("categoryMaster","Master")">केटेगरी</a></li>
+                    <li class="breadcrumb-item active">केटेगरी  जोड़ें  </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <!-- /.ace-settings-container -->
+        @{
+            MyCurentUser m = new MyCurentUser();
+        }
+
+
+
+        <div class="row">
+           
+                    <div class="col-md-12">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h4 class="card-title"> केटेगरी  जोड़ें </h4>
+
+                               
+                            </div>
+
+                            <div class="card-body">
+                                <div class="">
+
+                                    <div>
+                                        <div class="form-group row">
+
+
+
+
+                                            <label class="col-sm-2 col-form-label">केटेगरी </label>
+                                            <div class="col-sm-4">
+                                                @Html.HiddenFor(modal => modal.categoryId)
+                                                @Html.HiddenFor(modal => modal.optMode)
+                                                @Html.TextBoxFor(model => model.category, new { @title = "Category name in Hindi", @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "Category in Hindi", @tabindex = "2" })
+
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+                                <div class="wizard-actions center">
+                                    @if (Model.categoryId > 0)
+                                    {
+                                        <a class="btn btn-primary btn-round" onclick="addEditCategory()" id="btnSave" tabindex="2">अपडेट करें </a>
+                                    }
+                                    else
+                                    {
+                                <a class="btn btn-primary btn-round" onclick="addEditCategory()" id="btnSave" tabindex="2"> जोड़ें </a>
+                                    }
+                                    <a class="btn btn-danger btn-round" href="@Url.Action("categoryMaster","Master")" id="cancel">Back</a>
+                                    <button type="reset" style="display:none" id="reset"></button>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div><!-- /.span -->
+
+
+           
+    </div><!-- /.row -->
+    </section><!-- /.page-content -->
+  
+
+
+
+    @section scripts{
+        <script src="~/Scripts/MasterController.js"></script>
+        <script type="text/javascript">
+        $(document).ready(function () {
+            $('#category').focus();
+                                                @if (TempData.ContainsKey("menuId"))
+{
+    var name = TempData["menuId"].ToString();
+    <text> $('#@name').addClass("active");
+$('#masterLi').addClass("menu-open");
+$('#master').addClass("active");</text>
+}
+            @if (m.isCompanyUser)
+            {
+               <text>
+                   bindProjectId('projectId', $('#hfprojectId').val());
+
+               </text>
+
+           }
+        })
+        </script>
+    }

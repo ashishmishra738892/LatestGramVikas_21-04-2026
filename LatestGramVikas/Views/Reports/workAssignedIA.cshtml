@@ -1,0 +1,192 @@
+﻿<style>
+    th, td {
+        text-align: center !important;
+    }
+</style>
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h4 class="m-1" style="font-size:large">
+                </h4>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index","Home")">होम </a></li>
+                    <li class="breadcrumb-item active">आईoडीoएo द्वारा आईo एo को आकलन हेतु प्रेषित कार्य   </li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-cyan">
+                        <div class="card-header">
+                            <h5 class="card-title"> आईoडीoएo द्वारा आईo एo को आकलन हेतु प्रेषित कार्य   </h5>
+                            <div class="card-tools">
+                                <a title="Reload Details" href="javascript:void(0)" class="btn btn-tool" onclick="workAssignedIA()">
+                                    <i class="fas fa-redo"></i>
+                                </a>
+                                <button title="Maximize" type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button title="Minimize" type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <select id="zoneId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select id="districtId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select id="divisionId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select data-toggle="tooltip" class="form-control form-control-round" id="yearId" tabindex="13"></select>
+
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="number" id="workId" class="form-control"/>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <a class="btn btn-warning btn-round" onclick="workAssignedIA()"> Search</a>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="table-responsive" id="style-15">
+                                    <div class="dt-responsive table-responsive">
+                                        <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+
+                                            <div class="row">
+                                                <div class="col-sm-12" id="demo">
+
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div><!-- /.span -->
+
+
+
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+<button type="button" style="display:none" id="btnWorkPopup" class="btn btn-primary" data-toggle="modal" data-target="#ProposedDiv">
+    Open Modal
+</button>
+
+<!-- Modal -->
+<div class="modal" id="ProposedDiv">
+    <div class="modal-dialog">
+        <div class="modal-content" style="margin-left:-50%; min-width:1100px !important">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span id="vidhayakName"></span>
+                </h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>कार्य का विवरण (*)</label>
+                            <input type="hidden" id="workId" />
+                            <input type="text" id="workName" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>प्रस्ताव आई डी (*)</label>
+                            <input type="text" id="proposalId" class="form-control" />
+                            <p>
+                                जिन कार्यों की प्रस्ताव आई डी किसी कारण वश जीरो दिख रही है उसकी सही प्रस्ताव आई डी भरें
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <label>मात्रा (*)</label>
+                            <input type="text" id="qty" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>आगणित लागत (*)</label>
+                            <input type="text" id="proposedAmountByHQ" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="row" align="center">
+                        <a class="btn btn-success" id="btnUpdate" onclick="updateTechnicalWorkDetails()" href="javascript:void(0)">Update Work Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" id="btnModalClose" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+@section scripts{
+
+    <script src="~/Scripts/Reports.js"></script>
+    <script src="~/Scripts/MasterController.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+           // workAssignedIA();
+            bindZone('zoneId', $('#hfZoneId').val());
+            bindYear('yearId', $('#hfYearId').val());
+           @if (TempData.ContainsKey("menuId"))
+        {
+            var name = TempData["menuId"].ToString();
+            <text> $('#@name').addClass("active");
+            $('#reportsLi').addClass("menu-open");
+            $('#reports').addClass("active"); </text>
+        }
+        })
+
+        $("#zoneId").change(function () {
+            bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+        });
+        $("#districtId").change(function () {
+            bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+        });
+
+    </script>
+
+}

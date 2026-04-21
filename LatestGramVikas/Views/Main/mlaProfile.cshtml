@@ -1,0 +1,102 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutMain.cshtml";
+}
+<style>
+    th, td {
+        text-align: center !important;
+    }
+</style>
+<div class="content-header" style="margin-top:98px !important ;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h4 class="m-1" style="font-size:large">
+                    माननीय विधायकों का प्रोफाइल विवरण
+                </h4>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index","Home")">होम </a></li>
+                    <li class="breadcrumb-item active">माननीय विधायकों का प्रोफाइल विवरण   </li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-cyan">
+                        
+                        <div class="card-body">
+                            <div class="col-md-12">
+                                
+
+
+                                <div class="table-responsive" id="style-15">
+                                    <div class="dt-responsive table-responsive">
+                                        <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+
+                                            <div class="row">
+                                                <div class="col-sm-12" id="demo">
+
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div><!-- /.span -->
+
+
+
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+@section scripts{
+
+    <script src="~/Scripts/Reports.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //MLAWiseFundRelease();
+
+           
+            mlaProfile();
+           @if (TempData.ContainsKey("menuId"))
+        {
+            var name = TempData["menuId"].ToString();
+            <text> $('#@name').addClass("active");
+            $('#profileLi').addClass("menu-is-opening menu-open");
+            $('#profileLi').css('display', 'block');            
+            $('#profile').addClass("active");
+            </text>
+        }
+        })
+
+       
+
+    </script>
+
+}

@@ -1,0 +1,173 @@
+﻿@model GramVikas.Models.plaCodeMaster
+
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">पीoएलoएo जोड़ें   </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("plaCodeMaster","Master")">पीoएलoएo देखें  </a></li>
+                    <li class="breadcrumb-item active">नया पीoएलoएo जोड़ें </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <h4 class="card-title"> नया पीoएलoएo जोड़ें</h4>
+
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+
+
+
+                            </div>
+                        </div>
+
+
+                        
+
+                        <div class="card-body">
+                            <div class="">
+
+                                <div>
+                                    <div class="form-group row">
+
+
+
+
+
+
+                                        <label class="col-sm-2 col-form-label">जनपद चुनें </label>
+                                        <div class="col-sm-4">
+                                            @Html.HiddenFor(modal => modal.optMode)
+                                            @Html.HiddenFor(modal => modal.plaCodeId)
+                                            <select data-toggle="tooltip" class="form-control form-control-round" id="districtId" tabindex="2"></select>
+                                            @Html.HiddenFor(model => model.districtId, new { @Id = "hfDistrictId" })
+
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label">वित्तीय वर्ष चुनें </label>
+                                        <div class="col-sm-4">
+                                            <select data-toggle="tooltip" class="form-control form-control-round" id="yearId" tabindex="3"></select>
+                                            @Html.HiddenFor(model => model.yearId, new { @Id = "hfYearId" })
+                                        </div>
+
+                                    </div>
+
+                                    <div class="form-group row">
+
+                                        <label class="col-sm-2 col-form-label">वित्तीय वर्ष  </label>
+                                        <div class="col-sm-4">
+                                            @Html.TextBoxFor(model => model.yearName, new { @maxlength = "8", @title = "वित्तीय वर्ष ", @class = "form-control numberonly form-control-info form-control-round", @required = "required", @placeholder = "20242025", @tabindex = "4" })
+
+                                        </div>
+
+
+                                        <label class="col-sm-2 col-form-label">ट्रेज़री कोड </label>
+                                        <div class="col-sm-4">
+                                            @Html.TextBoxFor(model => model.treaCode, new { @maxlength = "4", @title = "ट्रेज़री कोड", @class = "form-control numberonly form-control-info form-control-round", @required = "required", @placeholder = "ट्रेज़री कोड दर्ज करें  ", @tabindex = "4" })
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <label class="col-sm-2 col-form-label">पीoएलoएo कोड</label>
+                                        <div class="col-sm-4">
+                                            @Html.TextBoxFor(model => model.plaCode, new { @maxlength = "7", @title = "पीoएलoएo कोड", @class = "form-control numberonly form-control-info form-control-round", @required = "required", @placeholder = "कोड दर्ज करें  ", @tabindex = "4" })
+
+                                        </div>
+
+                                        <label class="col-sm-2 col-form-label">डीoडीoओo कोड </label>
+                                        <div class="col-sm-4">
+                                            @Html.TextBoxFor(model => model.ddoCode, new { @maxlength = "7", @title = "डीoडीoओo कोड", @class = "form-control numberonly form-control-info form-control-round", @required = "required", @placeholder = "डीoडीoओo कोड दर्ज करें  ", @tabindex = "4" })
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <label class="col-sm-2 col-form-label">स्कीम कोड  </label>
+                                        <div class="col-sm-4">
+                                            @Html.TextBoxFor(model => model.schemeCode, new { @maxlength = "3", @title = "स्कीम कोड ", @class = "form-control numberonly form-control-info form-control-round", @required = "required", @placeholder = "स्कीम कोड  दर्ज करें  ", @tabindex = "4" })
+
+                                        </div>
+                                        <label class="col-sm-2 col-form-label">हेड कोड   </label>
+                                        <div class="col-sm-4">
+                                            @Html.TextBoxFor(model => model.headCode, new { @maxlength = "20", @title = "हेड कोड ", @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "हेड कोड  दर्ज करें  ", @tabindex = "4" })
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="card-footer center">
+                                @if (Model.plaCodeId > 0)
+                                {
+                                    <a class="btn btn-primary btn-round float-right" onclick="addEditPlaCode()" id="btnSave" tabindex="2">अपडेट करें</a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-primary btn-round float-right" onclick="addEditPlaCode()" id="btnSave" tabindex="2">सेव करें </a>
+                                }
+                                <a class="btn btn-danger btn-round float-right" href="@Url.Action("plaCodeMaster","master")" id="cancel">पीछे जाएं </a>
+                                <button type="reset" style="display:none" id="reset"></button>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+        @section scripts{
+            <script src="~/Scripts/MasterController.js"></script>
+            <script type="text/javascript">
+                $(document).ready(function () {
+                    $('#plaCode').focus();
+                @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                    $('#masterLi').addClass("menu-open");
+                    $('#master').addClass("active");</text>
+                }
+                bindAllDistrict('districtId', $('#hfDistrictId').val());
+                bindYear('yearId',  $('#hfYearId').val());                  
+                    
+                })
+            </script>
+        }

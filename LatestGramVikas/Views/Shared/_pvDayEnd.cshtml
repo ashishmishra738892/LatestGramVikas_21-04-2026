@@ -1,0 +1,83 @@
+﻿
+<li>
+    <a  title="Billing Day End" href="#" onclick="showBillingPopup()" id="billingDayEnd">
+        <i class="fa fa-envelope"></i> Billing End
+    </a>
+</li>
+<li>
+    <a title="Stock Day End" href="#" onclick="showStockPopup()" id="billingDayEnd">
+        <i class="fa fa-envelope"></i> Stock End
+    </a>
+</li>
+
+
+<script src="~/Scripts/jquery-2.2.3.min.js"></script>
+<script src="~/Scripts/jquery-2.2.3.js"></script>
+<script src="~/Scripts/Transaction.js"></script>
+<script>
+    function showBillingPopup() {
+        swal({
+            title: "Are you ready for Billing Day End?",
+            text: "Are you sure you want to do biiling Day End?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "Yes, Do it!",
+            cancelButtonText: "No, cancel !",
+            closeOnConfirm: false,
+            closeOnCancel: false
+        },
+            function (isConfirm) {
+                if (isConfirm) {
+
+                    var obj = new Object();
+                    obj.optMode = "billingEnd";
+                    var url = "/Transaction/billingDayEnd";
+                    billingSave(obj, url);
+
+                }
+                else {
+
+                    swal("Cancelled", "Operation has been cancelled have cancelled :)", "error");
+                }
+            });
+
+
+    }
+</script>
+<script>
+    function showStockPopup() {
+
+
+
+        swal({
+            title: "Are you Ready For Day End?",
+            text: "Are you sure you want to do Stock Day End?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "Yes, Do it!",
+            cancelButtonText: "No, cancel !",
+            closeOnConfirm: false,
+            closeOnCancel: false
+        },
+            function (isConfirm) {
+                if (isConfirm) {
+
+                    var obj = new Object();
+
+                    obj.optMode = "stockEnd";
+                    var url = "/Transaction/billingDayEnd";
+                    billingSave(obj, url);
+
+
+                }
+                else {
+
+                    swal("Cancelled", "Operation has been cancelled have cancelled :)", "error");
+                }
+            });
+
+
+    }
+</script>

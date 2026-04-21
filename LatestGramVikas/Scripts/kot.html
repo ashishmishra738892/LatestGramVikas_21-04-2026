@@ -1,0 +1,83 @@
+﻿
+
+
+<script id="kot_Template" type="text/template">
+    {{#stuff}}
+    {{^isPrinted}}
+    <tr class='selected'>
+        <td>
+            <input type="hidden" id="bookingDetailId" value="{{bookingDetailId}}" />
+
+            {{foodName}}
+        </td>
+
+        <td>
+            {{unitName}}
+            <input type="hidden" id="hf_{{bookingDetailId}}" value="1" />
+        </td>
+
+        <td> {{Qty}}</td>
+        <td>
+            <a class='btn btn-danger' id='{{bookingDetailId}}' onclick="showPopup({{bookingDetailId}},'hide');"><i class='ace-icon fa fa-trash-o'></i></a>
+        </td>
+    </tr>
+    {{/isPrinted}}
+    {{#isPrinted}}
+
+    {{^isDeleted}}
+    <tr class='table-primary'>
+        <td>
+            <input type="hidden" id="isPrinted" value="{{isPrinted}}" />
+            <input type="hidden" id="bookingDetailId" value="{{bookingDetailId}}" />
+            {{foodName}}
+        </td>
+
+        <td>
+            {{unitName}}
+
+        </td>
+
+        <td> {{Qty}}</td>
+
+        <td>
+            <input type="hidden" id="hp_{{bookingDetailId}}" value="1" />
+            <a class='btn btn-primary' id='{{bookingDetailId}}' onclick="showPopup({{bookingDetailId}},'Show');">
+                <i class='ace-icon fa fa-trash-o'></i>
+            </a>
+
+        </td>
+    </tr>
+    {{/isDeleted}}
+    {{#isDeleted}}
+    <tr class='table-warning'>
+        <td>
+            <input type="hidden" id="isPrinted" value="{{isPrinted}}" />
+            <input type="hidden" id="bookingDetailId" value="{{bookingDetailId}}" />
+            {{foodName}}
+        </td>
+
+        <td>
+            {{unitName}}
+
+        </td>
+
+        <td> {{Qty}}</td>
+
+        <td>
+            <strong>Deleted</strong>
+
+        </td>
+    </tr>
+    {{/isDeleted}}
+
+    {{/isPrinted}}
+
+    {{/stuff}}
+    {{^stuff}}
+    <tr>
+        <td colspan="4">Cart Is Empty</td>
+    </tr>
+    {{/stuff}}
+
+
+</script>

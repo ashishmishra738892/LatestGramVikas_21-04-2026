@@ -1,0 +1,87 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutPermission.cshtml";
+}
+
+
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mt-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Dashboard</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index","Home")">Home</a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("userMasterEdit","Permission")">Add user</a></li>
+                    <li class="breadcrumb-item active">View Department</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-success">
+                    <div class="card-header">
+                        <h3 class="card-title">Department Details</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="table-responsive" id="style-15">
+                                <div class="dt-responsive table-responsive">
+                                    <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+                                        @using (Html.BeginForm("addEditRestaurentDetail", "Permission", FormMethod.Post))
+                                        {
+                                            <div class="row">
+                                                <div class="col-sm-12" id="demo">
+
+                                                </div>
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+
+    </div>
+</section>
+
+
+
+
+@section scripts{
+
+    <script src="~/Scripts/PermissionController.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            getRestaurentDetail();
+
+        })
+    </script>
+}

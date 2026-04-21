@@ -1,0 +1,220 @@
+﻿@model GramVikas.Models.iaMaster
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">कार्यदायी संस्था जोड़ें / अपडेट करें </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("iaMaster","Master")"> कार्यदायी संस्था देखें </a></li>
+                    <li class="breadcrumb-item active"> कार्यदायी संस्था जोड़ें / अपडेट करें</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<section class="content">
+    <div class="container-fluid">
+
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+            <div class="">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card card-success">
+                                <div class="card-header">
+                                    <h4 class="card-title">कार्यदायी संस्था जोड़ें / अपडेट करें</h4>
+
+                                    <div class="card-tools">                                      
+
+                                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div>
+                                            <div class="form-group row">
+                                                <label class="col-md-2 col-form-label">कार्यदायी संस्था का नाम </label>
+                                                <div class="col-md-4">
+                                                    @Html.HiddenFor(modal => modal.iaID)
+                                                    @Html.HiddenFor(modal => modal.optMode)
+                                                    @Html.TextBoxFor(model => model.iaName, new { @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "कार्यदायी संस्था का नाम  ", @tabindex = "2" })
+                                                </div>
+                                                <label class="col-md-2 col-form-label">वित्तीय वर्ष (*)</label>
+                                                <div class="col-md-4">
+                                                    <select data-toggle="tooltip" class="form-control form-control-round" id="financialYearId" tabindex="3"></select>
+                                                    @Html.HiddenFor(model => model.financialYearId, new { @Id = "hfFinancialYearId" })
+                                                </div>
+                                                <label class="col-md-2 mt-2  col-form-label">
+                                                    पीoएलoएo अकाउंट ?
+                                                </label>
+                                                <div class="col-md-4 mt-2">
+                                                    @if (Model.isPla)
+                                                    {
+                                                        <input type="checkbox" class="form-control" id="isPla" checked onchange="checkChangePLA()" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" class="form-control" id="isPla" onchange="checkChangePLA()" />
+                                                    }
+                                                </div>
+                                                <div class="col-md-12" id="isPLADiv">
+                                                    <label class="col-md-2 mt-2  col-form-label">स्थानांतरण के प्रकार</label>
+                                                    <div class="col-md-4 mt-2">
+                                                        <select id="ttId" class="form-control"> </select>
+                                                        @Html.HiddenFor(model => model.ttId, new { @id= "hfTtId"})
+                                                    </div>
+
+                                                    <label class="col-md-2 mt-2  col-form-label">डिवीजन/पीoएलoएo कोड</label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.PLACode, new { @class = "form-control form-control-info form-control-round numberonly", @required = "required", @placeholder = "", @tabindex = "5" })
+
+                                                    </div>
+                                                    <label class="col-md-2 mt-2  col-form-label">हेड कोड</label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.HeadCode, new { @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "", @tabindex = "5" })
+
+                                                    </div>
+                                                </div>
+                                                <div class="row" id="divBankDetails">
+                                                    <label class="col-md-2 mt-2  col-form-label">कार्यदायी संस्था का नाम (Only In English)</label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.BeneficiaryNameInEnglish, new { @onkeyup = "containsSpecialCharacters('BeneficiaryNameInEnglish')", @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "Name in English",@maxlength="30", @tabindex = "5" })
+
+                                                    </div>
+                                                    <label class="col-md-2 mt-2  col-form-label">बैंक नाम</label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.bankName, new {@onkeyup= "containsSpecialCharacters('bankName')", @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "बैंक नाम ", @maxlength = "30", @tabindex = "5" })
+
+                                                    </div>
+                                                    <label class="col-md-2 mt-2  col-form-label">बैंक अकाउंट नंबर</label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.bankAccountNo, new { @class = "form-control form-control-info form-control-round numberonly", @required = "required", @placeholder = "बैंक अकाउंट नंबर", @maxlength = "20", @tabindex = "5" })
+
+                                                    </div>
+                                                    <label class="col-md-2 mt-2  col-form-label">आई ऍफ़ एस सी कोड </label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.bankIfsc, new { @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "आई ऍफ़ एस सी कोड ", @maxlength = "20", @tabindex = "5" })
+
+                                                    </div>
+                                                    <label class="col-md-2 mt-2  col-form-label">पता  </label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.addr1, new { @onkeyup = "containsSpecialCharacters('addr1')", @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "पता", @maxlength = "30", @tabindex = "5" })
+
+                                                    </div>
+
+                                                    <label class="col-md-2 mt-2  col-form-label">मोबाइल नंबर   </label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.mobile, new { @class = "form-control form-control-info form-control-round numberonly", @required = "required", @placeholder = "मोबाइल नंबर ", @maxlength = "10", @tabindex = "5" })
+
+                                                    </div>
+                                                    <label class="col-md-2 mt-2  col-form-label">ईमेल  </label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.email, new { @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "ईमेल ", @maxlength = "25", @tabindex = "5" })
+
+                                                    </div>
+                                                </div>
+
+
+                                                @if (Model.iaID <= 0)
+                                                {
+                                                    <label class="col-md-2 mt-2 col-form-label">यूजर नाम (बिना स्पेस के) </label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.UserNamee, new { @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "यूजर नाम", @maxlength = "15", @tabindex = "4" })
+                                                    </div>
+
+                                                    <label class="col-md-2 mt-2  col-form-label">पासवर्ड </label>
+                                                    <div class="col-md-4 mt-2">
+                                                        @Html.TextBoxFor(model => model.Password, new { @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "पासवर्ड", @maxlength = "15", @tabindex = "5" })
+
+                                                    </div>
+                                                }
+
+
+                                                <label class="col-md-2 col-form-label">सक्रिय (*)</label>
+                                                <div class="col-md-4">
+                                                    @if (Model.isActive)
+                                                    {
+                                                        <input type="checkbox" class="form-control" id="isActive" checked />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" class="form-control" id="isActive" />
+                                                    }
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    <div class="wizard-actions center">
+                                        @if (Model.iaID > 0)
+                                        {
+                                            <a class="btn btn-primary btn-round" onclick="addEditIA()" id="btnSave" tabindex="2">अपडेट करें</a>
+                                        }
+                                        else
+                                        {
+                                            <a class="btn btn-primary btn-round" onclick="addEditIA()" id="btnSave" tabindex="2">सेव करें</a>
+                                        }
+                                        <a class="btn btn-danger btn-round" href="@Url.Action("iaMaster","master")" id="cancel">पीछे जाएं</a>
+                                        <button type="reset" style="display:none" id="reset"></button>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div><!-- /.span -->
+
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+        </div>
+
+</section>
+
+
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+    <script src="~/Scripts/DropdownBinderController.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            
+            bindYear('financialYearId', $('#hfFinancialYearId').val());
+            bindTT('ttId', $('#hfTtId').val());
+            checkChangePLA();
+          @if (TempData.ContainsKey("menuId"))
+      {
+          var name = TempData["menuId"].ToString();
+          <text> $('#@name').addClass("active");
+      $('#masterLi').addClass("menu-open");
+      $('#master').addClass("active");</text>
+      }
+        })
+                    //$("#ddlVendorType").change(function () {
+                    //    if ($('option:selected', this).val() === "2") {
+                    //        $('#divType2_1').show();
+                    //        $('#divType2_2').show();
+
+                    //    } else
+                    //        {
+                    //        $('#divType2_1').hide();
+                    //        $('#divType2_2').hide();
+                    //        }
+                    //});
+    </script>
+}

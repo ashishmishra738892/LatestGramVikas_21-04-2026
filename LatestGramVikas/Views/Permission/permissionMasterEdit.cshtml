@@ -1,0 +1,99 @@
+﻿@model GramVikas.Models.permissionMaster
+@{
+    Layout = "~/Views/Shared/_LayoutPermission.cshtml";
+}
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mt-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Dashboard</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index","Home")">Home</a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("roleMasterEdit","Permission")">Add Role</a></li>
+                    <li class="breadcrumb-item active">View Role</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+
+
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Add Pages</h4>
+
+                        <div class="card-tools">
+                            <a href="#" data-action="collapse">
+                                <i class="ace-icon fa fa-chevron-up"></i>
+                            </a>
+
+                            <a href="#" data-action="close">
+                                <i class="ace-icon fa fa-times"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="col-md-12">
+
+                            <div class="">
+                                <div class="form-group row">
+
+                                    <label class="col-sm-2 col-form-label">Add New Page</label>
+                                    <div class="col-sm-4">
+                                        @Html.HiddenFor(modal => modal.id)
+                                        @Html.HiddenFor(modal => modal.optMode)
+                                        @Html.TextBoxFor(model => model.permission, new { @class = "form-control form-control-info form-control-round", @required = "required", @placeholder = "Enter Page Name Here ", @tabindex = "1" })
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                        <div class="card-footer center">
+                            @if (Model.id > 0)
+                            {
+                                <a class="btn btn-primary btn-round" onclick="addEditPermission()" id="btnSave" tabindex="2">Update </a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-primary btn-round" onclick="addEditPermission()" id="btnSave" tabindex="2">Save </a>
+                            }
+                            <a class="btn btn-danger btn-round" href="@Url.Action("PermissionMaster","Permission")" id="cancel">Back </a>
+                            <button type="reset" style="display:none" id="reset"></button>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div>
+</section>
+
+
+
+@section scripts{
+    <script src="~/Scripts/PermissionController.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#permission').focus();
+
+        })
+    </script>
+}

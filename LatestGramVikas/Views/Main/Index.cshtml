@@ -1,0 +1,89 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutMain.cshtml";
+}
+
+<div class="content-header bg-gradient" style="margin-top:117px !important ;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <h4> विधानसभा/विधान परिषद् सदस्य स्थानीय क्षेत्र विकास योजना </h4>
+            </div>
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <select id="districtId" class="form-control"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-4" style="display:none">
+
+                        <select id="planId" class="form-control"></select>
+                    </div>
+                    <div class="col-md-4">
+                        <select id="yearId" class="form-control"></select>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="col-md-12">
+    <div id="districtWiseSummary"></div>
+</div>
+<div class="col-md-12 mt-2" id="ulbWise">
+    <input type="hidden" id="districtId" />
+    <input type="hidden" value="-1" id="olddistrictId" />
+    <input type="hidden" value="-1" id="colorCode" />
+    <h3>
+        <span id="janPadName"></span>  <a style="display:none" class="btn btn-danger" id="btnNikayWise" onclick="getWorkByDistrictId($('#districtId').val())">Back to ULB wise</a>
+        <a style="display:none" class="btn btn-danger" id="btnDistrictWise" onclick="getWorkDistrictWise()">Back to District wise</a>
+    </h3>
+
+    <div class="table-responsive" id="style-15">
+        <div class="dt-responsive table-responsive">
+            <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                <div class="row">
+                    <div class="col-sm-12" id="demo">
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    
+    <script src="~/Scripts/Reports.js"></script>
+    <script type="text/javascript">
+        window.onload = function () {
+            bindYear('yearId', -1);
+            bindAnudan('planId', $('#hfPlanId').val());
+            bindAllDistrict('districtId', -1);
+
+            $('#janPadName').text('उत्तर प्रदेश के समस्त जनपद के कार्यों की स्थिति');
+            $('#heading').text('उत्तर प्रदेश के समस्त जनपद के कार्यों की स्थिति');
+            getWorkDistrictWise();
+            getWorkByDistrictId('-1');
+        }
+        $("#districtId").change(function () {
+            getWorkByDistrictId($("#districtId").val());
+
+        });
+
+        $("#yearId").change(function () {
+            getWorkByDistrictId($("#districtId").val());
+            getWorkDistrictWise();
+        })
+
+
+    </script>
+    }
+
+
+

@@ -1,0 +1,123 @@
+
+/*BLINK2 STYLE*/
+
+ .buttonblnk {
+  background-color: #004A7F;
+  -webkit-border-radius:3px;
+  border-radius: 3px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  font-family: Arial;
+  font-size: 12px;
+  padding: 2px 5px;
+  text-align: center;
+  text-decoration: none;
+}
+/*@-webkit-keyframes glowing {
+  0% { background-color: #ff0000; -webkit-box-shadow: 0 0 13px #ff0000; }
+  50% { background-color: #0000ff; -webkit-box-shadow: 0 0 5px #0000ff; }
+  100% { background-color: #007bff; -webkit-box-shadow: 0 0 13px #007bff; }
+}
+
+@-moz-keyframes glowing {
+  0% { background-color: #ff0000; -moz-box-shadow: 0 0 13px #ff0000; }
+  50% { background-color: #ff00bf; -moz-box-shadow: 0 0 5px #ff00bf; }
+  100% { background-color: #ff0000; -moz-box-shadow: 0 0 13px #ff0000; }
+}
+
+@-o-keyframes glowing {
+  0% { background-color: #ff0000; box-shadow: 0 0 13px #ff0000; }
+  50% { background-color: #ff00bf; box-shadow: 0 0 5px #ff00bf; }
+  100% { background-color: #ff0000; box-shadow: 0 0 13px #ff0000; }
+}
+
+@keyframes glowing {
+  0% { background-color: #ff0000; box-shadow: 0 0 13px #ff0000; }
+  50% { background-color: #0000ff; box-shadow: 0 0 5px #0000ff; }
+  100% { background-color: #007bff; box-shadow: 0 0 13px #007bff; }
+}*/
+
+
+
+  
+@-webkit-keyframes glowing {
+  0% { background-color: #B20000; -webkit-box-shadow: 0 0 3px #B20000; }
+  50% { background-color: #FF0000; -webkit-box-shadow: 0 0 5px #FF0000; }
+  100% { background-color: #B20000; -webkit-box-shadow: 0 0 3px #B20000; }
+}
+
+@-moz-keyframes glowing {
+  0% { background-color: #B20000; -moz-box-shadow: 0 0 3px #B20000; }
+  50% { background-color: #FF0000; -moz-box-shadow: 0 0 5px #FF0000; }
+  100% { background-color: #B20000; -moz-box-shadow: 0 0 3px #B20000; }
+}
+
+@-o-keyframes glowing {
+  0% { background-color: #B20000; box-shadow: 0 0 3px #B20000; }
+  50% { background-color: #FF0000; box-shadow: 0 0 5px #FF0000; }
+  100% { background-color: #B20000; box-shadow: 0 0 3px #B20000; }
+}
+
+@keyframes glowing {
+  0% { background-color: #B20000; box-shadow: 0 0 3px #B20000; }
+  50% { background-color: #FF0000; box-shadow: 0 0 5px #FF0000; }
+  100% { background-color: #B20000; box-shadow: 0 0 3px #B20000; }
+}
+
+.buttonblnk {
+  -webkit-animation: glowing 500ms infinite;
+  -moz-animation: glowing 500ms infinite;
+  -o-animation: glowing 500ms infinite;
+  animation: glowing 500ms infinite;
+}
+
+
+
+.buttonblnkred {
+      background-color: red;
+      -webkit-border-radius:3px;
+      border-radius: 3px;
+      border: none;
+      color:white;
+      cursor: pointer;
+      display: inline-block;
+      font-family: Arial;
+      font-size: 12px;
+      padding: 2px 5px;
+      text-align: center;
+      text-decoration: none;
+}
+
+
+@-webkit-keyframes glowingred {
+  0% { background-color: transparent; -webkit-box-shadow: 0 0 150px red; }
+  50% { background-color: #FF0000; -webkit-box-shadow: 0 0 25px yellow; }
+  100% { background-color:transparent; -webkit-box-shadow: 0 0 15px blue; }
+}
+
+@-moz-keyframes glowingred {
+   0% { background-color: transparent; -webkit-box-shadow: 0 0 150px red; }
+  50% { background-color: #FF0000; -webkit-box-shadow: 0 0 25px yellow; }
+  100% { background-color:transparent; -webkit-box-shadow: 0 0 15px blue; }
+}
+
+@-o-keyframes glowingred {
+   0% { background-color: transparent; -webkit-box-shadow: 0 0 150px red; }
+  50% { background-color: #FF0000; -webkit-box-shadow: 0 0 25px yellow; }
+  100% { background-color:transparent; -webkit-box-shadow: 0 0 15px blue; }
+}
+
+@keyframes glowingred {
+   0% { background-color: transparent; -webkit-box-shadow: 0 0 150px red; }
+  50% { background-color: #FF0000; -webkit-box-shadow: 0 0 25px yellow; }
+  100% { background-color:transparent; -webkit-box-shadow: 0 0 15px blue; }
+}
+
+.buttonblnkred {
+  -webkit-animation: glowingred 500ms infinite;
+  -moz-animation: glowingred 500ms infinite;
+  -o-animation: glowingred 500ms infinite;
+  animation: glowingred 500ms infinite;
+}

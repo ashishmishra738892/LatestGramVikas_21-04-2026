@@ -1,0 +1,508 @@
+﻿@{
+    Layout = null;
+}
+<html>
+<head>
+    <title>ग्राम्य विकास विभाग , उत्तर प्रदेश</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="ग्राम्य विकास विभाग , उत्तर प्रदेश">
+    <meta name="keywords" content="ग्राम्य विकास विभाग , उत्तर प्रदेश">
+    <meta name="author" content="ग्राम्य विकास विभाग , उत्तर प्रदेश">
+
+    <link href="~/assets/css/Loader.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&amp;display=fallback">
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="~/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="~/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <link rel="stylesheet" href="~/plugins/jqvmap/jqvmap.min.css">
+    <link rel="stylesheet" href="~/dist/css/adminlte.min2167.css?v=3.2.0">
+    <link rel="stylesheet" href="~/plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+    <link rel="stylesheet" href="~/plugins/daterangepicker/daterangepicker.css">
+    <link rel="stylesheet" href="~/plugins/summernote/summernote-bs4.min.css">
+    <link rel="stylesheet" href="~/assets/toastr/build/toastr.min.css">
+    <link rel="stylesheet" href="~/assets/sweetalert/lib/sweet-alert.css">
+    <link rel="stylesheet" href="~/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="~/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+    <link rel="stylesheet" href="~/plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedheader/3.1.2/css/fixedHeader.dataTables.min.css">
+    <link href="~/plugins/datatables/fixedColumns.dataTables.min.css" rel="stylesheet" />
+
+    <script type="text/javascript" src="http://canvasjs.com/assets/script/jquery-1.11.1.min.js"></script>
+    <script type="text/javascript" src="http://cdn.canvasjs.com/jquery.canvasjs.min.js"></script>
+
+    <style>
+        .c {
+            text-transform: capitalize;
+        }
+
+        body:nth-child() {
+            text-transform: capitalize;
+        }
+    </style>
+    <style>
+        .pageloader {
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: url('../../Images/loading.gif') 50% 50% no-repeat rgb(249,249,249);
+            background-size: 200px 200px;
+            opacity: .8;
+        }
+
+        .dt-buttons {
+            margin-bottom: -5% !important;
+        }
+
+        th {
+            background-color: white;
+        }
+
+        td,th {
+            text-align: center;
+        }
+
+        #simpledatatable3 th:nth-child(2),
+        #simpledatatable3 td:nth-child(2) {
+            min-width: 300px !important; /* Set width for second column */
+            /* Enable text wrapping */
+            white-space: normal;
+            word-wrap: break-word;
+        }
+        
+        .content-header {
+            margin-top: 70px !important
+        }
+    </style>
+
+    <script src="~/assets/js/jquery.2.1.1.min.js"></script>
+    <script src="~/assets/js/jquery-ui.min.js"></script>
+
+</head>
+<body class="layout-fixed layout-navbar-fixed text-sm sidebar-collapse">
+    <div class="wrapper">
+        <input id="hfBasePath" type="hidden" value="@System.Configuration.ConfigurationManager.AppSettings["basePath"].ToString()" />
+        <nav class="main-header navbar navbar-expand navbar-light bg-white">
+
+            <ul class="navbar-nav">
+                <li class="nav-item" style="margin-left:2%">
+                    <img src="https://ruraldevp.softjo.com/images/logo-hi.png" height="80" class="img-responsive">
+                </li>
+                <li class="nav-item" style="margin-left:1%; min-width:fit-content !important;margin-top:5%">
+
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+
+                    <img src="https://t4.ftcdn.net/jpg/05/76/03/95/360_F_576039567_dNrcK76lhaCnoR7iFGCrK6YRECLjNKgv.webp" style="margin-top:10%" height="80" class="img-responsive">
+
+                </li>
+                <li class="nav-item">
+
+                    <img src="https://gramvikas.softjo.com/assets/css/img/swachhta_mahotsav.png" style="margin-left:5%" height="80" class="img-responsive">
+
+                </li>
+                <li class="nav-item" style="margin-top:6%">
+                    <a class="nav-link" href="@Url.Action("Login","Account")">
+
+                        <span class="badge badge-warning text-md header-badge" id="UserName"><i class="far fa-user"></i> Login</span>
+                    </a>
+
+                </li>
+                <li class="nav-item" style="margin-top:6%">
+                    <a class="nav-link" data-widget="fullscreen" style="color:black;font-size:medium" href="#" role="button">
+                        <i class="fas fa-expand-arrows-alt orange"></i>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <div class="content-wrapper" style="margin-left: 0px !important; min-height: 114px;">
+            <div class="content-header bg-gradient" style="margin-top:117px !important ;">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4 style="font-size:X-large;font-weight:800"> विधानसभा/विधान परिषद् सदस्य स्थानीय क्षेत्र विकास योजना </h4>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <select id="districtId" class="form-control"></select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+
+                                    <select id="planId" class="form-control"></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <select id="yearId" class="form-control"></select>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="chartContainer"></div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div id="districtWiseSummary"></div>
+            </div>
+            <div class="col-md-12 mt-2" id="ulbWise">
+                <input type="hidden" id="districtId" />
+                <input type="hidden" value="-1" id="olddistrictId" />
+                <input type="hidden" value="-1" id="colorCode" />
+                <div class="col-md-12">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <h5 class="card-title" style="font-size:large;font-weight:800">
+                                <i class="fas fa-map"></i> <span id="janPadName"></span>
+                            </h5>
+                            <div class="card-tools">
+                                <a style="display:none" class="btn btn-danger" id="btnDistrictWise" onclick="getWorkDistrictWise()">Back to District wise</a>
+                                <a style="display:none" class="btn btn-danger" id="btnNikayWise" onclick="getWorkByDistrictIdHome($('#districtId').val())">Back to ULB wise</a>
+                                <button type="button" class="btn btn-tool" onclick="getWorkDistrictWise()">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <div class="card-body">
+                            <div class="table-responsive" id="style-15">
+                                <div class="dt-responsive table-responsive">
+                                    <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                                        <div class="row">
+                                            <div class="col-sm-12" id="demo">
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+            <div class="col-md-12">
+
+                <div class="col-md-12" id="divDashboard">
+
+                </div>
+
+            </div>
+
+            <div class="col-md-12">
+                <div class="col-md-12">
+                    <div class="card card-cyan">
+                        <div class="card-header">
+                            <h5 class="card-title" style="font-size:large;font-weight:800">
+                                <i class="fas fa-map"></i> <span id="MLAName"></span>
+                            </h5>
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" onclick="getWorkMLAWise()">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <div class="card-body">
+                            <div class="table-responsive" id="style-15">
+                                <div class="dt-responsive table-responsive">
+                                    <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                                        <div class="row">
+                                            <div class="col-sm-12" id="demo1">
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <button type="button" style="display:none" id="btnProposedWork" class="btn btn-primary" data-toggle="modal" data-target="#ProposedDiv">
+            Open Modal
+        </button>
+
+        <!-- Modal -->
+        <div class="modal" id="ProposedDiv">
+            <div class="modal-dialog">
+                <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <span id="vidhayakName"></span>
+                        </h4>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+
+                    <!-- Modal Body -->
+                    <div class="modal-body">
+                        <div class="table-responsive" id="style-15">
+                            <div class="dt-responsive table-responsive">
+                                <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                                    <div class="row">
+                                        <div class="col-sm-12" id="demo3">
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+    @*<script src="~/plugins/jquery-ui/jquery-ui.min.js"></script>*@
+    <script type="text/javascript">
+
+        function preventBack() { window.history.forward(); }
+
+        setTimeout("preventBack()", 0);
+
+        window.onunload = function () { null };
+
+    </script>
+    <script type="text/javascript">
+        $(window).load(function () {
+            $(".pageloader").fadeOut("slow");
+        });
+        $('.date-picker').datepicker();
+    </script>
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+
+
+    <script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/plugins/jquery-knob/jquery.knob.min.js"></script>
+    <script src="~/plugins/moment/moment.min.js"></script>
+    <script src="~/plugins/daterangepicker/daterangepicker.js"></script>
+    <script src="~/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="~/plugins/summernote/summernote-bs4.min.js"></script>
+    <script src="~/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+    <script src="~/dist/js/adminlte2167.js"></script>
+
+    <script src="~/assets/js/jquery.canvasjs.min.js"></script>
+
+
+    <script src="~/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <script src="~/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+    <script src="~/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+    <script src="~/plugins/jszip/jszip.min.js"></script>
+    <script src="~/plugins/pdfmake/pdfmake.min.js"></script>
+    <script src="~/plugins/pdfmake/vfs_fonts.js"></script>
+    <script src="~/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/plugins/datatables-buttons/js/buttons.print.min.js"></script>
+    <script src="~/plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
+    <script src="https://cdn.datatables.net/fixedheader/3.1.2/js/dataTables.fixedHeader.min.js" type="text/javascript"></script>
+    <script src="~/plugins/datatables/dataTables.fixedColumns.min.js"></script>
+    <script src="~/Scripts/moment.js"></script>
+    <script src="~/Scripts/datatable/dataTables.tableTools.min.js"></script>
+    <script src="~/Scripts/dataTableBinder.js"></script>
+    <script src="~/Scripts/datatable/datatables-init.js"></script>
+    <script src="~/Scripts/globals.js"></script>
+    <script src="~/Scripts/DropdownBinderController.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="~/Scripts/FusionCharts/fusioncharts.js"></script>
+    <script src="~/Scripts/FusionCharts/jquery-fusioncharts.min.js"></script>
+    <script src="~/Scripts/FusionCharts/jquery-fusioncharts.js"></script>
+    <script src="~/Scripts/FusionCharts/fusioncharts.charts.js"></script>
+    <script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+
+
+    @Scripts.Render("~/bundles/jquery")
+    <script src="~/Scripts/Reports.js"></script>
+    <script type="text/javascript">
+        window.onload = function () {
+            bindYear('yearId', -1);
+            bindAnudan('planId', $('#hfPlanId').val());
+            bindAllDistrict('districtId', -1);
+
+            $('#janPadName').text('उत्तर प्रदेश के कुल कार्यों की जनपद वार स्थिति');
+            $('#heading').text('उत्तर प्रदेश के कुल कार्यों की जनपद वार स्थिति');
+            getWorkDistrictWise();
+            getWorkByDistrictIdHome('-1');
+            getWorkMLAWise();
+            getDashboard();
+        }
+        $("#districtId").change(function () {
+            getWorkByDistrictIdHome($("#districtId").val());
+
+        });
+
+        $("#yearId").change(function () {
+            getWorkByDistrictIdHome($("#districtId").val());
+            getWorkDistrictWise();
+            getWorkMLAWise();
+
+        })
+
+        $(document).ready(function () {
+            setTimeout(function () {
+                // Your jQuery function here
+                // For example:
+                var searchText = "creditgroup"; // Replace "your-text" with the text you want to search for
+
+                // Use the filter method to find elements with class containing the specified text
+                var elementsWithText = $('body').find('*').filter(function () {
+                    return $(this).attr('class') && $(this).attr('class').indexOf(searchText) !== -1;
+                });
+
+                // Do something with the elements containing the specified text
+                elementsWithText.each(function () {
+                    ($(this).hide()); // For example, log the elements to the console
+                });
+            }, 5000); // 5000 milliseconds = 5 seconds
+        });
+    </script>
+    <script type="text/javascript">
+        window.onload = function () {
+
+            var chart = new CanvasJS.Chart("chartContainer", {
+                animationEnabled: true,
+                title: {
+                    text: "वित्तीय वर्ष वार अनुशंसित और स्वीकृत कार्यो की स्थिति"
+                },
+                axisY: {
+                    title: "Medals",
+                    includeZero: true
+                },
+                legend: {
+                    cursor: "pointer",
+                    itemclick: toggleDataSeries
+                },
+                toolTip: {
+                    shared: true,
+                    content: toolTipFormatter
+                },
+                data: [{
+                    type: "bar",
+                    showInLegend: true,
+                    name: "Gold",
+                    color: "gold",
+                    dataPoints: [
+                        { y: 236, label: "2022-23" },
+                        { y: 172, label: "2023-24" },
+                        { y: 309, label: "2024-25" }
+                    ]
+                },
+                {
+                    type: "bar",
+                    showInLegend: true,
+                    name: "Silver",
+                    color: "silver",
+                    dataPoints: [
+                        { y: 200, label: "2022-23" },
+                        { y: 150, label: "2023-24" },
+                        { y: 250, label: "2024-25" }
+                    ]
+                },
+                {
+                    type: "bar",
+                    showInLegend: true,
+                    name: "Bronze",
+                    color: "#A57164",
+                    dataPoints: [
+                        { y: 180, label: "2022-23" },
+                        { y: 140, label: "2023-24" },
+                        { y: 240, label: "2024-25" }
+                    ]
+                }]
+            });
+            chart.render();
+
+            function toolTipFormatter(e) {
+                var str = "";
+                var total = 0;
+                var str3;
+                var str2;
+                for (var i = 0; i < e.entries.length; i++) {
+                    var str1 = "<span style= \"color:" + e.entries[i].dataSeries.color + "\">" + e.entries[i].dataSeries.name + "</span>: <strong>" + e.entries[i].dataPoint.y + "</strong> <br/>";
+                    total = e.entries[i].dataPoint.y + total;
+                    str = str.concat(str1);
+                }
+                str2 = "<strong>" + e.entries[0].dataPoint.label + "</strong> <br/>";
+                str3 = "<span style = \"color:Tomato\">Total: </span><strong>" + total + "</strong><br/>";
+                return (str2.concat(str)).concat(str3);
+            }
+
+            function toggleDataSeries(e) {
+                if (typeof (e.dataSeries.visible) === "undefined" || e.dataSeries.visible) {
+                    e.dataSeries.visible = false;
+                }
+                else {
+                    e.dataSeries.visible = true;
+                }
+                chart.render();
+            }
+
+        }
+    </script>
+</body>
+
+
+
+</html>
+
+
+

@@ -1,0 +1,625 @@
+﻿<!DOCTYPE html>
+<html>
+@{
+    MyCurentUser m = new MyCurentUser();
+}
+<head>
+    <title>विधान मण्डल क्षेत्र विकास निधि योजना | ग्राम्य विकास विभाग , उत्तर प्रदेश | MLA LADS UP</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content=" MLA LADS UP|UP MLA LADS |Login MLA LADS | ग्राम्य विकास विभाग , उत्तर प्रदेश">
+    <meta name="keywords" content=" MLA LADS UP|UP MLA LADS |Login MLA LADS |ग्राम्य विकास विभाग , उत्तर प्रदेश">
+    <meta name="author" content=" MLA LADS UP|UP MLA LADS |Login MLA LADS | ग्राम्य विकास विभाग , उत्तर प्रदेश">
+
+    <link href="~/assets/css/Loader.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&amp;display=fallback">
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="~/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="~/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <link rel="stylesheet" href="~/plugins/jqvmap/jqvmap.min.css">
+    <link rel="stylesheet" href="~/dist/css/adminlte.min2167.css?v=3.2.0">
+    <link rel="stylesheet" href="~/plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+    <link rel="stylesheet" href="~/plugins/daterangepicker/daterangepicker.css">
+    <link rel="stylesheet" href="~/plugins/summernote/summernote-bs4.min.css">
+    <link rel="stylesheet" href="~/assets/toastr/build/toastr.min.css">
+    <link rel="stylesheet" href="~/assets/sweetalert/lib/sweet-alert.css">
+    <link rel="stylesheet" href="~/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="~/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+    <link rel="stylesheet" href="~/plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedheader/3.1.2/css/fixedHeader.dataTables.min.css">
+    <link href="~/plugins/datatables/fixedColumns.dataTables.min.css" rel="stylesheet" />
+    <link href="~/assets/css/chosen.min.css" rel="stylesheet" />
+    <script type="text/javascript" src="https://canvasjs.com/assets/script/jquery-1.11.1.min.js"></script>
+    <script type="text/javascript" src="https://cdn.canvasjs.com/jquery.canvasjs.min.js"></script>
+
+    <style>
+        .c {
+            text-transform: capitalize;
+        }
+
+        body:nth-child() {
+            text-transform: capitalize;
+        }
+    </style>
+    <style>
+        .pageloader {
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: url('../../Images/loading.gif') 50% 50% no-repeat rgb(249,249,249);
+            background-size: 200px 200px;
+            opacity: .8;
+        }
+
+        .dt-buttons {
+            margin-bottom: -5% !important;
+        }
+
+        th {
+            background-color: white;
+        }
+
+        td {
+            text-align: center;
+        }
+
+        .content-header {
+            margin-top: 70px !important
+        }
+
+        .fixed-div {
+            position: fixed;
+            top: 20px; /* Adjust top position as needed */
+            left: 20px; /* Adjust left position as needed */
+            background-color: #fff; /* Background color of the fixed div */
+            padding: 10px;
+            border: 1px solid #ccc; /* Border for the fixed div */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: Add shadow */
+            z-index: 1000; /* Optional: Set z-index to ensure the fixed div appears above other content */
+        }
+    </style>
+    <style>
+        .chosen-single {
+            min-height: 36px !important;
+            font-size: 16px !important;
+            padding: 5px !important;
+        }
+    </style>
+    <script src="~/assets/js/jquery.2.1.1.min.js"></script>
+    <script src="~/assets/js/jquery-ui.min.js"></script>
+
+</head>
+
+@{
+    int mainNo = 2;
+}
+<body class="sidebar-mini control-sidebar-slide-open layout-navbar-fixed layout-fixed">
+    <div class="wrapper">
+        <input id="hfBasePath" type="hidden" value="@System.Configuration.ConfigurationManager.AppSettings["basePath"].ToString()" />
+
+        <div class="preloader flex-column justify-content-center align-items-center">
+            <img class="animation__shake" src="https://i.gifer.com/ZKZg.gif" alt="Gramya Vikas Vibhag" height="60" width="60">
+        </div>
+
+        <nav class="main-header navbar navbar-expand navbar-light bg-olive">
+
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+                </li>
+                <li class="nav-item" style="margin-left: 2%; min-width: fit-content !important; ">
+                    <span style="font-weight:800;font-size:x-large">विधान मण्डल क्षेत्र विकास निधि योजना</span>
+                    <br />
+                    <span style="font-weight:800">ग्राम्य विकास विभाग, उत्तर प्रदेश</span>
+                </li>
+
+            </ul>
+
+            <ul class="navbar-nav ml-auto">
+
+                <li class="nav-item dropdown" style="margin-top:3%">
+                    <a class="nav-link" data-toggle="dropdown" href="javascript:void(0)">
+
+                        <span class="badge badge-warning text-md header-badge" id="UserName"><i class="far fa-user"></i> @m.UserName</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+
+                        <div class="dropdown-divider"></div>
+                        <a href="@Url.Action("manage","Account")" class="dropdown-item">
+                            <i class="fas fa-envelope mr-2"></i> Change Password
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item dropdown-footer">
+                            @using (Html.BeginForm("LogOut", "Account", FormMethod.Get))
+                            {
+
+                                <div>
+                                    <button id="btnLogout" class="width-100 btn btn-sm"><i class="pe-7s-upload pe-rotate-90"></i>Logout</button>
+                                </div>
+
+                            }
+                        </a>
+                    </div>
+                </li>
+
+                <li class="nav-item" style="margin-top:3%">
+                    <a class="nav-link" data-widget="fullscreen" style="color:black;font-size:medium" href="#" role="button">
+                        <i class="fas fa-expand-arrows-alt orange"></i>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <aside class="main-sidebar sidebar-light-warning elevation-4">
+
+            <a href="@Url.Action("Index","Home")" class="bg-olive brand-link">
+                <img src="~/assets/img/upgov.png" height="56" style="margin-left:30%" alt="Gram Vikas" class=" img center-align">
+
+            </a>
+
+            <div class="sidebar" style="margin-top:60px !important ;">
+
+                <nav class="mt-4">
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+
+                        <li class="nav-item">
+                            <a id="dashboard" href="@Url.Action("index","Home")" class="nav-link">
+                                1. <i class="nav-icon fas fa-tachometer-alt"></i>
+                                <p>
+                                    डैशबोर्ड
+                                </p>
+                            </a>
+                        </li>
+
+                        @if (m.HasPermission("MasterIndex"))
+                        {
+                            int subNo = 1;
+                            <li id="masterLi" class="nav-item menu-is-opening">
+                                <a id="master" href="#" class="nav-link">
+                                    @mainNo. <i class="nav-icon fas fa-pen-alt"></i>
+                                    <p>
+                                        मास्टर <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview">
+                                    @if (m.HasPermission("profileMaster"))
+                                    {
+                                        <li class="nav-item"><a id="mlaProfileMaster" href="@Url.Action("mlaProfileMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-chart-bar"></i><p>माननीय विधायकों का प्रोफाइल विवरण जोड़े</p></a></li>
+                                        <li class="nav-item"><a id="districtProfileMaster" href="@Url.Action("districtProfileMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-chart-bar"></i><p>जनपद के अधिकारियों का विवरण  जोड़े</p></a></li>
+                                    }
+
+                                    @if (m.HasPermission("yearMaster"))
+                                    {
+                                        <li class="nav-item"><a id="yearMaster" href="@Url.Action("yearMasterEdit","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>वित्तीय वर्ष जोड़ें </p></a></li>
+                                    }
+                                    @if (m.HasPermission("zoneMaster"))
+                                    {
+                                        <li class="nav-item"><a id="zoneMaster" href="@Url.Action("zoneMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-building"></i><p>मंडल जोड़े</p></a></li>
+                                    }
+                                    @if (m.HasPermission("districtMaster"))
+                                    {
+                                        <li class="nav-item"><a id="districtMaster" href="@Url.Action("districtMasterEdit","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>जनपद जोड़े</p></a></li>
+                                        <li class="nav-item"><a id="plaCodeMaster" href="@Url.Action("plaCodeMasterEdit","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>पीoएलoएo कोड जोड़े</p></a></li>
+                                        <li class="nav-item"><a id="seatMaster" href="@Url.Action("seatMasterEdit","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>विधानसभा / विधान परिषद्</p></a></li>
+
+                                    }
+
+
+
+                                    @if (m.HasPermission("nikayMaster"))
+                                    {
+                                        <li class="nav-item"><a id="divisionMaster" href="@Url.Action("divisionMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-chart-bar"></i><p>ब्लॉक/निकाय जोड़े</p></a></li>
+                                    }
+                                    @if (m.HasPermission("wardMaster"))
+                                    {
+                                        <li class="nav-item"><a id="wardMaster" href="@Url.Action("wardMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-chart-bar"></i><p>वार्ड/ग्राम पंचायत जोड़े</p></a></li>
+                                    }
+                                    @if (m.HasPermission("BastiMaster"))
+                                    {
+                                        <li class="nav-item"><a id="bastiMaster" href="@Url.Action("BastiMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>ग्राम/मोहल्ला जोड़े </p></a></li>
+                                    }
+                                    @if (m.HasPermission("workTypeMaster"))
+                                    {
+                                        <li class="nav-item"><a id="categoryMaster" href="@Url.Action("categoryMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-copy"></i><p>केटेगरी जोड़े </p></a></li>
+                                        <li class="nav-item"><a id="workTypeMaster" href="@Url.Action("workTypeMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-copy"></i><p>कार्य के प्रकार जोड़े </p></a></li>
+                                    }
+                                    @if (m.HasPermission("iaMaster"))
+                                    {
+                                        <li class="nav-item"><a id="iaMaster" href="@Url.Action("iaMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-user"></i><p>कार्यदायी संस्था जोड़ें</p></a></li>
+                                        <li class="nav-item"><a id="budgetMaster" href="@Url.Action("budgetMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>गत वर्ष की अवशेष धनराशि भरें </p></a></li>
+                                    }
+                                    @if (m.HasPermission("vendorMaster"))
+                                    {
+                                        <li class="nav-item"><a id="vendorMaster" href="@Url.Action("vendorMaster","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-user"></i><p>ठेकेदार जोड़ें</p></a></li>
+
+
+                                    }
+
+
+                                    @if (m.HasPermission("BastiSurveyMaster"))
+                                    {
+                                        <li class="nav-item"><a id="BastiSurveyMasterEdit" href="@Url.Action("BastiSurveyMasterEdit","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>बस्तियों के सर्वेक्षण</p></a></li>
+                                    }
+
+
+                                    @if (m.HasPermission("ndaMaster"))
+                                    {
+                                        <li class="nav-item"><a id="ndaMaster" href="@Url.Action("ndaMasterEdit","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>माननीय विधायक के नोडल जनपद जोड़ें</p></a></li>
+                                        <li class="nav-item"><a id="budgetMaster" href="@Url.Action("budgetMasterEdit","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>वित्तीय वर्ष वार बजट आवंटन करें</p></a></li>
+                                    }
+
+                                    @{ mainNo++; }
+                                </ul>
+                            </li>
+                        }
+
+                        @if (m.HasPermission("MLAIndex"))
+                        {
+                            int subNo = 1;
+
+                            <li class="nav-item">
+                                <a id="proposalMasterEdit" href="@Url.Action("proposalMasterEdit", "Master")" class="nav-link">
+                                    <i class="nav-icon fas fa-file-word"></i>
+                                    <p>@mainNo.@subNo कार्यों का प्रस्ताव भेजें</p>
+                                </a>
+                            </li>
+                            { subNo++; }
+
+                            <li class="nav-item">
+                                <a id="proposalMaster" href="@Url.Action("proposalMaster", "Master")" class="nav-link">
+                                    <i class="nav-icon fas fa-file-word"></i>
+                                    <p>@mainNo.@subNo प्रेषित प्रस्ताव देखें</p>
+                                </a>
+                            </li>
+                            { subNo++; }
+
+                            <li class="nav-item">
+                                <a id="newWorkEdit" href="@Url.Action("newWorkEdit", "Master")" class="nav-link">
+                                    <i class="nav-icon fas fa-file-word"></i>
+                                    <p>@mainNo.@subNo प्रस्ताव में इंगित कार्य अपलोड करें</p>
+                                </a>
+                            </li>
+                            { subNo++; }
+
+                            <li class="nav-item">
+                                <a id="newWork" href="@Url.Action("newwork", "Master")" class="nav-link">
+                                    <i class="nav-icon fas fa-file-word"></i>
+                                    <p>@mainNo.@subNo प्रस्तावित कार्य देखें</p>
+                                </a>
+                            </li>
+                            { subNo++; }
+
+                            <li class="nav-item">
+                                <a id="workForDPRApproval" href="@Url.Action("workForDPRApproval","Master")" class="nav-link">
+                                    <i class="nav-icon fas fa-book"></i>
+                                    <p>@mainNo.@subNo आईoडीoएo द्वारा प्रेषित डीoपीoआरo पर सहमति दें</p>
+                                </a>
+                            </li>
+                            { subNo++; }
+
+                            <li class="nav-item">
+                                <a id="workAssignedIA" href="@Url.Action("workAssignedIA","Reports")" class="nav-link">
+                                    <i class="nav-icon fas fa-file-word"></i>
+                                    <p>@mainNo.@subNo कार्यदायी संस्था वार कार्य</p>
+                                </a>
+                            </li>
+                            { subNo++; }
+
+                            <li class="nav-item">
+                                <a id="getProposedWorkDetails" href="@Url.Action("getProposedWorkDetails","Reports")" class="nav-link">
+                                    <i class="nav-icon fas fa-book"></i>
+                                    <p>@mainNo.@subNo कार्यो के स्वीकृति की स्थिति</p>
+                                </a>
+                            </li>
+                            { subNo++; }
+
+                            <li class="nav-item">
+                                <a id="backProposalMaster" href="@Url.Action("backproposalMaster", "Master")" class="nav-link">
+                                    <i class="nav-icon fas fa-file-word"></i>
+                                    <p>@mainNo.@subNo वापस लिए गए प्रस्ताव</p>
+                                </a>
+                            </li>
+
+                            { mainNo++; }
+                        }
+
+
+
+                        @if (m.HasPermission("TransactionIndex"))
+                        {
+                            int subNo = 1;
+                            <li id="TransactionLi" class="nav-item menu-is-opening">
+                                <a id="Transaction" href="#" class="nav-link">
+                                    @mainNo.  <i class="nav-icon fas fa-pen-alt"></i>
+                                    <p>
+                                        कार्यों का विवरण  <i class="right fas fa-angle-left"></i>
+
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview">
+
+
+                                    @if (m.HasPermission("workMaster"))
+                                    {
+                                        <li class="nav-item"><a id="oldWorkEdit" href="@Url.Action("oldWorkEdit","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-file-word"></i><p>वित्तीय वर्ष 2022-23 व 2023-24 के कार्यों का विवरण भरें   </p></a></li>
+                                        <li class="nav-item"><a id="DtoDTransferMaster" href="@Url.Action("DtoDTransferMasterEdit","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-file-word"></i><p>जनपद से जनपद को भेजी गयी धनराशि दर्ज करें    </p></a></li>
+
+                                    }
+                                    @if (m.HasPermission("newWorkEdit"))
+                                    {
+                                        <li class="nav-item"><a id="newWorkEdit" href="@Url.Action("newWorkEdit", "Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-file-word"></i><p>कार्यों का प्रस्ताव भेजें  </p></a></li>
+                                    }
+                                    @if (m.HasPermission("workDetails"))
+                                    {
+                                        <li class="nav-item"><a id="workDetails" href="@Url.Action("workDetails","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>माo विधायक द्वारा <br />अनुशंसित कार्यों का विवरण </p></a></li>
+                                    }
+
+                                    @if (m.HasPermission("workForDPRApproval"))
+                                    {
+                                        <li class="nav-item"><a id="workForDPRApproval" href="@Url.Action("workForDPRApproval","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-address-book"></i><p>आईoडीoएo द्वारा प्रेषित कार्यों के आकलन एवं डीo पीo आरo अपलोड करें  </p></a></li>
+
+                                    }
+
+                                    @if (m.HasPermission("updateWorkProgress"))
+                                    {
+                                        <li class="nav-item"><a id="workForTender" href="@Url.Action("workForTender","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-address-book"></i><p>स्वीकृत कार्यों के अनुश्रवण अपडेट करें   </p></a></li>
+
+                                    }
+
+                                    @if (m.HasPermission("RaiseSecondInstallment"))
+                                    {
+
+                                        <li class="nav-item"><a id="demandSecondInstallment" href="@Url.Action("demandSecondInstallment","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-address-book"></i><p>द्वितीय किश्त का प्रस्ताव भेजें </p></a></li>
+                                    }
+                                    @if (m.HasPermission("dprVerify"))
+                                    {
+                                        <li class="nav-item"><a id="workForDPRApproval" href="@Url.Action("workForDPRApproval","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-address-book"></i><p>माo विधायक की सहमति हेतु डीoपीoआर प्रेषित करें  </p></a></li>
+                                    }
+                                    @if (m.HasPermission("dprForward"))
+                                    {
+                                        <li class="nav-item"><a id="workForDPRApproval" href="@Url.Action("workForDPRApproval","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>आईoडीoएo द्वारा प्रेषित डीoपीoआरo पर सहमति दें </p></a></li>
+
+                                    }
+                                    @if (m.HasPermission("dprSanction"))
+                                    {
+                                        <li class="nav-item"><a id="dprForGOUpload" href="@Url.Action("dprForGOUpload","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-bell"></i><p>स्वीकृत कार्यों के <br />वित्तीय/प्रशासनिक स्वीकृति आदेश अपलोड करें</p></a></li>
+                                        <li class="nav-item">
+                                            <a id="offlinePayments" href="@Url.Action("offlinePaymentsEdit","Master")" class="nav-link">
+                                                @mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-bell"></i>
+                                                <p>
+                                                    कोषागार पोर्टल पर <br />मैन्युअल दिए गए पेमेंट भरें
+                                                    <span class="right badge badge-danger">New</span>
+                                                </p>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item"><a id="billgenerationFirstInstallment" href="@Url.Action("billgenerationFirstInstallment","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-money-bill"></i><p>प्रथम किश्त के आवंटन के लिए कोषागार पोर्टल पर बिल जेनेरेट करें</p></a></li>
+                                        <li class="nav-item"><a id="billStatusFirstInstallment" href="@Url.Action("billStatusFirstInstallment","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-money-bill"></i><p>कोषागार पर प्रथम किश्त के बिल की अद्यतन स्थिति चेक करें </p></a></li>
+
+                                        <li class="nav-item"><a id="workForSecondGOUpload" href="@Url.Action("workForSecondGOUpload","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-bell"></i><p>द्वितीय किश्त के स्वीकृति आदेश अपलोड करें</p></a></li>
+                                        <li class="nav-item"><a id="billgenerationSecondInstallment" href="@Url.Action("billgenerationSecondInstallment","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-money-bill"></i><p>द्वितीय किश्त के आवंटन के लिए कोषागार पोर्टल पर बिल जेनेरेट करें</p></a></li>
+                                        <li class="nav-item">
+                                            <a id="offlineSecondPayments" href="@Url.Action("offlineSecondPaymentsEdit","Master")" class="nav-link">
+                                                @mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-bell"></i>
+                                                <p>
+                                                    कोषागार पोर्टल पर दिए गए द्वितीय किश्त पेमेंट भरें
+                                                    <span class="right badge badge-danger">New</span>
+                                                </p>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item"><a id="billStatusSecondInstallment" href="@Url.Action("billStatusSecondInstallment","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-money-bill"></i><p>कोषागार पर द्वितीय किश्त के बिल की अद्यतन स्थिति चेक करें </p></a></li>
+
+                                        @*<li class="nav-item"><a id="allotFirstInstallment" href="@Url.Action("allotFirstInstallment","Master")" class="nav-link"><i class="nav-icon fas fa-bell"></i><p>प्रथम किश्त का आवंटन करें</p></a></li>
+                                            <li class="nav-item"><a id="allotSecondInstallment" href="@Url.Action("allotSecondInstallment","Master")" class="nav-link"><i class="nav-icon fas fa-bell"></i><p>द्वितीय किश्त का आवंटन करें</p></a></li>*@
+                                    }
+                                    @if (m.HasPermission("ApplicationForFund"))
+                                    {
+                                        <li class="nav-item"><a id="ApplicationForFund" href="@Url.Action("ApplicationForFund","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-address-book"></i><p>आवेदन करें </p></a></li>
+                                    }
+                                </ul>
+                            </li>
+                            { mainNo++; }
+
+                        }
+
+                        @if (m.HasPermission("ReportIndex"))
+                        {
+                            int subNo = 1;
+                            <li id="reportsLi" class="nav-item menu-is-opening">
+                                <a id="reports" href="#" class="nav-link">
+                                    @mainNo.<i class="nav-icon fas fa-chart-pie"></i>
+                                    <p>
+                                        रिपोर्ट <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview">
+                                    @if (m.HasPermission("AllWorkReport"))                      
+                                    {
+                                        <li class="nav-item">
+                                            <a id="sanctionedWorkReport83" href="@Url.Action("AllWorkReport", "Reports")" class="nav-link">
+                                                @mainNo.@subNo @{ subNo++; } <i class="nav-icon fas fa-book"></i>
+                                                <p> सभी कार्यों की रिपोर्ट </p>
+
+                                            </a>
+                                        </li>
+                                     } 
+                                    @if (m.HasPermission("workAssignedIA"))
+
+                                    {
+                                        <li class="nav-item"><a id="updateWorkById" href="@Url.Action("updateWorkById","Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-bell"></i><p>कार्यों की स्थिति चेक करें </p></a></li>
+                                        <li class="nav-item"><a id="workAssignedIA" href="@Url.Action("workAssignedIA", "Reports")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-file-word"></i><p>कार्यदायी संस्था वार कार्य </p></a></li>
+
+                                    }
+                                    @if (m.HasPermission("workMaster"))
+                                    {
+                                        <li class="nav-item"><a id="oldWorkEdit" href="@Url.Action("oldWork", "Master")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-file-word"></i><p>वित्तीय वर्ष वार कार्यों का विवरण देखें </p></a></li>
+                                        @*<li class="nav-item"><a id="newWork" href="@Url.Action("newWork","Master")" class="nav-link"><i class="nav-icon fas fa-file-archive"></i><p>वित्तीय वर्ष 2023-2024 व उसके आगे के कार्यों का विवरण देखें </p></a></li>*@
+                                    }
+                                    @if (m.HasPermission("workAssignedIA"))
+                                    {
+                                        <li class="nav-item">
+                                            <a id="WorkStatusIA" href="/Reports/WorkStatusIA" class="nav-link">
+                                                @mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-reply"></i><p>आईo एo डीo पीo आरo अपलोड की स्थिति</p>
+                                            </a>
+                                        </li>
+                                    }
+
+
+                                    @if (m.HasPermission("getProposedWorkDetails"))
+                                    {
+                                        <li class="nav-item">
+                                            <a id="getProposedWorkDetails" href="@Url.Action("getProposedWorkDetails", "Reports")" class="nav-link">
+                                                @mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>कार्यो के स्वीकृति की स्थिति </p>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (m.HasPermission("koshagarLog"))
+                                    {
+
+                                        <li class="nav-item"><a id="IAWise" href="@Url.Action("IAWise","Reports")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-archive"></i><p> कार्य दायी संस्था वार क्युमुलेटिव रिपोर्ट </p></a></li>
+                                        <li class="nav-item"><a id="dtodTransfer" href="@Url.Action("dtodTransfer","Reports")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-archive"></i><p> जनपद से जनपद में डायरेक्ट फण्ड ट्रांसफर रिपोर्ट</p></a></li>
+
+
+                                        <li class="nav-item"><a id="userProfile" href="@Url.Action("userProfile","Reports")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-archive"></i><p>यूजर  डिटेल्स  </p></a></li>
+                                        <li class="nav-item"><a id="WorkPaymentDetails" href="@Url.Action("WorkPaymentDetails","Reports")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-archive"></i><p>  जनपद वार पेमेंट रिपोर्ट  </p></a></li>
+                                        <li class="nav-item"><a id="koshagarLog" href="@Url.Action("koshagarLog","Reports")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-archive"></i><p>  कोषागार लॉग </p></a></li>
+                                        <li class="nav-item"><a id="transactionLog" href="@Url.Action("transactionLog","Reports")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-archive"></i><p>  कोषागार ट्रांसक्शन लॉग </p></a></li>
+                                        <li class="nav-item"><a id="selectWorkForFirstInstallmentStatus" href="@Url.Action("selectWorkForFirstInstallmentStatus","Reports")" class="nav-link">@mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-archive"></i><p>प्रथम किश्त के कोषागार पर बिल की अद्यतन स्थिति चेक करें </p></a></li>
+
+                                    }
+
+                                    @if (m.HasPermission("sanctionedWorkReport"))
+                                    {
+                                        <li class="nav-item">
+                                            <a id="sanctionedWorkReport83" href="@Url.Action("sanctionedWorkReport83", "Reports")" class="nav-link">
+                                                @mainNo.@subNo @{ subNo++; }<i class="nav-icon fas fa-book"></i><p>
+                                                    <b> स्वीकृत कार्य की स्थिति </b>
+                                                </p>
+
+                                            </a>
+                                        </li>
+
+                                    }
+
+                                    @*@if (m.HasPermission("dprDetailedReport"))
+                                        {
+                                          <li class="nav-item"> <a id="dprDetails" href="@Url.Action("dprDetails","Reports")" class="nav-link"><i class="nav-icon fas fa-file-upload"></i><p>शासन द्वारा स्वीकृत कार्यों के <br /> डीo पीo आरo की स्थिति</p></a> </li>
+                                          <li class="nav-item"><a id="selectGoDetails" href="@Url.Action("selectGoDetails","Reports")" class="nav-link"><i class="nav-icon fas fa-upload"></i><p>शासन द्वारा अपलोड शासनादेश <br />का कार्यवार विवरण </p></a></li>
+                                         }*@
+
+                                    @if (m.HasPermission("budgetDetailedReport"))
+                                    {
+                                        <li class="nav-item">
+                                            @mainNo.@subNo @{ subNo++; }<a href="#" class="nav-link">
+                                                <i class="nav-icon fas fa-copy"></i><p>बजट का विवरण</p>
+                                            </a>
+                                        </li>
+                                    }
+
+
+                                    @if (m.HasPermission("proposedWorkStatusReport"))
+                                    {
+                                        <li class="nav-item">
+                                            @mainNo.@subNo @{ subNo++; }<a href="#" class="nav-link">
+                                                <i class="nav-icon fas fa-reply"></i><p>आवेदनों के अंतर्गत कार्यो का विवरण</p>
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+
+            </div>
+
+        </aside>
+
+        <div class="content-wrapper">
+            @RenderBody()
+
+
+        </div>
+
+        <footer class="main-footer">
+            <strong>Copyright &copy; 2023-2024 <a href="#">Gram Vikas Vibhag</a>.</strong>
+            All rights reserved.
+            <div class="float-right d-none d-sm-inline-block">
+                <b>Developed By</b> Innovador Infotech Pvt. Ltd.
+            </div>
+        </footer>
+
+        @*<aside class="control-sidebar control-sidebar-dark">
+            </aside>*@
+
+    </div>
+
+
+    @*<script src="~/plugins/jquery-ui/jquery-ui.min.js"></script>*@
+    <script type="text/javascript">
+
+        function preventBack() { window.history.forward(); }
+
+        setTimeout("preventBack()", 0);
+
+        window.onunload = function () { null };
+
+    </script>
+    <script type="text/javascript">
+        $(window).load(function () {
+            $(".pageloader").fadeOut("slow");
+        });
+        $('.date-picker').datepicker();
+    </script>
+    <script>
+        //$.widget.bridge('uibutton', $.ui.button)
+    </script>
+
+
+    <script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/plugins/jquery-knob/jquery.knob.min.js"></script>
+    <script src="~/plugins/moment/moment.min.js"></script>
+    <script src="~/plugins/daterangepicker/daterangepicker.js"></script>
+    <script src="~/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="~/plugins/summernote/summernote-bs4.min.js"></script>
+    <script src="~/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+    <script src="~/dist/js/adminlte2167.js"></script>
+    <script src="~/assets/js/jquery.canvasjs.min.js"></script>
+    @RenderSection("scripts", required: false)
+    <script src="~/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <script src="~/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+    <script src="~/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+    <script src="~/plugins/jszip/jszip.min.js"></script>
+    <script src="~/plugins/pdfmake/pdfmake.min.js"></script>
+    <script src="~/plugins/pdfmake/vfs_fonts.js"></script>
+    <script src="~/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/plugins/datatables-buttons/js/buttons.print.min.js"></script>
+    <script src="~/plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
+    <script src="https://cdn.datatables.net/fixedheader/3.1.2/js/dataTables.fixedHeader.min.js" type="text/javascript"></script>
+    <script src="~/plugins/datatables/dataTables.fixedColumns.min.js"></script>
+    <script src="~/Scripts/moment.js"></script>
+    <script src="~/Scripts/datatable/dataTables.tableTools.min.js"></script>
+    <script src="~/Scripts/dataTableBinder.js"></script>
+    <script src="~/Scripts/datatable/datatables-init.js"></script>
+    <script src="~/Scripts/globals.js"></script>
+    <script src="~/Scripts/DropdownBinderController.js"></script>
+    <script src="~/Scripts/Transaction.js"></script>
+    <script src="~/assets/toastr/build/toastr.min.js"></script>
+    <script src="~/assets/sweetalert/lib/sweet-alert.min.js"></script>
+    <script src="~/assets/css/chosen.jquery.min.js"></script>
+</body>
+
+
+
+</html>
+
+

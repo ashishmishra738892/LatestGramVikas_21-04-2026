@@ -1,0 +1,140 @@
+﻿<style>
+    td {
+        text-align: left !important
+    }
+</style>
+
+@if (Model != null)
+{
+
+    System.Data.DataTable dt = ((System.Data.DataSet)Model).Tables[0];
+   
+  
+    <input type="hidden" id="districts"  />
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header" style="display:none">
+                <h5 class="card-title" style="font-size:large;font-weight:800">
+                    <i class="ace-icon fa fa-signal"></i>
+                    <span id="heading"></span>
+                    <script>
+                        setTimeout(function () {
+                            if ($('#districtId').val() != -1) {
+                                $('#heading').text($("#districtId option:selected").text() + ' के कार्यों की स्थिति');
+                                $('#janPadName').text($("#districtId option:selected").text() + ' के निकाय/ब्लॉक वार कार्यों की स्थिति');
+                            } else {
+                                $('#janPadName').text('उत्तर प्रदेश के कुल कार्यों की जनपद वार स्थिति');
+                                $('#heading').text('उत्तर प्रदेश के समस्त जनपद के कार्यों की स्थिति');
+                            }
+                        }, 2000);
+
+                    </script>
+                </h5>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-2 col-sm-2 col-12 mt-2">
+                            <div class="card card-danger">
+                                <div class="card-header" style="padding:0.4rem 1.25rem">
+                                    <div class="card-title" style="float:none" align="center">
+                                        <b style="font-size: 14px;" > आवंटित धनराशि  </b>
+										<br/><b style="font-size: 10px;">(गत वर्ष की अवशेष सहित) </b>
+                                    </div>
+
+                                </div>
+                                <div class="card-body" style="font-size:large;font-weight:800" align="center">
+                                    <b><i class="fa fa-rupee-sign"></i> @dt.Rows[0]["allotedAmount"] लाख </b>
+                                </div>
+                            </div>
+                        </div>
+						<div class="col-md-2 col-sm-2 col-12 mt-2">
+                            <div class="card card-warning">
+                                <div class="card-header">
+                                    <div class="card-title" align="center" style="float:none">
+                                        <b> अनुशंसित कार्य  </b>
+                                    </div>
+
+                                </div>
+                                <div class="card-body" style="font-size:large;font-weight:800" align="center">
+                                    <a onclick="getWorkDetailsDasboard('0')" href="javascript:void(0)"> <b> @dt.Rows[0]["AppAtPo"]</b></a>
+                                </div>
+                            </div>
+                        </div>
+						 <div class="col-md-2 col-sm-2 col-12 mt-2">
+                            <div class="card card-gray">
+                                <div class="card-header">
+                                    <div class="card-title" align="center" style="float:none">
+                                         स्वीकृत कार्य 
+                                    </div>
+                                </div>
+                                <div class="card-body" style="font-size:large;font-weight:800" align="center">
+                                    <a onclick="getWorkDetailsDasboard('8')" href="javascript:void(0)"> <b>@dt.Rows[0]["DPRByShasan"]</b></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-2 col-12 mt-2">
+                            <div class="card card-gray">
+                                <div class="card-header">
+                                    <div class="card-title" style="font-size: 1.0rem; float: none" align="center">
+                                        <b> स्वीकृत धनराशि  </b>
+                                    </div>
+
+                                </div>
+                                <div class="card-body" style="font-size:large;font-weight:800" align="center">
+                                   <b>@dt.Rows[0]["dprproposedAmountShasan"] लाख</b>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-2 col-12 mt-2">
+                            <div class="card card-success">
+                                <div class="card-header">
+                                    <div class="card-title" style="font-size: 1.0rem; float: none" align="center">
+                                        <b> व्यय धनराशि  </b>
+                                    </div>
+
+                                </div>
+                                <div class="card-body" style="font-size:large;font-weight:800" align="center">
+                                    <b>@dt.Rows[0]["PaidAmountBySuda"] लाख</b>
+                                </div>
+                            </div>
+                        </div>
+                        
+
+                        <div class="col-md-2 col-sm-2 col-12 mt-2">
+                            <div class="card card-olive">
+                                <div class="card-header">
+                                    <div class="card-title" align="center" style="float:none">
+                                        @*onclick="getWorkByNikayId(-1,8)"*@
+                                        <a style="font-weight:800" href="#ulbWise"> कार्य पूर्ण  </a>
+                                    </div>
+                                </div>
+                                <div class="card-body" style="font-size:large;font-weight:800" align="center">
+                                    <a onclick="getWorkDetailsDasboard('18')" href="javascript:void(0)"> <b> @dt.Rows[0]["WorkDone"]</b></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+}
+else
+
+{
+
+
+}

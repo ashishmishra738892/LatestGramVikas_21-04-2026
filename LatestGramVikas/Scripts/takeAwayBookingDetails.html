@@ -1,0 +1,189 @@
+﻿
+
+
+<script id="kot_Template" type="text/template">
+    {{#stuff}}
+    <div class="form-group row">
+
+        <div class="col-sm-3">
+            <input type="text" id="txtSubTotal" class="form-control form-control-round" placeholder="SubTotal" value='{{subTotal}}' />
+        </div>
+        <div class="col-sm-3">
+            <input type="text" id="txtDiscountPercentage" class="form-control form-control-round" onchange="calculateDiscountInPer();" placeholder="Dis(%)" value='{{disPer}}' />
+        </div>
+        <div class="col-sm-3">
+            <input type="text" readonly="readonly" id="txtDiscountRs" class="form-control form-control-round" placeholder="Dis(Rs.)" value='{{disRes}}' />
+        </div>
+
+        <div class="col-sm-3">
+            <input type="text" id="txtTaxableAmount" class="form-control form-control-round" placeholder="Taxable" value='{{taxableAmoumt}}' />
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-sm-3">
+            <div id="divDiscountPin">
+                <input type="hidden" id="isPinMatched" value='{{isPinMatched}}'>
+                <input type="hidden" id="discountPercentage" value='{{discountPercentage}}'>
+                <input type="text" id="discountPin" onchange="checkDiscountPin();" class="form-control form-control-round" placeholder="PIN" />
+            </div>
+            &nbsp;
+        </div>
+        <div class="col-sm-3">
+            <input type="text" id="txtGrandTotal" class="form-control form-control-round" placeholder="Final" value='{{finalAmount}}' />
+        </div>
+        <div class="col-sm-6">
+            <textarea type="text" class="form-control form-control-round" id="disRemark" placeholder="Remark" value='{{disRemark}}'></textarea>
+        </div>
+    </div>
+    <div class="modal fade" id="myModal4" tabindex="-1" role="dialog" aria-hidden="true" style="z-index:10000">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="color-line"></div>
+                <div class="modal-header">
+                    <h4 class="modal-title">Settlement Take Away</h4>
+                    <small class="font-bold">Please Fill Payment Details</small>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group row">
+                            <div class="col-sm-3">
+                                <input type="hidden" id="hfOrderId" value="-1" />
+                                <label class="control-label">Payment Mode</label>
+                                <select id="PaymentModeTakeAway" class="form-control form-control-round">
+                                    <option value="Select">Select</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="Card">Card</option>
+                                    <option value="Paytm">Paytm</option>
+                                    <option value="Swiggy">Swiggy</option>
+                                    <option value="Zomato">Zomato</option>
+                                    <option value="Uber">Uber</option>
+                                    <option value="FoodPanda">FoodPanda</option>
+                                    <option value="Owner">Owner</option>
+                                    <option value="Credit">Credit</option>
+                                    <option value="Voucher">Voucher</option>
+                                    <option value="Online">Online</option>
+                                    <option value="All">All</option>
+                                </select>
+                            </div>
+
+
+                            <div class="col-sm-3" id="dvFinalTakeAway">
+                                <label class="col-sm-3 control-label">Final</label>
+                                <input type="text" id="txtFinalAmountTakeAway" class="form-control form-control-round" readonly="readonly" value='{{finalAmount}}' placeholder="0.00" />
+                            </div>
+
+
+                            <div class="col-sm-3" id="dvCashTakeAway">
+                                <label class="col-sm-3 control-label">Cash</label>
+                                <input type="text" id="txtCashTakeAway" class="form-control form-control-round" disabled onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+                            <div class="col-sm-3" id="dvCardTakeAway">
+                                <label class="col-sm-3 control-label">Card</label>
+                                <input type="text" id="txtCardTakeAway" class="form-control form-control-round" disabled onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+                            <div class="col-sm-3" id="dvPaytmTakeAway">
+                                <label class="col-sm-3 control-label">Paytm</label>
+                                <input type="text" id="txtPaytmTakeAway" class="form-control form-control-round" disabled="disabled" onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+                            <div class="col-sm-3" id="dvVoucherTakeAway">
+                                <label class="col-sm-3 control-label">Voucher</label>
+                                <input type="text" id="txtVoucherTakeAway" class="form-control form-control-round" disabled="disabled" onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+                            <div class="col-sm-3" id="dvOnlineTakeAway">
+                                <label class="col-sm-3 control-label">Online</label>
+                                <input type="text" id="txtOnlineTakeAway" class="form-control form-control-round" disabled="disabled" onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+
+                            <div class="col-sm-3" id="dvSwiggyTakeAway">
+                                <label class="col-sm-3 control-label">Swiggy</label>
+                                <input type="text" id="txtSwiggyTakeAway" class="form-control form-control-round" disabled onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+                            <div class="col-sm-3" id="dvZomatoTakeAway">
+                                <label class="col-sm-3 control-label">Zomato</label>
+                                <input type="text" id="txtZomatoTakeAway" class="form-control form-control-round" disabled onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+                            <div class="col-sm-3" id="dvUberTakeAway">
+                                <label class="col-sm-3 control-label">Uber</label>
+                                <input type="text" id="txtUberTakeAway" class="form-control form-control-round" disabled="disabled" onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+                            <div class="col-sm-3" id="dvFoodPandaTakeAway">
+                                <label class="col-sm-3 control-label">FoodPanda</label>
+                                <input type="text" id="txtFoodPandaTakeAway" class="form-control form-control-round" disabled="disabled" onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+                            <div class="col-sm-3" id="dvOwnerTakeAway">
+                                <label class="col-sm-3 control-label">Owner</label>
+                                <input type="text" id="txtOwnerTakeAway" class="form-control form-control-round" disabled="disabled" onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+                            <div class="col-sm-3" id="dvCreditTakeAway">
+                                <label class="col-sm-3 control-label">Credit</label>
+                                <input type="text" id="txtCreditTakeAway" class="form-control form-control-round" disabled="disabled" onblur="recievedTakeAwayAmount()" value="0" placeholder="0.00" />
+                            </div>
+
+                            <div class="col-sm-3" id="dvRecievedTakeAway">
+                                <label class="col-sm-3 control-label">Recieved</label>
+                                <input type="text" id="txtRecievedAmountTakeAway" class="form-control form-control-round" disabled value="0" placeholder="0.00" />
+                            </div>
+                            <div class="col-sm-3" id="dvReturnTakeAway">
+                                <label class="col-sm-3 control-label">Return</label>
+                                <input type="text" id="ReturnAmountTakeAway" class="form-control form-control-round" disabled value="0" placeholder="0.00" />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="btnSettlementOrderTakeAway" class="btn btn-primary btn-round" onclick="printBill()">Settle Bill</button>
+                    <button type="button" class="btn btn-default btn-round" id="popupCloseTakeAway" data-dismiss="modal">Close</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+
+        <div class="col-lg-offset-3 col-sm-6">
+            <input type="button" id="btnTakeAwayPopup" data-toggle="modal" data-target="#myModal4" style="display:none" />
+            <a class="btn btn-primary btn-round" onclick="showTakeAwaySettlementpoup()" id="buttonprintBill"><i class="icofont icofont-printer"></i> Print Bill</a>
+        </div>
+    </div>
+    {{/stuff}}
+    {{^stuff}}
+    <div class="form-group row">
+
+        <div class="col-sm-3">
+
+            <input type="text" id="txtSubTotal" class="form-control form-control-round" placeholder="SubTotal" />
+        </div>
+        <div class="col-sm-3">
+
+            <input type="text" id="txtDiscountRs" class="form-control form-control-round" placeholder="Dis(Rs)" />
+        </div>
+        <div class="col-sm-3">
+
+            <input type="text" id="txtDiscountPercentage" class="form-control form-control-round" placeholder="Dis(%)" />
+        </div>
+        <div class="col-sm-3">
+
+            <input type="text" id="txtTaxableAmount" readonly="readonly" class="form-control form-control-round" placeholder="Taxable" />
+        </div>
+    </div>
+    <div class="form-group row">
+
+        <div class="col-sm-3">
+
+            <input type="text" class="form-control form-control-round" placeholder="PIN" />
+        </div>
+
+        <div class="col-sm-6">
+            <input type="text" id="txtGrandTotal" class="form-control form-control-round" placeholder="Final" value="0" />
+        </div>
+        <div class="col-sm-3">
+            <label class="control-label">Dis. Remark</label>
+            <textarea type="text" class="form-control form-control-round" id="disRemark" placeholder="Remark"></textarea>
+        </div>
+
+    </div>
+    {{/stuff}}
+
+
+</script>

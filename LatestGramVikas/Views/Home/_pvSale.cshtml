@@ -1,0 +1,140 @@
+﻿
+@if (Model != null)
+{
+    System.Data.DataTable dt = ((System.Data.DataSet)Model).Tables[0];
+
+    <div class="col-sm-4">
+        <div class="widget-box">
+            <div class="widget-header widget-header-flat widget-header-small">
+                <h5 class="widget-title">
+                    <i class="ace-icon fa fa-signal"></i>
+                    Sale Status
+                </h5>
+                <div class="widget-toolbar">
+
+
+                    <a href="#" data-action="reload" onclick="getSale();">
+                        <i class="ace-icon fa fa-refresh"></i>
+                    </a>
+
+                    <a href="#" data-action="collapse">
+                        <i class="ace-icon fa fa-chevron-up"></i>
+                    </a>
+
+                    <a href="#" data-action="fullscreen" class="orange2">
+                        <i class="ace-icon fa fa-expand"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="widget-body">
+                <div class="widget-main">
+                    <div id="pie"></div>
+
+                    <div class="hr hr8 hr-double"></div>
+
+                    <div class="clearfix">
+                        <div class="grid4">
+                            <span class="grey">
+
+                                Total (@dt.Rows[0]["TotalTxn"].ToString())  <i class="ace-icon fa fa-rupee blue"></i> @dt.Rows[0]["total Sale"].ToString()
+                            </span>
+
+                        </div>
+                        <div class="grid4">
+                            <span class="grey">
+
+                                Take Away  <i class="ace-icon fa fa-rupee  blue"></i> @dt.Rows[0]["Take-Away Sale"].ToString()
+                            </span>
+
+                        </div>
+
+                        <div class="grid4">
+                            <span class="grey">
+
+                                Delivery  <i class="ace-icon fa fa-rupee  purple"></i> @dt.Rows[0]["Delivery Sale"].ToString()
+                            </span>
+
+                        </div>
+
+                        <div class="grid4">
+                            <span class="grey">
+
+                                Dine In  <i class="ace-icon fa fa-rupee red"></i>@dt.Rows[0]["Table Sale"].ToString()
+                            </span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        $("#pie").insertFusionCharts({
+            type: "pie3d",
+            width: "100%",
+            height: "100%",
+            dataFormat: "json",
+            dataSource: {
+                chart: {
+                   
+                    showvalues: "1",
+                    showpercentintooltip: "0",                   
+                    enablemultislicing: "1",
+                    theme: "fusion"
+                },
+                data: [
+                    {
+                        label: "Take Away",
+                        value: "@dt.Rows[0]["Take-Away Txn"].ToString()"
+                    },
+                    {
+                        label: "Dine In",
+                        value: "@dt.Rows[0]["Table Txn"].ToString()"
+                    },
+                    {
+                        label: "Home Delivery",
+                        value: "@dt.Rows[0]["Delivery Txn"].ToString()"
+                    }
+                ]
+            }
+        });
+            @*var chart = new CanvasJS.Chart("pie",
+                {
+
+                    legend: {
+                        maxWidth: 550,
+                        itemWidth: 120,
+                        verticalAlign: "bottom",
+                        horizontalAlign: "center"
+                    },
+                    data: [
+                        {
+                            type: "doughnut",
+                            showInLegend: false,
+                            legendText: "{indexLabel}",
+                            dataPoints: [
+                                { y: @dt.Rows[0]["Take-Away Sale Percentage"].ToString(), indexLabel: "Take Away (" +@dt.Rows[0]["Take-Away Txn"].ToString()+" )" },
+                                { y: @dt.Rows[0]["Table Sale Percentage"].ToString(), indexLabel: "Dine In (" +@dt.Rows[0]["Table Txn"].ToString()+" )" },
+                                { y: @dt.Rows[0]["Delivery Sale Percentage"].ToString(), indexLabel: "Home Delivery (" +@dt.Rows[0]["Delivery Txn"].ToString()+" )" }
+                            ]
+                        }
+                    ]
+                });
+            chart.render();*@
+        
+    </script>
+    
+
+
+
+}
+else
+
+{
+
+
+}
+

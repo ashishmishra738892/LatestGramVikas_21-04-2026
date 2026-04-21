@@ -1,0 +1,314 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutMain.cshtml";
+}
+@*<style>
+    #simpledatatable3 td:nth-child(2)
+    {
+        max-width:200px !important
+    }
+</style>*@
+<div class="content-header bg-gradient" style="margin-top:98px !important ;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <h4 id="mainHeading" style="font-size:large;font-weight:800">
+                    अठारहवीं विधान सभा के कार्यों की स्थिति @*(@System.DateTime.Now.ToLongDateString())*@
+                </h4>
+            </div>
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-4" style="display:none">
+                        <div class="form-group">
+                            <select id="districtId" class="form-control"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select id="seatTypeId" class="form-control"></select>
+                    </div>
+                    <div class="col-md-4">
+                        <select id="seatId" class="form-control"></select>
+                    </div>
+                    <div class="col-md-4">
+                        <select id="yearId" class="form-control"></select>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="col-md-12">
+    <div id="districtWiseSummary"></div>
+</div>
+
+<div class="col-md-12">
+
+    <div class="col-md-12" id="divDashboard">
+
+    </div>
+
+</div>
+
+<div class="col-md-12 mt-2" id="ulbWise">
+    <input type="hidden" id="districtId" />
+    <input type="hidden" value="-1" id="olddistrictId" />
+    <input type="hidden" value="-1" id="colorCode" />
+   
+
+</div>
+
+
+@*<div class="col-md-12">
+    <div class="col-md-12">
+        <div class="card card-olive">
+            <div class="card-header">
+                <h5 class="card-title" style="font-size:large;font-weight:800">
+                    <i class="fas fa-map"></i> <span id="MLAName"></span>
+                </h5>
+                <div class="card-tools">
+                    <select class="form-control" id="ddlMLAWise" style="float:left">
+                        <option value="1">वित्तीय स्थिति (लाख में)</option>
+                        <option value="2">भौतिक स्थिति</option>
+                    </select>
+                    <button type="button" class="btn btn-tool" onclick="getWorkMLAWise()">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="card-body">
+                <div class="table-responsive" id="style-15">
+                    <div class="dt-responsive table-responsive">
+                        <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                            <div class="row">
+                                <div class="col-sm-12" id="demo1">
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>*@
+
+<button type="button" style="display:none" id="btnProposedWork" class="btn btn-primary" data-toggle="modal" data-target="#ProposedDiv">
+    Open Modal
+</button>
+
+<!-- Modal -->
+<div class="modal" id="ProposedDiv">
+    <div class="modal-dialog">
+        <div class="modal-content" style="margin-left:-50%; min-width:1100px !important">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span id="vidhayakName"></span>
+                </h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <div class="table-responsive" id="style-15">
+                    <div class="dt-responsive table-responsive">
+                        <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                            <div class="row">
+                                <div class="col-sm-12" id="demo3">
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<button type="button" style="display:none" id="btnFeedback" class="btn btn-primary" data-toggle="modal" data-target="#FeedbackDiv">
+    Open Modal
+</button>
+
+<!-- Modal -->
+<div class="modal" id="FeedbackDiv">
+    <div class="modal-dialog">
+        <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+            <!-- Modal Header -->
+            <div class="modal-header" align="center">
+                <h4 class="modal-title">
+                    अपनी प्रतिक्रिया दर्ज करें
+                </h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="form-group row">
+
+
+                            <label class="col-sm-3 col-form-label">नाम </label>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control" placeholder="अपना नाम दर्ज करें" />
+                            </div>
+                            <label class="col-sm-3 mt-2 col-form-label">मोबाइल नंबर </label>
+                            <div class="col-sm-9">
+                                <input type="text" class="mt-2 form-control numberonly" max="10" placeholder="अपना मोबाइल नंबर दर्ज करें" />
+                            </div>
+                            <label class="col-sm-3 mt-2 col-form-label">ईमेल आईoडीo </label>
+                            <div class="col-sm-9">
+                                <input type="text" class="mt-2 form-control" max="50" placeholder="अपनी ईमेल आईoडीo दर्ज करें" />
+                            </div>
+                            <label class="col-sm-3 mt-2 col-form-label">प्रतिक्रिया/सलाह </label>
+                            <div class="col-sm-9">
+                                <textarea class="form-control mt-2" placeholder="अपनी प्रतिक्रिया/सलाह दर्ज करें"></textarea>                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <a class="btn btn-primary">सबमिट करें </a>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">पीछे जाएं </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+
+
+    <script src="~/Scripts/FusionCharts/fusioncharts.js"></script>
+    <script src="~/Scripts/FusionCharts/jquery-fusioncharts.min.js"></script>
+    <script src="~/Scripts/FusionCharts/jquery-fusioncharts.js"></script>
+    <script src="~/Scripts/FusionCharts/fusioncharts.charts.js"></script>
+
+
+    <script type="text/javascript">
+
+        var intervalId = window.setInterval(function () {
+            $("g[class*='creditgroup']").hide();
+            $('.raphael-group-19-creditgroup').hide();
+        }, 1000);
+
+        window.onload = function () {
+
+            @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                    </text>
+                }
+
+
+            bindYear('yearId', 3);
+            bindSeatType('seatTypeId', 1);
+            bindMLA('seatId', $('#seatTypeId').val(), -1);
+            bindAllDistrict('districtId', -1);
+
+            $('#janPadName').text('उत्तर प्रदेश के कुल कार्यों की जनपद वार स्थिति');
+            $('#heading').text('उत्तर प्रदेश के कुल कार्यों की जनपद वार स्थिति');
+            //getWorkDistrictWise();
+            getWorkByDistrictIdHome('-1');
+           // getWorkMLAWise('','','');
+            getDashboard();
+        }
+        $("#districtId").change(function () {
+            getWorkByDistrictIdHome($("#districtId").val());
+
+        });
+
+        $("#yearId").change(function () {
+            if ($("#yearId").val() > 0) {
+                getWorkByDistrictIdHome($("#districtId").val());
+                // getWorkDistrictWise();
+               // getWorkMLAWise('', '', '');
+                getDashboard();
+            } else {
+                showMessage('Year Selection is Mandatory|');
+            }
+        })
+        $("#seatTypeId").change(function () {
+            getWorkByDistrictIdHome($("#districtId").val());
+            bindMLA('seatId', $('#seatTypeId').val(), -1);
+           // getWorkDistrictWise();
+            //getWorkMLAWise('','','');
+            getDashboard();
+            if ($("#seatTypeId").val() == "1") {
+                $('#mainHeading').html('अठारहवीं विधान सभा के सदस्यों के कार्यों की स्थिति');
+            } else if ($("#seatTypeId").val() == "2") {
+                $('#mainHeading').html('वर्तमान के विधान परिषद् के सदस्यों के कार्यों की स्थिति');
+            } else {
+                $('#mainHeading').html('वर्तमान विधान मण्डल के सदस्यों के कार्यों की स्थिति');
+            }
+        })
+        $("#seatId").change(function () {
+            getWorkByDistrictIdHome($("#districtId").val());
+            //getWorkDistrictWise();
+          //  getWorkMLAWise('','','');
+            getDashboard();
+        })
+        $("#ddlMLAWise").change(function () {
+            if ($("#ddlMLAWise").val() == "1") {
+              //  getWorkMLAWise('','','');
+
+            }
+            else if ($("#ddlMLAWise").val() == "2") {
+                getWorkMLAPhysicalWise();
+            }
+        })
+
+
+        $(document).ready(function () {
+            setTimeout(function () {
+                // Your jQuery function here
+                // For example:
+                var searchText = "creditgroup"; // Replace "your-text" with the text you want to search for
+
+                // Use the filter method to find elements with class containing the specified text
+                var elementsWithText = $('body').find('*').filter(function () {
+                    return $(this).attr('class') && $(this).attr('class').indexOf(searchText) !== -1;
+                });
+
+                // Do something with the elements containing the specified text
+                elementsWithText.each(function () {
+                    ($(this).hide()); // For example, log the elements to the console
+                });
+            }, 5000); // 5000 milliseconds = 5 seconds
+        });
+    </script>
+   
+   
+
+}
+

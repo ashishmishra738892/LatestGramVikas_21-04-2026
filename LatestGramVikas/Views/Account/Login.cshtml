@@ -1,0 +1,372 @@
+﻿@model GramVikas.Models.LoginModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0" />
+    <title> विधान मण्डल क्षेत्र विकास निधि योजना |MLALADs UP| ग्राम्य विकास विभाग उत्तर  प्रदेश</title>
+    <!-- CSS  -->
+    <!-- <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"> -->
+    <link href="~/assets/css/materialize.css" type="text/css" rel="stylesheet" media="screen,projection" />
+    <link href="~/assets/css/style.css" type="text/css" rel="stylesheet" media="screen,projection" />
+    <link href="https://fonts.googleapis.com/css?family=Russo+One&amp;display=swap" rel="stylesheet">
+    @*<link rel="stylesheet" href="~/jaysalvat.github.io/vegas/releases/latest/vegas.min.css">*@
+    <link href="https://fonts.googleapis.com/css?family=Raleway:400,500,700i,800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+
+        nav .nav-wrapper {
+            position: relative;
+            height: 100%;
+            width: 27%;
+            padding: 8px;
+        }
+
+        .nav-wrapper img.logomg {
+            width: 100%;
+        }
+    </style>
+
+    <style>
+        #main {
+            width: 450px;
+            height: 550px;
+            padding: 30px;
+            margin: auto;
+            background-color: rgba(255, 255, 255, 0.5);
+            align-content: center;
+            border-radius: 20px;
+            border: dotted;
+            -webkit-box-shadow: 0 0 3px 2px #686868;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        #other_sign_up_options {
+            text-align: center;
+        }
+
+        #other_sign_up_options_icon {
+            margin-left: 10px;
+            height: 40px;
+            width: 40px;
+            border-radius: 100%;
+        }
+
+        #login_button {
+            margin-left: 10px;
+            margin-right: 10px;
+            margin-top: auto;
+            /*margin-top: 40px;*/
+            /* background-color: #59c2dc; */
+            background-image: linear-gradient(to right, #b50404, #4b0052);
+            color: white;
+            border-radius: 24px;
+            width: 100%;
+            border: none;
+            height: 50px;
+            font-size: 20px;
+            letter-spacing: 0px;
+            font-weight: 500;
+            border: double;
+        }
+
+            #login_button:hover {
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+        main {
+            /*padding: 100px;*/
+            /*background-image: linear-gradient(to top right, #59c2dc, #59c2dc, #e638f7);*/
+        }
+
+        #login_text {
+            letter-spacing: 1.5px;
+            font-size: 27px;
+            font-weight: 500;
+        }
+
+        #textfield_label {
+            font-weight: 500;
+            font-size: 16px;
+            margin-bottom: 10px;
+            letter-spacing: 1.2px;
+            color: rgba(0, 0, 0, 0.726);
+        }
+
+        #other_sign_up_options_text {
+            text-align: center;
+            font-weight: 400;
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        #sign_up_text {
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 0px;
+        }
+
+            #sign_up_text:hover {
+                font-weight: bold;
+                color: #e638f790;
+                cursor: pointer;
+                font-size: 16px;
+                margin: 0px;
+            }
+
+        #spacer {
+            height: 50px;
+        }
+
+        .textfield {
+            border: none !important;
+            background-color: transparent !important;
+            margin-left: 10px !important;
+            margin-bottom: 0px !important;
+            font-size: 16px !important;
+            letter-spacing: 1px !important;
+            font-weight: 400 !important;
+            width: 90% !important;
+        }
+
+        #divider {
+            width: 100%;
+            height: 2px;
+            margin-top: 15px;
+            background-color: black;
+        }
+
+        #forgot_password {
+            text-align: right;
+            font-weight: bold;
+            font-size: 16px;
+            color: rgba(0, 0, 0, 0.39);
+            margin: 20px;
+        }
+
+        .textfield::placeholder {
+            color: rgba(0, 0, 0) !important;
+            font-size: 14px !important;
+            letter-spacing: 0.8px !important;
+        }
+
+        input:focus {
+            outline: none;
+        }
+
+        #textfield_icon {
+            float: left;
+            padding-top: 13px;
+        }
+    </style>
+
+    <style>
+        @@media screen and (min-device-width: 360px) and (max-device-width: 768px) {
+            #main {
+                width: auto;
+                height: 550px;
+                padding: 30px;
+                margin: auto;
+                background-color: rgba(255, 255, 255, 0.5);
+                align-content: center;
+                border-radius: 20px;
+                border: dotted;
+                -webkit-box-shadow: 0 0 3px 2px #686868;
+            }
+
+            .textfield {
+                border: none !important;
+                background-color: transparent !important;
+                margin-left: 10px !important;
+                margin-bottom: 0px !important;
+                font-size: 16px !important;
+                letter-spacing: 1px !important;
+                font-weight: 400 !important;
+                width: 85% !important;
+            }
+
+            #login_button {
+                margin-left: 10px;
+                margin-right: 10px;
+                margin-top: auto;
+                /* background-color: #59c2dc; */
+                background-image: linear-gradient(to right, #b50404, #4b0052);
+                color: white;
+                border-radius: 24px;
+                width: 100%;
+                border: none;
+                height: 50px;
+                font-size: 20px;
+                letter-spacing: 0px;
+                font-weight: 500;
+                border: double;
+            }
+        }
+    </style>
+</head>
+<body class="ct-db-body">
+
+    <div class="section no-pad-bot" id="index-banner">
+        <div class="container">
+            <br><br>
+            <div class="row center">
+                <div class="col l3 s12" style=" margin-top: 18px; ">
+
+                </div>
+
+                <div class="col l6 s12" style=" margin-top: 18px; ">
+                    <!--<div class="cardContainer">-->
+                    <main>
+                        <div id="main">
+                            <div class="row">
+                                <div class="col l4 s4 m4">
+                                    <img src="~/assets/css/img/azadi_ka_mahotsav.png" />
+                                </div>
+                                <div class="col l4 s4 m4">
+                                    <img src="~/assets/css/img/gramvikas.png"  height="80"/>
+                                </div>
+                                <div class="col l4 s4 m4">
+                                    <img src="~/assets/css/img/swachhta_mahotsav.png" />
+                                </div>
+                            </div>
+                            <h3 id="login_text">
+                                ग्राम्य विकास विभाग <br /> उत्तर  प्रदेश
+                            </h3>
+                            <br />
+
+                            @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @id = "login", @ReturnUrl = ViewBag.ReturnUrl }))
+                            {
+                                @Html.AntiForgeryToken()
+
+
+                                <b> @Html.ValidationSummary(true, "", new { @class = "text-danger" })</b>
+
+                                <section id="username">
+                                    <!--<h6 id="textfield_label">Username</h6>-->
+                                    <img id="textfield_icon" src="https://img.icons8.com/material-rounded/24/000000/person-male.png" />
+                                    @Html.TextBoxFor(m => m.UserName, new {@name="username", @style = "background-color:white", @class = "textfield", @autocomplete = "Off", @placeholder = "Please Enter Username" })
+                                    @Html.ValidationMessageFor(m => m.UserName)
+
+
+                                    <div id="divider"></div>
+                                </section>
+                                <section id="password">
+                                    <!--<h6 id="textfield_label">Password</h6>-->
+                                    <img id="textfield_icon" src="https://img.icons8.com/material-rounded/24/000000/lock--v1.png" />
+                                    @Html.PasswordFor(m => m.Password, new { @name = "password", @style = "background-color:white", @class = "textfield", @placeholder = "Password" })
+                                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+
+                                    <div id="divider"></div>
+                                </section>
+
+                                <div class="col l6 s12" style=" margin-top: 18px; "><a href="/Main/Home" class="btn" id="login_button">Go to Home</a></div>
+                                <div class="col l6 s12" style=" margin-top: 18px;"><input type="submit" value="Sign In" id="login_button" style="background-image: linear-gradient(to right, #066f81, #009319);"></div>
+
+
+
+
+                               
+
+
+                            }
+
+                            <!--<h6 id="forgot_password">Forgot Password?</h6>-->
+                            <!--<h6 id="forgot_password">Forgot Password?</h6>-->
+
+
+
+                        </div>
+                    </main>
+                </div>
+
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+
+
+    <!----footer----->
+    <!--<footer class="light-blue lighten-1" style=" height: 50px;line-height: 50px;">-->
+    @*<footer class="light-blue lighten-1">
+        <div class="nav-wrapper container-fluid" style="padding: 1.5%;">
+            <p style="color:#fff;font-size:14px;margin:0px;text-align:center;"> © 2023 - IT Solution powered by <a href="https://thinkcomputers.co.in/" target="_blank"> Think Computers </a></p>
+
+
+        </div>
+    </footer>*@
+
+    <!----footer----end---->
+    <!--  Scripts-->
+    <script src="~/code.jquery.com/jquery-2.1.1.min.js"></script>
+   
+    <script src="~/assets/js/materialize.js"></script>
+    <script src="~/assets/js/init.js"></script>
+    <!-- <script src="https://aishek.github.io/jquery-animateNumber/javascripts/jquery.animateNumber.js"></script> -->
+    @*<script src="../jaysalvat.github.io/vegas/releases/latest/vegas.js"></script>*@
+    <script src="~/assets/js/webpoint.js"></script>
+    <script src="~/assets/js/jquery.counterup.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var options = [];
+            var elems = document.querySelectorAll('.modal');
+            var instances = M.Modal.init(elems, options);
+        });
+        // Or with jQuery
+        $(document).ready(function () {
+            $('.modal').modal();
+        });
+        //$('body').vegas({
+        //    overlay: false,
+        //    transition: 'blur',
+        //    transitionDuration: 2000,
+        //    delay: 6000,
+        //    color: 'black',
+        //    animation: 'random',
+        //    animationDuration: 10000,
+        //    slides: [
+        //        { src: '/assets/css/img/1.jpg' },
+        //        { src: '/assets/css/img/2.jpg' },
+        //        { src: '/assets/css/img/3.jpg' },
+        //        { src: '/assets/css/img/4.jpg' },
+        //        { src: '/assets/css/img/5.jpg' }
+        //    ]
+        //});
+// $('.counter').counterUp({
+//   delay: 10,
+//   time: 2000
+// });
+// $('.counter').addClass('animated fadeInDownBig');
+// $('.counter').addClass('animated fadeIn');
+    </script>
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+    }
+
+</body>
+
+
+
+
+
+</html>
+
+
+

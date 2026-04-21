@@ -1,0 +1,133 @@
+﻿<style>
+    th, td {
+        text-align: center !important;
+    }
+</style>
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h4 class="m-1" style="font-size:large">
+                </h4>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index","Home")">होम </a></li>
+                    <li class="breadcrumb-item active">कोषागार ट्रांसक्शन लॉग  </li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-cyan">
+                        <div class="card-header">
+                            <h5 class="card-title"> कोषागार ट्रांसक्शन लॉग  </h5>
+                            <div class="card-tools">
+                                <a title="Reload Details" href="javascript:void(0)" class="btn btn-tool" onclick="transactionLog()">
+                                    <i class="fas fa-redo"></i>
+                                </a>
+                                <button title="Maximize" type="button" class="btn btn-tool" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button title="Minimize" type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <select id="zoneId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select id="districtId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select id="divisionId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select data-toggle="tooltip" class="form-control form-control-round" id="yearId" tabindex="13"></select>
+
+                                    </div>
+                                    <div class="col-md-2">
+                                        <a class="btn btn-warning btn-round" onclick="transactionLog()"> Search</a>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="table-responsive" id="style-15">
+                                    <div class="dt-responsive table-responsive">
+                                        <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+
+                                            <div class="row">
+                                                <div class="col-sm-12" id="demo">
+
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div><!-- /.span -->
+
+
+
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+@section scripts{
+
+    <script src="~/Scripts/Reports.js"></script>
+    <script src="~/Scripts/MasterController.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+           // koshagarLog();
+            bindZone('zoneId', $('#hfZoneId').val());
+            bindYear('yearId', $('#hfYearId').val());
+           @if (TempData.ContainsKey("menuId"))
+        {
+            var name = TempData["menuId"].ToString();
+            <text> $('#@name').addClass("active");
+            $('#reportsLi').addClass("menu-open");
+            $('#reports').addClass("active"); </text>
+        }
+        })
+
+        $("#zoneId").change(function () {
+            bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+        });
+        $("#districtId").change(function () {
+            bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+        });
+
+    </script>
+
+}

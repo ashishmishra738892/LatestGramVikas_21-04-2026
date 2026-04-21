@@ -1,0 +1,410 @@
+﻿<style>
+    .modal-body #map {
+        width: 100%;
+        height: 500px;
+    }
+    .modal-body #dvViewMap {
+        width: 100%;
+        height: 500px;
+    }
+</style>
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                @{
+                    MyCurentUser m = new MyCurentUser();
+                }
+                @if (m.HasPermission("workForDPRApproval"))
+                {
+                    <h1 style="font-size:large" class="m-0">आईoडीoएo द्वारा प्रेषित कार्यों के आकलन एवं डीoपीoआरo अपलोड करें</h1>
+                }
+                @if (m.HasPermission("dprVerify"))
+                {
+                    <h1 style="font-size:large" class="m-0">आईoएo द्वारा अपलोड डीo पीo आरo को माo विधायक की सहमति के लिए प्रेषित करें  </h1>
+                }
+                @if (m.HasPermission("dprForward"))
+                {
+                    <h1 style="font-size:large" class="m-0">आईoडीoएo द्वारा प्रेषित डीo पीo आरo पर सहमति दें  </h1>
+                }
+                @*@if (m.HasPermission("dprSanction"))
+                    {
+                        <h1 style="font-size:large"  class="m-0">मुख्यालय द्वारा प्रेषित डीo पीo आरo को स्वीकृत करें</h1>
+                    }*@
+
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item active">कार्यों के आकलन एवं डीoपीoआरo की स्थिति</li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-cyan">
+                        <div class="card-header">
+
+                            <div class="col-md-12">
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <select id="zoneId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select id="districtId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select id="divisionId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <a class="btn btn-warning btn-round" onclick="getWorkForDPR('selectWorkForDPRApproval')"> Search</a>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row">
+
+                                <div class="modal fade" id="workUploadBrforeDiv" data-backdrop="static" data-keyboard="false" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">
+                                                    कार्य के पहले की फोटो अपलोड  करें
+                                                </h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+
+                                            <div class="modal-body">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <div class="form-group row">
+                                                            <label class="col-md-4 col-form-label">कार्य के पहले की फोटो   <span class="text-danger">* (image,size- 2 MB)</span></label>
+                                                            <div class="col-md-4">
+
+                                                                <input type="file" id="WorkPhotoId" class="form-control" />
+                                                                <input type="hidden" id="PhotoWorkId" />
+
+                                                            </div>
+                                                            <div class="col-sm-4">
+                                                                <img id="imgPreview" src="" style="display:none; width:150px; height:auto; border:1px solid #ccc;" />
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <div class="form-group row">
+                                                            <label class="col-md-4 col-form-label">टिप्पणी दर्ज करें</label>
+                                                            <div class="col-md-8">
+                                                                <textarea id="WorkPhotoRemark" class="form-control"> </textarea>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="modal-footer">
+                                                <button type="button" onclick="return fn_SaveBeforeWorkUpload()" class="btn btn-primary">Save</button>
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal fade" id="workViewUploadBrforeDiv" data-backdrop="static" data-keyboard="false" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">
+                                                    कार्य के पहले की फोटो देखें
+                                                </h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+
+                                            <div class="modal-body">
+                                                <div class="row">
+                                                    <div class="col-sm-12" id="demoViewUploadBrforeDiv">
+
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="table-responsive" id="style-15">
+                                    <div class="dt-responsive table-responsive">
+                                        <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                                            @using (Html.BeginForm("addEditWork", "Master", FormMethod.Post))
+                                            {
+                                                <div class="row">
+                                                    <div class="col-sm-12" id="demo">
+
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" align="center">
+                                <div class="col-md-offset-6 col-md-6">
+                                    <a class="btn btn-primary float-right" id="updateWorkButton" onclick="updateDPRStatus()">अपडेट करें</a>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <!-- Trigger the modal with a button -->
+
+
+                    </div>
+
+                </div>
+            </div><!-- /.span -->
+
+
+
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+<div class="modal fade" id="workUploadBrforeDiv" data-backdrop="static" data-keyboard="false" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    कार्य के पहले की फोटो अपलोड  करें
+                </h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group row">
+                            <label class="col-md-4 col-form-label">कार्य के पहले की फोटो   <span class="text-danger">* (image,size- 2 MB)</span></label>
+                            <div class="col-md-4">
+
+                                <input type="file" id="WorkPhotoId" class="form-control" />
+                                <input type="hidden" id="PhotoWorkId" />
+
+                            </div>
+                            <div class="col-sm-4">
+                                <img id="imgPreview" src="" style="display:none; width:150px; height:auto; border:1px solid #ccc;" />
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group row">
+                            <label class="col-md-4 col-form-label">टिप्पणी दर्ज करें</label>
+                            <div class="col-md-8">
+                                <textarea id="WorkPhotoRemark" class="form-control"> </textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" onclick="return fn_SaveBeforeWorkUpload()" class="btn btn-primary">Save</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="workViewUploadBrforeDiv" data-backdrop="static" data-keyboard="false" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    कार्य के पहले की फोटो देखें
+                </h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12" id="demoViewUploadBrforeDiv">
+
+                    </div>
+                </div>
+
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!----------------------------------------------Geo taging Madal--------------------------------------------->
+<div class="modal fade" id="modalWorkGeoTags" data-backdrop="static" data-keyboard="false" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    कार्यों की जी०ओ० टैगिग करें
+                </h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="map"></div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-sm-8">
+                        <div class="form-group row">
+
+                            <div class="col-md-7">
+                                <div class="input-group ">
+                                    <textarea type="text" id="txtAddress" class="form-control" rows="1" placeholder="वर्तमान स्थान"></textarea> <div class="input-group-append">
+                                        <a href="javascrip:void(0)" class="btn btn-secondary" onclick="searchAddress()"><span class="fas fa-search"></span>Search</a>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-sm-4">
+                                <a href="javascrip:void(0)" class="btn btn-success p-1" onclick="getCurrentLocation()"><span class="fa fa-location-dot"></span>वर्तमान स्थान प्राप्त करें</a>
+
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="col-sm-4">
+                            <a href="javascrip:void(0)" class="btn btn-success p-1" onclick="getCurrentLocation()"><span class="fa fa-location-dot"></span>वर्तमान स्थान प्राप्त करें</a>
+
+                        </div>*@
+                    <div class="col-sm-12">
+
+
+                        <input type="hidden" id="hdnlat" placeholder="Latitude" />
+
+                        <input type="hidden" id="hdnlng" placeholder="Longitude" />
+                        <input type="hidden" id="hdnGeoWorkID" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="return fn_SaveGeoLocation();">Save</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="modalViewMap" data-backdrop="static" data-keyboard="false" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    कार्यों की जी०ओ० टैगिग देखें
+                </h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="dvViewMap"></div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!----------------------------------------------Geo taging Madal--------------------------------------------->
+@section scripts{
+
+    <script src="~/Scripts/MasterController.js"></script>
+    <script async defer
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB0XFMf5FTXXmyliH_AeetXt6zUSa0Y5Zo&libraries=places&callback=initMap">
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+           @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                $('#TransactionLi').addClass("menu-open");
+                $('#Transaction').addClass("active");</text>
+                }
+            getWorkForDPR('selectWorkForDPRApproval')
+            bindZone('zoneId', $('#hfZoneId').val());
+            var rowCount = $('#simpledatatable tr').length;
+            if (rowCount > 0) {
+                $('#updateWorkButton').show();
+            } else {
+                $('#updateWorkButton').hide();
+            }
+        })
+
+        $("#zoneId").change(function () {
+            bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+        });
+        $("#districtId").change(function () {
+            bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+        });
+
+    </script>
+
+}

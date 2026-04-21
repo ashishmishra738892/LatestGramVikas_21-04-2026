@@ -1,0 +1,533 @@
+﻿@if (Model != null)
+{
+
+  
+        System.Data.DataTable dtWork = ((System.Data.DataTable)Model.Tables[0]);
+        System.Data.DataTable dtTransactions = ((System.Data.DataTable)Model.Tables[1]);
+        MyCurentUser m1 = new MyCurentUser();
+
+        <div class="form-group">
+            <div class="form-group row">
+                <input type="hidden" id="workId" value="@dtWork.Rows[0]["workId"]" />
+                <div class="col-md-12  mb-2">
+                    <div class="row">
+                        <label class="col-md-2 col-form-label">कार्य का विवरण (*) </label>
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" id="workName" value="@dtWork.Rows[0]["workName"]" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12  mb-2">
+                    <div class="row">
+                        <label class="col-md-2 col-form-label">माo विधायक का नाम  (*) </label>
+                        <div class="col-md-10">
+                            <input type="text" class="form-control" id="vidhayakName" value="@dtWork.Rows[0]["vidhayakName"]" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group row">
+                        <label class="col-md-4 col-form-label">जनपद (*)</label>
+                        <div class="col-md-8">
+
+                            <select id="districtId" class="form-control"></select>
+                            <input type="hidden" class="form-control" id="hfDistrictId" value="@dtWork.Rows[0]["districtId"]" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">वित्तीय वर्ष (*)</label>
+                        <div class="col-md-8">
+
+                            <select data-toggle="tooltip" class="form-control form-control-round" id="yearId" tabindex="13"></select>
+                            <input type="hidden" class="form-control" id="hfYearId" value="@dtWork.Rows[0]["yearId"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">कार्य का प्रकार (*)</label>
+                        <div class="col-md-8">
+                            <select data-toggle="tooltip" class="form-control form-control-round" id="workTypeId" tabindex="4"></select>
+                            <input type="hidden" class="form-control" id="hfWorkTypeId" value="@dtWork.Rows[0]["workTypeId"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            अनुमानित मात्रा
+                            (लम्बाई मीटर में /संख्या अदद में )
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control numberonly" id="qty" value="@dtWork.Rows[0]["qty"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            अनुमानित लागत (रुपये में)
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control numberonly" onkeyup="chnageinWord(this)" id="proposedAmount" value="@dtWork.Rows[0]["proposedAmount"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            आगणित  लागत (रुपये में)
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control numberonly" onkeyup="chnageinWord(this)" id="proposedAmountByHQ" value="@dtWork.Rows[0]["proposedAmountByHQ"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            अनुबंध की धनराशि (रुपये में )
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control numberonly" onkeyup="chnageinWord(this)" id="bondAmount" value="@dtWork.Rows[0]["bondAmount"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            कार्यदायी संस्था को प्राप्त प्रथम किश्त की धनराशि (रुपये में )
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control numberonly" onkeyup="chnageinWord(this)" id="firstEMIRecieved" value="@dtWork.Rows[0]["firstEMIRecieved"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            कार्यदायी संस्था द्वारा द्वितीय किश्त की मांग की गयी धनराशि (रुपये में )
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control numberonly" onkeyup="chnageinWord(this)" id="secondInstallmentAmountByPO" value="@dtWork.Rows[0]["secondInstallmentAmountByPO"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            कार्यदायी संस्था को प्राप्त द्वितीय किश्त की धनराशि (रुपये में )
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control numberonly" onkeyup="chnageinWord(this)" id="secondEMIRecieved" value="@dtWork.Rows[0]["secondEMIRecieved"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            वित्तीय प्रगति
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control numberonly" id="financialWorkCompletedPercentage" value="@dtWork.Rows[0]["financialWorkCompletedPercentage"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            कुल व्यय धनराशि (रुपये में )
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control numberonly" onkeyup="chnageinWord(this)" id="PaidAmountBySuda" value="@dtWork.Rows[0]["PaidAmountBySuda"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">कार्य का स्वीकृत आदेश अपलोड हो गया है  </label>
+                        <div class="col-md-8">
+
+                            @if (Convert.ToBoolean(dtWork.Rows[0]["isGoUploadedByShasan"].ToString()))
+                            {
+                                <input id="isGoUploadedByShasan" type="checkbox" checked />
+                            }
+                            else
+                            {
+                                <input id="isGoUploadedByShasan" type="checkbox" />
+                            }
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+
+
+        <div class="form-group">
+
+            <div class="form-group row">
+
+                <div class="col-md-4">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">कोषागार पर बिल जेनेरेट किया गया की नहीं </label>
+                        <div class="col-md-8">
+
+                            @if (Convert.ToBoolean(dtWork.Rows[0]["isBillRequestedOnKoshagar"].ToString()))
+                            {
+                                <input id="isBillRequestedOnKoshagar" type="checkbox" checked />
+                            }
+                            else
+                            {
+                                <input id="isBillRequestedOnKoshagar" type="checkbox" />
+                            }
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            प्रथम किश्त की रिक्वेस्ट आई डी
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="requestId" value="@dtWork.Rows[0]["requestId"]" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            प्रथम किश्त की बैच आई डी
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="batchId" value="@dtWork.Rows[0]["batchId"]" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            प्रथम किश्त की बिल आई डी
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="billId" value="@dtWork.Rows[0]["billId"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            प्रथम किश्त की टोकन नंबर
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="token" value="@dtWork.Rows[0]["token"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            प्रथम किश्त की यू टी आर नंबर
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="firstInstallmentTransctionId" value="@dtWork.Rows[0]["firstInstallmentTransctionId"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-6">
+                    <div class="row">
+                        <label class="col-md-8 col-form-label">कोषागार पर प्रथम किश्त बिल का रिटर्न बिल जेनरेट किया गया की नहीं  </label>
+                        <div class="col-md-4">
+
+                            @if (Convert.ToBoolean(dtWork.Rows[0]["isFirstInstallmentReturnBill"].ToString()))
+                            {
+                                <input id="isFirstInstallmentReturnBill" type="checkbox" checked />
+                            }
+                            else
+                            {
+                                <input id="isFirstInstallmentReturnBill" type="checkbox" />
+                            }
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="row">
+                        <label class="col-md-8 col-form-label">प्रथम किश्त बिल का भुगतान हो गया  </label>
+                        <div class="col-md-4">
+
+                            @if (Convert.ToBoolean(dtWork.Rows[0]["isFirstInstallmentByShasan"].ToString()))
+                            {
+                                <input id="isFirstInstallmentByShasan" type="checkbox" checked />
+                            }
+                            else
+                            {
+                                <input id="isFirstInstallmentByShasan" type="checkbox" />
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="form-group row">
+                <div class="col-md-4">
+                    <div class="row">
+                        <label class="col-md-8 col-form-label">कार्यदायी संस्था ने द्वितीय किश्त की मांग कर ली है   </label>
+                        <div class="col-md-4">
+
+                            @if (Convert.ToBoolean(dtWork.Rows[0]["isRequestedForSecondInstallmentByPO"].ToString()))
+                            {
+                                <input id="isRequestedForSecondInstallmentByPO" type="checkbox" checked />
+                            }
+                            else
+                            {
+                                <input id="isRequestedForSecondInstallmentByPO" type="checkbox" />
+                            }
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-4">
+                    <div class="row">
+                        <label class="col-md-8 col-form-label">कोषागार पर द्वितीय किश्त बिल जेनेरेट किया गया की नहीं </label>
+                        <div class="col-md-4">
+
+                            @if (Convert.ToBoolean(dtWork.Rows[0]["isSecondBillRequestedOnKoshagar"].ToString()))
+                            {
+                                <input id="isSecondBillRequestedOnKoshagar" type="checkbox" checked />
+                            }
+                            else
+                            {
+                                <input id="isSecondBillRequestedOnKoshagar" type="checkbox" />
+                            }
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            द्वितीय किश्त की रिक्वेस्ट आई डी
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="secondRequestId" value="@dtWork.Rows[0]["secondRequestId"]" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            द्वितीय किश्त की बैच आई डी
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="secondbatchId" value="@dtWork.Rows[0]["secondbatchId"]" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            द्वितीय किश्त की बिल आई डी
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="secondBillId" value="@dtWork.Rows[0]["secondBillId"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            द्वितीय किश्त की टोकन नंबर
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="Secondtoken" value="@dtWork.Rows[0]["Secondtoken"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <div class="row">
+                        <label class="col-md-4 col-form-label">
+                            द्वितीय किश्त की यू टी आर नंबर
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="secondInstallmentTransctionId" value="@dtWork.Rows[0]["secondInstallmentTransctionId"]" />
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="row">
+                        <label class="col-md-8 col-form-label">कोषागार पर द्वितीय किश्त बिल का रिटर्न बिल जेनरेट किया गया की नहीं  </label>
+                        <div class="col-md-4">
+
+                            @if (Convert.ToBoolean(dtWork.Rows[0]["isSecondInstallmentReturnBill"].ToString()))
+                            {
+                                <input id="isSecondInstallmentReturnBill" type="checkbox" checked />
+                            }
+                            else
+                            {
+                                <input id="isSecondInstallmentReturnBill" type="checkbox" />
+                            }
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="form-group row">
+                <div class="col-md-12">
+                    <table class="dataTable table-bordered" id="transactionRequestTable">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Sno
+                                </th>
+                                <th>
+                                    Amount
+                                </th>
+                                <th>
+                                    Status
+                                </th>
+                                <th>
+                                    Installment No
+                                </th>
+                                <th>
+                                    Created By
+                                </th>
+                                <th>
+                                    Created Date
+                                </th>
+                                <th>
+                                    IP Address
+                                </th>
+
+                                <th>
+                                    is Offline
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (System.Data.DataRow dr in dtTransactions.Rows)
+                            {
+                                <tr>
+                                    <td>
+                                        <a class="btn btn-danger" href="javascript:vpid(0)" onclick="deleteTransactionRequest('@dr["transactionRequestId"]')"><i class="fa fa-times-circle"></i></a>
+                                    </td>
+                                    <td>
+                                        @dr["amount"]
+                                    </td>
+                                    <td>
+                                        @dr["response"]
+                                    </td>
+                                    <td>
+                                        @dr["isntallmentNumber"]
+                                    </td>
+                                    <td>
+                                        @dr["createdBy"]
+                                    </td>
+                                    <td>
+                                        @dr["createdDate"]
+                                    </td>
+                                    <td>
+                                        @dr["ipaddress"]
+                                    </td>
+                                    <td>
+                                        @dr["isOffline"]
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+
+
+
+
+
+            bindDistrict('districtId', -1, -1, $('#hfDistrictId').val());
+               bindYear('yearId', $('#hfYearId').val());
+
+               bindWorkType('workTypeId', $('#hfWorkTypeId').val());
+           @*@if (!(dtWork.Rows[0]["proposedDate"].ToString().Contains("0001") || dtWork.Rows[0]["proposedDate"].ToString().Contains("1900")))
+           {
+               <text>
+               $('#proposedDate').val(mmddToddMM($('#proposedDate').val()));
+               </text>
+           }*@
+
+        </script>
+    
+}

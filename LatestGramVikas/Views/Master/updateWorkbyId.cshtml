@@ -1,0 +1,128 @@
+﻿@model GramVikas.Models.newWork
+<link href="~/assets/css/jquery-ui.min.css" rel="stylesheet" />
+<link href="~/assets/css/jquery-ui.css" rel="stylesheet" />
+<link href="~/assets/css/fullcalendar.min.css" rel="stylesheet" />
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h4 class="m-1" style="font-size:large">
+                    कार्य आई डी वार कार्य अपडेट करें
+                </h4>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                   
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+            <form id="formWork">
+                <div class="row">
+
+                    
+
+                    <div class="col-md-12">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h4 class="card-title">
+                                    कार्य आई डी वार कार्य अपडेट करें
+
+                                </h4>
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <input class="form-control" id="workId" type="number" maxlength="10" />
+                                    </div>
+                                    <div class="col-md-4" style="display:none">
+                                        <a class="btn btn-primary" href="javascript:void(0)" onclick="getDetailByWorkIDForView()">Get Detail</a>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <a class="btn btn-warning" href="javascript:void(0)" onclick="getDetailByWorkIDForUpdate()">Fetch Detail to Update</a>
+                                    </div>
+
+
+                                </div>
+
+                                <div class="row" style="display:none" id="divDetailByWorkIDForView">
+
+                                </div>
+                                <div class="row" style="display:none" id="divDetailByWorkIDForUpdate">
+
+                                </div>
+                                <div class="wizard-actions center">
+                                    <a class="btn btn-primary btn-round float-right"   onclick="addEditManualWork()" id="btnSave" tabindex="15">अपडेट करें</a>
+
+
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div><!-- /.span -->
+
+
+
+            </form>
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+    <script type="text/javascript">
+            $(document).ready(function () {
+                @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                $('#masterLi').addClass("menu-open");
+                $('#master').addClass("active");</text>
+                }
+
+                @if(m.UserName.Contains("HQ") || m.UserName.Contains("Lucknow"))
+                {
+                    <text>
+                    $('#btnSave').show();
+                   </text>
+                }
+                else
+                    {
+                       
+                    <text>
+                        $('#btnSave').show();
+                    </text>
+
+                    }
+
+
+            })
+
+    </script>
+}

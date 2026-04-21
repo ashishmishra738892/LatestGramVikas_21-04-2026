@@ -1,0 +1,173 @@
+﻿@model GramVikas.Models.DtoDTransferMaster
+<link href="~/assets/css/jquery-ui.min.css" rel="stylesheet" />
+<link href="~/assets/css/jquery-ui.css" rel="stylesheet" />
+<link href="~/assets/css/fullcalendar.min.css" rel="stylesheet" />
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">जनपद से दूसरे जनपद में भेजे गए धनराशि दर्ज करें </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("DtoDTransferMaster","Master")">जनपद से दूसरे जनपद में भेजे गए धनराशि देखें</a></li>
+                    <li class="breadcrumb-item active">धनराशि दर्ज करें  </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<section class="content">
+    <div class="container-fluid">
+        <!-- /.ace-settings-container -->
+        @{
+            MyCurentUser m = new MyCurentUser();
+        }
+
+
+        <div class="row">
+
+            <div class="col-md-12">
+                <div class="card card-success">
+                    <div class="card-header">
+                        <h4 class="card-title"> धनराशि दर्ज करें  </h4>
+
+
+                    </div>
+
+                    <div class="card-body">
+                        <div class="">
+
+                            <div>
+                                <div class="form-group row">
+
+
+                                    <label class="col-sm-2 col-form-label">भेजने वाले जनपद का नाम  </label>
+                                    <div class="col-sm-4">
+                                        @Html.HiddenFor(modal => modal.DtoDTransferId)
+
+                                        @Html.HiddenFor(modal => modal.optMode)
+                                        <select class="form-control" id="distrcitIdSender"></select>
+                                        @Html.HiddenFor(modal => modal.distrcitIdSender, new { @id = "hfdistrcitIdSender" })
+
+                                    </div>
+                                    <label class="col-sm-2 col-form-label">प्राप्त करने वाले जनपद का नाम  </label>
+                                    <div class="col-sm-4">
+
+                                        <select class="form-control" id="distrcitIdRec"></select>
+                                        @Html.HiddenFor(modal => modal.distrcitIdRec, new { @id = "hfdistrcitIdRec" })
+
+                                    </div>
+                                    <label class="col-sm-2 col-form-label">धनराशि रुपये में (जैसे 1000000) </label>
+                                    <div class="col-sm-4">
+
+                                        @Html.TextBoxFor(model => model.amount, new { @title = "धनराशि रुपये में", @class = "form-control form-control-info form-control-round numberonly", @required = "required", @placeholder = "धनराशि रुपये में" })
+
+                                    </div>
+                                    <label class="col-sm-2 col-form-label">बैच आई डी </label>
+                                    <div class="col-sm-4">
+
+                                        @Html.TextBoxFor(model => model.batchId, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+
+                                    </div>
+                                    <label class="col-sm-2 col-form-label">टोकन नंबर </label>
+                                    <div class="col-sm-4">
+
+                                        @Html.TextBoxFor(model => model.token, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+
+                                    </div>
+
+                                    <label class="col-sm-2 col-form-label">वित्तीय वर्ष (*)</label>
+                                    <div class="col-sm-4">
+                                        <select data-toggle="tooltip" class="form-control form-control-round" id="yearId" tabindex="13"></select>
+                                        @Html.HiddenFor(model => model.yearId, new { @Id = "hfYearId" })
+                                    </div>
+
+                                    <label class="col-sm-2 col-form-label">ट्रांसक्शन आई डी  </label>
+                                    <div class="col-sm-4">
+
+                                        @Html.TextBoxFor(model => model.transactionId, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+
+                                    </div>
+                                    <label class="col-sm-2 mt-2 col-form-label">भेजने की तिथि (DD/MM/YYYY) </label>
+                                    <div class="col-sm-4 mt-2">
+                                        @if (Model.transferDate.ToString().Contains("000") || Model.transferDate.ToString().Contains("1900"))
+                                        {
+
+
+                                            <input id="transferDate" type="text" placeholder="DD/MM/YYYY" tabindex="12" class="form-control date-picker form-control-info form-control-round" />
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.transferDate, new { @placeholder = "DD/MM/YYYY", @class = "form-control date-picker form-control-info form-control-round", @required = "required", @tabindex = "12" })
+
+                                        }
+
+                                    </div>
+                                    <label class="col-sm-2 mt-2 col-form-label">रिमार्क   </label>
+                                    <div class="col-sm-4 mt-2">
+
+                                        @Html.TextBoxFor(model => model.DtoDTransferDetails, new { @class = "form-control form-control-info form-control-round", @required = "required" })
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                        <div class="wizard-actions center">
+                            @if (Model.DtoDTransferId > 0)
+                            {
+                                <a class="btn btn-primary btn-round" onclick="addEditDtoDTransfer()" id="btnSave" tabindex="2">अपडेट करें </a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-primary btn-round" onclick="addEditDtoDTransfer()" id="btnSave" tabindex="2"> जोड़ें </a>
+                            }
+                            <a class="btn btn-danger btn-round" href="@Url.Action("DtoDTransferMaster","Master")" id="cancel">Back</a>
+                            <button type="reset" style="display:none" id="reset"></button>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div><!-- /.span -->
+
+
+
+    </div><!-- /.row -->
+</section><!-- /.page-content -->
+
+
+
+
+@section scripts{
+    <script src="~/Scripts/MasterController.js"></script>
+    <script src="~/Scripts/DropdownBinderController.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#distrcitIdSender').focus();
+            bindDistrict('distrcitIdSender', -1, -1, $('#hfdistrcitIdSender').val());
+            bindAllDistrict('distrcitIdRec', $('#hfdistrcitIdRec').val());
+            bindYear('yearId', $('#hfYearId').val());
+                   @if (TempData.ContainsKey("menuId"))
+                    {
+                        var name = TempData["menuId"].ToString();
+                        <text> $('#@name').addClass("active");
+                    $('#TransactionLi').addClass("menu-open");
+                    $('#Transaction').addClass("active");</text>
+                    }
+                @if (!( Model.transferDate.ToString().Contains("0001") || Model.transferDate.ToString().Contains("1900")))
+                {
+                    <text>
+                            $('#transferDate').val(mmddToddMM($('#transferDate').val()));
+                    </text>
+                }
+        })
+    </script>
+}

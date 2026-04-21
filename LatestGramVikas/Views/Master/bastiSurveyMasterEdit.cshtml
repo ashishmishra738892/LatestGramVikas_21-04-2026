@@ -1,0 +1,220 @@
+﻿@model GramVikas.Models.bastiSurveyMaster
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">बस्तियों के सर्वेक्षण</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("BastiSurveyMaster","Master")">बस्तियों के सर्वेक्षण देखें </a></li>
+                    <li class="breadcrumb-item active">बस्तियों के सर्वेक्षण </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+</div>
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <h4 class="card-title">बस्तियों के सर्वेक्षण जोड़ें</h4>
+
+                            <div class="card-tools">
+                                <a href="#" data-action="collapse">
+                                    <i class="ace-icon fa fa-chevron-up"></i>
+                                </a>
+
+                                <a href="#" data-action="close">
+                                    <i class="ace-icon fa fa-times"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row">
+
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">मण्डल चुनें</label>
+                                        <div class="col-md-8">
+                                            @Html.HiddenFor(modal => modal.bastiSurveyId)
+                                            @Html.HiddenFor(modal => modal.optMode)
+                                            <select id="zoneId" class="form-control"></select>
+                                            @Html.HiddenFor(modal => modal.zoneId, new { @id = "hfZoneId" })
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">जनपद चुनें</label>
+                                        <div class="col-md-8">
+
+                                            <select id="districtId" class="form-control"></select>
+                                            @Html.HiddenFor(modal => modal.districtId, new { @id = "hfDistrictId" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">निकाय  चुनें</label>
+                                        <div class="col-md-8">
+
+                                            <select id="divisionId" class="form-control"></select>
+                                            @Html.HiddenFor(modal => modal.divisionId, new { @id = "hfDivisionId" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">वार्ड   चुनें</label>
+                                        <div class="col-md-8">
+
+                                            <select id="wardId" class="form-control"></select>
+                                            @Html.HiddenFor(modal => modal.wardId, new { @id = "hfDivisionId" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label">बस्ती चुनें </label>
+                                        <div class="col-md-8">
+                                            <select id="bastiId" class="form-control"></select>
+                                            @Html.HiddenFor(modal => modal.bastiId, new { @id = "hfDivisionId" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label" for="exampleInputEmail1">बस्ती की कुल जनसंख्या</label>
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.bastiTotalPapulation, new { @title = "बस्ती की कुल जनसंख्या", @class = "form-control form-control-info form-control-round" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group row">
+                                        <label class="col-md-4 col-form-label" for="exampleInputEmail1">बस्ती में अनु0 जा0/जनजा0 का प्रतिशत</label>
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.bastiSCSTPapulation, new { @title = "बस्ती में अनु0 जा0/जनजा0 का प्रतिशत", @class = "form-control form-control-info form-control-round" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="form-group row">
+                                <h5><b>बस्ती में वर्तमान में उपलब्ध मूलभूत सुविधाएं भारांक में</b></h5>
+                                <div class="card">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>पेयजल पूर्ति लाइन</th>
+                                                <th>मार्ग प्रकाश</th>
+                                                <th>पक्की सड़क</th>
+                                                <th>पक्की नाली</th>
+                                                <th>सीवर लाइन</th>
+                                                <th><b>कुल प्राप्तांक</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                           
+                                            <tr>
+                                                <td>@Html.TextBoxFor(model => model.waterLineMarks, new { @title = "Water Line", @class = "form-control form-control-info form-control-round" })</td>
+                                                <td>@Html.TextBoxFor(model => model.roadLightMarks, new { @title = "Road Light", @class = "form-control form-control-info form-control-round" })</td>
+                                                <td>@Html.TextBoxFor(model => model.roadMarks, new { @title = "Road", @class = "form-control form-control-info form-control-round" })</td>
+                                                <td>@Html.TextBoxFor(model => model.naliMarks, new { @title = "Line", @class = "form-control form-control-info form-control-round" })</td>
+                                                <td>@Html.TextBoxFor(model => model.sevegLineMarks, new { @title = "sevegLine", @class = "form-control form-control-info form-control-round" })</td>
+                                                <td>@Html.TextBoxFor(model => model.totalMarks, new { @title = "Total Percentage", @class = "form-control form-control-info form-control-round" })</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>
+                                    वर्तमान में बस्ती में उपलब्ध मूलभूत सुविधाओं के अनुसार निर्धारित भारांक शून्य (%) पर 4 अंक ,
+                                    25 % पर 3  , 50  % पर 2 , 75 % पर 1 , 100 % पर 0 प्रारूप में भरा जायेगा
+                                </p>
+                            </div>
+                        </div>
+                                <div class="card-footer center">
+                                    @if (Model.bastiSurveyId > 0)
+                                    {
+                                        <a class="btn btn-primary btn-round float-right" onclick="addEditBastiSurvey()" id="btnSave" tabindex="2">अपडेट करें</a>
+                                    }
+                                    else
+                                    {
+                                        <a class="btn btn-primary btn-round float-right" onclick="addEditBastiSurvey()" id="btnSave" tabindex="2">सेव करें</a>
+                                    }
+                                    <a class="btn btn-danger btn-round float-right" href="@Url.Action("BastiSurveyMaster","Master")" id="cancel">पीछे जाएं</a>
+                                    <button type="reset" style="display:none" id="reset"></button>
+                                </div>
+                            </div>
+
+
+                    </div>
+
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+   
+    </section>
+
+
+
+    @section scripts{
+        <script src="~/Scripts/MasterController.js"></script>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $('#division').focus();
+                @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                $('#masterLi').addClass("menu-open");
+                $('#master').addClass("active");</text>
+                }
+                bindZone('zoneId', $('#hfZoneId').val());
+                bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+                bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+                bindWard('wardId', $('#divisionId').val(), $('#hfWardId').val());
+                bindBasti('bastiId', $('#wardId').val(), $('#hfBastiId').val());
+                $("#zoneId").change(function () {
+                    bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+                });
+                $("#districtId").change(function () {
+                    bindDivision('divisionId', $('#zoneId').val() , -1, $('#districtId').val(), $('#hfDivisionId').val());
+                });
+                $("#divisionId").change(function () {
+                    bindWard('wardId', $('#divisionId').val(), $('#hfWardId').val());
+                });
+                $("#wardId").change(function () {
+                    bindBasti('bastiId', $('#wardId').val(), $('#hfBastiId').val());
+                });
+
+            })
+        </script>
+    }

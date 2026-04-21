@@ -1,0 +1,174 @@
+﻿<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">प्रस्तावित कार्य जोड़ें </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item "><a href="@Url.Action("newworkedit","Master")">प्रस्तावित कार्य जोड़ें   </a>  </li>
+                    <li class="breadcrumb-item active">प्रस्तावित कार्य देखें  </li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card card-success">
+                                <div class="card-header">
+
+                                    <div class="col-md-11">
+                                        <div class="col-md-3">
+                                            <h4 class="card-title">प्रस्तावित कार्य देखें</h4>
+                                        </div>
+
+
+
+
+                                    </div>
+                                    <div class="card-tools">
+
+                                        <a class="btn btn-primary btn-round" onclick="getProposedWork('selectProposedWorkForApproval')"> Search</a>
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="">
+                                        
+
+
+                                        <div class="table-responsive" id="style-15">
+                                            <div class="dt-responsive table-responsive">
+                                                <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                                                    @using (Html.BeginForm("addEditWork", "Master", FormMethod.Post))
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-sm-12" id="demo">
+
+                                                            </div>
+                                                        </div>
+                                                    }
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!-- Trigger the modal with a button -->
+                                <button type="button" id="btnOpenPopupStatus" style="display:none" class="btn btn-info btn-lg" data-toggle="modal" data-target="#myModal">Open Modal</button>
+
+                                <!-- Modal -->
+                                <div id="myModal" class="modal fade" role="dialog">
+                                    <div class="modal-dialog">
+
+                                        <!-- Modal content-->
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                <h4 class="modal-title">कार्य की वर्तमान स्थिति अपडेट करें</h4>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <input type="hidden" id="hfWorkId" />
+                                                        <label class="col-sm-3 col-form-label">
+                                                            वर्तमान स्थिति
+                                                        </label>
+                                                        <div class="col-sm-9">
+                                                            <select id="currentStage" class="form-control">
+                                                                <option value="-1">चुनें </option>
+
+                                                                <option value="वास्तुविद">वास्तुविद</option>
+                                                                <option value="निगम">निगम</option>
+                                                                <option value="आर टी ओ">आर टी ओ</option>
+                                                                <option value="निदेशालय">निदेशालय</option>
+                                                                <option value="शासन">शासन</option>
+                                                                @*<option value="स्वीकृत">स्वीकृत</option>*@
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-8">
+                                                        <label class="col-sm-3 col-form-label">कार्य की अद्यतन स्थिति </label>
+                                                        <div class="col-sm-9">
+                                                            <input type="text" id="txtComment" class="form-control" placeholder="कार्य की अद्यतन स्थिति" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button style="display:none" id="btnProposedCloseButton" type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                <a class="btn btn-primary" id="btnSave" href="#" onclick="updateProposedStatus()"> अपडेट करें</a>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <button type="button" id="btnOpenPopupStatusHistory" style="display:none" class="btn btn-info btn-lg" data-toggle="modal" data-target="#myModal1">Open Modal</button>
+
+                            <!-- Modal -->
+                            <div id="myModal1" class="modal fade" role="dialog">
+                                <div class="modal-dialog">
+
+                                    <!-- Modal content-->
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            <h4 class="modal-title">कार्य की वर्तमान स्थिति का विवरण</h4>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col-sm-12" id="StatusHistory">
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button style="display:none" id="btnProposedCloseButton" type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- /.span -->
+
+
+                
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+    @section scripts{
+
+        <script src="~/Scripts/MasterController.js"></script>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+                getProposedWork('selectProposedWorkForApproval');
+                $('#newWork').addClass("active");
+                $('#TransactionLi').addClass("menu-open");
+                $('#Transaction').addClass("active");
+            })
+
+
+        </script>
+    }

@@ -1,0 +1,189 @@
+﻿<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h5 class="m-1" style="font-size:large">अनुशंसित कार्यों का विवरण </h5>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item active">अनुशंसित कार्यों का विवरण   </li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{
+    MyCurentUser m = new MyCurentUser();
+}
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-cyan">
+                        <div class="card-header" style="display:none">
+
+                            <div class="col-md-12">
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <select id="zoneId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select id="districtId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select id="divisionId" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <a class="btn btn-warning btn-round" onclick="getProposedWork('selectProposedWorkForApproval')"> Search</a>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row">
+
+
+
+                                <div class="table-responsive" id="style-15">
+                                    <div class="dt-responsive table-responsive">
+                                        <div id="res-config_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer">
+
+                                            @using (Html.BeginForm("addEditWork", "Master", FormMethod.Post))
+                                            {
+                                                <div class="row">
+                                                    <div class="col-sm-12" id="demo">
+
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @if (m.HasPermission("NDA"))
+                            {
+                                <div class="row" align="center">
+                                    <div class="col-md-offset-6 col-md-6">
+                                        <a class="btn btn-primary float-right" id="updateWorkButton" onclick="updateWorkStatus()">अपडेट करें</a>
+                                    </div>
+                                </div>
+                            }
+
+
+                        </div>
+                        <!-- Trigger the modal with a button -->
+
+
+                    </div>
+
+                </div>
+            </div><!-- /.span -->
+
+            <button type="button" style="display:none" id="btnRejectWork" class="btn btn-primary" data-toggle="modal" data-target="#RejectWorkDiv">
+                Open Modal
+            </button>
+
+            <!-- Modal -->
+            <div class="modal" id="RejectWorkDiv">
+                <div class="modal-dialog">
+                    <div class="modal-content" style="margin-left:-50%; min-width:1000px !important">
+
+                        <!-- Modal Header -->
+                        <div class="modal-header" align="center">
+                            <h4 class="modal-title">
+                                अपना रिमार्क दर्ज करें
+                            </h4>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <input type="hidden" id="workIdDelete" />
+                        <!-- Modal Body -->
+                        <div class="modal-body">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="form-group row">
+
+
+
+                                        <label class="col-sm-3 mt-2 col-form-label">रिमार्क </label>
+                                        <div class="col-sm-9">
+                                            <textarea class="form-control mt-2" id="rejectRemark" placeholder="रिमार्क दर्ज करें"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modal Footer -->
+                        <div class="modal-footer">
+                            <a class="btn btn-primary" onclick="deleteWorkByIDA()">सबमिट करें </a>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">पीछे जाएं </button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+@section scripts{
+
+    <script src="~/Scripts/MasterController.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+           @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+            $('#TransactionLi').addClass("menu-open");
+            $('#Transaction').addClass("active");</text>
+                }
+            getProposedWork('selectProposedWorkForApproval')
+            bindZone('zoneId', $('#hfZoneId').val());
+            var rowCount = $('#simpledatatable tr').length;
+            if (rowCount > 0) {
+                $('#updateWorkButton').show();
+            } else {
+                $('#updateWorkButton').hide();
+            }
+        })
+
+        $("#zoneId").change(function () {
+            bindDistrict('districtId', $('#zoneId').val(), -1, $('#hfDistrictId').val());
+        });
+        $("#districtId").change(function () {
+            bindDivision('divisionId', $('#zoneId').val(), -1, $('#districtId').val(), $('#hfDivisionId').val());
+        });
+
+    </script>
+
+}

@@ -1,0 +1,111 @@
+﻿@model GramVikas.Models.zoneMaster
+
+<div class="content-header" style="margin-top:60px;">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">मंडल मास्टर  </h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">होम </a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("zoneMaster","Master")">मंडल देखें  </a></li>
+                    <li class="breadcrumb-item active">नया मंडल जोड़ें </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+
+
+        <div class="page-content">
+            <!-- /.ace-settings-container -->
+            @{
+                MyCurentUser m = new MyCurentUser();
+            }
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title"> Zone Details</h4>
+
+                            <div class="card-tools">
+                                <a href="#" data-action="collapse">
+                                    <i class="ace-icon fa fa-chevron-up"></i>
+                                </a>
+
+                                <a href="#" data-action="close">
+                                    <i class="ace-icon fa fa-times"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="">
+
+                                <div>
+                                    <div class="form-group row">
+
+
+
+
+                                        <label class="col-sm-2 col-form-label">Zone Name</label>
+                                        <div class="col-sm-4">
+                                            @Html.HiddenFor(modal => modal.zoneId)
+                                            @Html.HiddenFor(modal => modal.optMode)
+                                            @Html.TextBoxFor(model => model.zoneName, new { @title = "Zone Notes", @class = "form-control form-control-info form-control-round", @required = "required", @tabindex = "2" })
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                            <div class="card-footer">
+                                @if (Model.zoneId > 0)
+                                {
+                                    <a class="btn btn-primary btn-round float-right" onclick="addEditZone()" id="btnSave" tabindex="2">Update</a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-primary btn-round float-right" onclick="addEditZone()" id="btnSave" tabindex="2">Save</a>
+                                }
+                                <a class="btn btn-danger btn-round float-right" href="@Url.Action("zoneMaster","Master")" id="cancel">Back</a>
+                                <button type="reset" style="display:none" id="reset"></button>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.page-content -->
+</section>
+
+
+
+    @section scripts{
+        <script src="~/Scripts/MasterController.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $('#zoneName').focus();
+                @if (TempData.ContainsKey("menuId"))
+                {
+                    var name = TempData["menuId"].ToString();
+                    <text> $('#@name').addClass("active");
+                $('#masterLi').addClass("menu-open");
+                $('#master').addClass("active");</text>
+                }
+
+            })
+        </script>
+    }

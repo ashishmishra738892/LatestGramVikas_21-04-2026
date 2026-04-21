@@ -1,0 +1,100 @@
+﻿
+@font-face {
+  font-family: 'Quintessential', cursive;
+  src: url('../font/Quintessential-Regular.html') format('ttf');
+}
+
+.outer-pages {
+    background: #ffffff;
+    padding-left: 0px;
+    padding: 20px 15px;
+    float: left;
+    width: 100%;
+}
+
+    .outer-pages .style_h3 {
+        font-size: 30px;
+        text-align: left;
+        border-bottom: 1px solid #3C6A95;
+        padding: 0px 0px 5px 0px;
+        font-weight: 500;
+        color: #13374a;
+    }
+    .outer-pages .style_h4 {
+        font-size: 30px;
+        text-align: center;
+        border-bottom: 0px solid #FF0000;
+        padding: 70px 20px 70px 20px;
+        font-weight: 500;
+        color: #FF0000;
+    }
+
+    .outer-pages .style_p {
+        font-size: 17px;
+        text-align: left;
+        padding: 5px 5px 20px 5px;
+        font-weight: 700;
+        color: #092f44;
+    }
+
+.dots {
+    width: 100%;
+    float: right;
+    padding: 15px 15px 0px 0px;
+    background-color: white;
+}
+
+.dots ul li a {
+    display: block;
+    color: inherit;
+    padding: 6px 6px;
+}
+
+.dots ul li {
+    background: url(../images/ico-list-dbl-arrow.html) no-repeat 0px 12px;
+    padding-left: 5px;
+    color: #3c3c3c;
+    font-size: 15px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    border-bottom: 1px solid #dadada;
+}
+
+.dots ul li:last-child {
+    border-bottom: 0;
+}
+
+.close-window {
+    background: #1a8ecb;
+    padding: 6px 15px;
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 15px;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+
+.panel-heading .accordion-toggle:after {
+   /* symbol for "opening" panels */
+   font-family: 'Glyphicons Halflings';  /* essential for enabling glyphicon */
+   content: "\e114";    /* adjust as needed, taken from bootstrap.css */
+   float: right;        /* adjust as needed */
+   color: grey;         /* adjust as needed */
+}
+.panel-heading .accordion-toggle.collapsed:after {
+   /* symbol for "collapsed" panels */
+   content: "\e080";    /* adjust as needed, taken from bootstrap.css */
+}
+
+@media only screen and (max-width: 767px) {
+    .outer-pages .style_h3 {
+        font-size: 20px;
+        padding: 0px 0px 5px 0px;
+    }
+    .close-window {
+        padding: 0px 0px;
+        margin-top: 8px;
+    }
+}

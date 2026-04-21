@@ -1,0 +1,374 @@
+﻿
+@if (Model != null)
+{
+    System.Data.DataTable dtEmployeeType = ((System.Data.DataSet)Model).Tables[0];
+    System.Data.DataTable dtTotalDue = ((System.Data.DataSet)Model).Tables[1];
+  
+
+
+<div class="row">
+
+    @if (dtEmployeeType.Rows.Count > 0)
+    {
+        dtEmployeeType.DefaultView.Sort = "y DESC";
+        dtEmployeeType = dtEmployeeType.DefaultView.ToTable();
+
+        <div class="col-md-6">
+            <div class="widget-box">
+                <div class="widget-header widget-header-flat widget-header-small">
+                    <h5 class="widget-title">
+                        <i class="ace-icon fa fa-signal"></i>
+                       Employee Type Wise Count
+                    </h5>
+                    <div class="widget-toolbar">
+
+
+                        @*<a href="#" data-action="reload" onclick="getOutletWise();">
+                            <i class="ace-icon fa fa-refresh"></i>
+                        </a>*@
+
+                        <a href="#" data-action="collapse">
+                            <i class="ace-icon fa fa-chevron-up"></i>
+                        </a>
+
+                        <a href="#" data-action="fullscreen" class="orange2">
+                            <i class="ace-icon fa fa-expand"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="widget-body">
+                    <div class="widget-main">
+                        <div id="employeeTypeWise"></div>
+
+                        <div class="hr hr8 hr-double"></div>
+
+                        <div class="row">
+                            <div class="col-md-2">
+                                <span class="col-md-12">
+                                    <strong>
+                                        Total
+                                        <i class="ace-icon fa fa-rupee blue"></i> @dtEmployeeType.Compute("Sum(y)", string.Empty)
+                                    </strong>
+                                </span>
+
+                            </div>
+                            @foreach (System.Data.DataRow dr in dtEmployeeType.Rows)
+                            {
+                                object sumObject;
+                                sumObject = dtEmployeeType.Compute("Sum(y)", string.Empty);
+                                var a = ((Convert.ToDecimal(dr["y"].ToString()) * 100) / Convert.ToDecimal(sumObject)).ToString("#.##");
+                                <div class="col-md-2">
+                                    <span class="grey">
+                                        @dr["name"].ToString()
+                                        <i class="ace-icon fa fa-rupee blue"></i>  @dr["y"].ToString()
+
+                                    </span>
+
+                                </div>
+                            }
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+        $("#employeeTypeWise").insertFusionCharts({
+            type: "pie3d",
+            width: "100%",
+            height: "200",
+            dataFormat: "json",
+            dataSource: {
+                chart: {
+
+                    showvalues: "1",
+                    showpercentintooltip: "0",
+                    enablemultislicing: "1",
+                    theme: "fusion"
+                },
+                data: [
+                 @foreach (System.Data.DataRow dr in dtEmployeeType.Rows)
+                 {
+
+                     object sumObject;
+                     sumObject = dtEmployeeType.Compute("Sum(y)", string.Empty);
+                     var a = ((Convert.ToDecimal(dr["y"].ToString()) * 100) / Convert.ToDecimal(sumObject)).ToString("#.##");
+                     if(a=="")
+                     {
+                         a = "0";
+                     }
+                     if(dr== dtEmployeeType.Rows[dtEmployeeType.Rows.Count-1])
+                     {
+                                             <text>
+
+                                                     { label: "@dr["name"].ToString()", value: @a  }
+                                            </text>
+                      }
+                       else {
+                                            <text>
+
+                                                    { label: "@dr["name"].ToString()", value: @a  },
+                                            </text>
+                          }
+
+                 }
+
+                ]
+            }
+        });
+
+        </script>
+    }
+
+    @if (dtTotalDue.Rows.Count > 0)
+    {
+    <div class="col-md-6">
+        <div class="widget-box">
+            <div class="widget-header widget-header-flat widget-header-small">
+                <h5 class="widget-title">
+                    <i class="ace-icon fa fa-signal"></i>
+                    Due Status
+                </h5>
+                <div class="widget-toolbar">
+
+
+                    @*<a href="#" data-action="reload" onclick="getSale();">
+                        <i class="ace-icon fa fa-refresh"></i>
+                    </a>*@
+
+                    <a href="#" data-action="collapse">
+                        <i class="ace-icon fa fa-chevron-up"></i>
+                    </a>
+
+                    <a href="#" data-action="fullscreen" class="orange2">
+                        <i class="ace-icon fa fa-expand"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="widget-body">
+                <div class="widget-main">
+                    <div id="pie"></div>
+
+                    <div class="hr hr8 hr-double"></div>
+
+                    <div class="clearfix">
+                       
+                        <div class="col-md-4">
+                            <span class="grey">
+
+                                Payable  <i class="ace-icon fa fa-rupee  blue"></i> @dtTotalDue.Rows[0]["TotalPayable"].ToString()
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-4">
+                            <span class="grey">
+
+                                Paid  <i class="ace-icon fa fa-rupee  purple"></i> @dtTotalDue.Rows[0]["TotalPaid"].ToString()
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-4">
+                            <span class="grey">
+
+                               Due <i class="ace-icon fa fa-rupee red"></i>@dtTotalDue.Rows[0]["TotalDue"].ToString()
+                            </span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        $("#pie").insertFusionCharts({
+            type: "pie3d",
+            width: "100%",
+            height: "200",
+            dataFormat: "json",
+            dataSource: {
+                chart: {
+
+                    showvalues: "1",
+                    showpercentintooltip: "0",
+                    enablemultislicing: "1",
+                    theme: "fusion"
+                },
+                data: [
+                    {
+                        label: "Payable",
+                        value: "@dtTotalDue.Rows[0]["TotalPayable"].ToString()"
+                    },
+                    {
+                        label: "Paid",
+                        value: "@dtTotalDue.Rows[0]["TotalPaid"].ToString()"
+                    },
+                    {
+                        label: "Due",
+                        value: "@dtTotalDue.Rows[0]["TotalDue"].ToString()"
+                    }
+                ]
+            }
+        });
+
+
+    </script>
+
+    }
+
+    
+</div>
+
+<div class="row">
+    @if (dtTotalDue.Rows.Count > 0)
+    {
+        <div class="col-md-12">
+            <div class="widget-box">
+                <div class="widget-header widget-header-flat widget-header-small">
+                    <h5 class="widget-title">
+                        <i class="ace-icon fa fa-signal"></i>
+                      Head Wise  Due Status
+                    </h5>
+                    <div class="widget-toolbar">
+
+
+                        @*<a href="#" data-action="reload" onclick="getSale();">
+                                <i class="ace-icon fa fa-refresh"></i>
+                            </a>*@
+
+                        <a href="#" data-action="collapse">
+                            <i class="ace-icon fa fa-chevron-up"></i>
+                        </a>
+
+                        <a href="#" data-action="fullscreen" class="orange2">
+                            <i class="ace-icon fa fa-expand"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="widget-body">
+                    <div class="widget-main">
+                        <div id="headwise"></div>
+
+                        <div class="hr hr8 hr-double"></div>
+
+                        <div class="clearfix">
+
+                            <div class="col-md-4">
+                                <span class="grey">
+
+                                    Payable  <i class="ace-icon fa fa-rupee  blue"></i> @dtTotalDue.Rows[0]["TotalPayable"].ToString()
+                                </span>
+
+                            </div>
+
+                            <div class="col-md-4">
+                                <span class="grey">
+
+                                    Paid  <i class="ace-icon fa fa-rupee  purple"></i> @dtTotalDue.Rows[0]["TotalPaid"].ToString()
+                                </span>
+
+                            </div>
+
+                            <div class="col-md-4">
+                                <span class="grey">
+
+                                    Due <i class="ace-icon fa fa-rupee red"></i>@dtTotalDue.Rows[0]["TotalDue"].ToString()
+                                </span>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+        $("#headwise").insertFusionCharts({
+            type: "column3d",
+            width: "100%",
+            height: "400",
+            dataFormat: "json",
+            dataSource: {
+                chart: {
+
+                    showvalues: "1",
+                    showpercentintooltip: "0",
+                    enablemultislicing: "1",
+                    theme: "fusion"
+                },
+                data: [
+                    {
+                        label: "Due Gratuity",
+                        value: "@dtTotalDue.Rows[0]["Due Gratuity"].ToString()"
+                    },
+                    {
+                        label: "Due LIC",
+                        value: "@dtTotalDue.Rows[0]["Due LIC"].ToString()"
+                    },
+                    {
+                        label: "Due GPF",
+                        value: "@dtTotalDue.Rows[0]["Due GPF"].ToString()"
+                    }
+                    ,
+                    {
+                        label: "Due GIS",
+                        value: "@dtTotalDue.Rows[0]["Due GIS"].ToString()"
+                    }
+                    ,
+                    {
+                        label: "Due Interest",
+                        value: "@dtTotalDue.Rows[0]["Due Interest"].ToString()"
+                    }
+                    ,
+                    {
+                        label: "Due Pay Arrear",
+                        value: "@dtTotalDue.Rows[0]["Due Pay Arrear"].ToString()"
+                    }
+                    ,
+                    {
+                        label: "Due Pension Arrear",
+                        value: "@dtTotalDue.Rows[0]["Due Pension Arrear"].ToString()"
+                    }
+                    ,
+                    {
+                        label: "Due DA",
+                        value: "@dtTotalDue.Rows[0]["Due DA"].ToString()"
+                    }
+                    ,
+                    {
+                        label: "Due DR",
+                        value: "@dtTotalDue.Rows[0]["Due DR"].ToString()"
+                    }
+                    ,
+                    {
+                        label: "Due Sixth Pay",
+                        value: "@dtTotalDue.Rows[0]["Due Sixth Pay"].ToString()"
+                    }
+                ]
+            }
+        });
+
+
+        </script>
+
+    }
+
+</div>
+
+
+
+}
+   
+
